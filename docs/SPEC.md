@@ -1,7 +1,7 @@
 # 22 Studio: Product Specification
 
 > **A music studio that feels like a toy box but has every feature of FL Studio.**
-> Kids (and adults) can make a beat within 30 seconds. Producers can go all the way to a mastered, released track without leaving the app.
+> Any beginner, at any age, can make a beat within 30 seconds. Producers can go all the way to a mastered, released track without leaving the app.
 
 | | |
 |---|---|
@@ -18,7 +18,7 @@
 0. [Product vision in one page](#0-product-vision-in-one-page)
 1. [Feature list mapped to FL Studio equivalents](#1-feature-list-mapped-to-fl-studio-equivalents)
 2. [UI layout and visual design](#2-ui-layout-and-visual-design)
-3. [Theory Box system (theory + math)](#3-theory-box-system)
+3. [Theory Box system (pedagogy, theory + math)](#3-theory-box-system)
 4. [Plugin and instrument catalog](#4-plugin-and-instrument-catalog)
 5. [Remix workflow](#5-remix-workflow)
 6. [Design principles](#6-design-principles)
@@ -34,8 +34,8 @@
 
 | Level | Who it is for | What you see | Touch target minimum |
 |---|---|---|---|
-| 🟢 **Play** | Ages 6+, total beginners | 5 big rooms, toys instead of windows, scale-locked notes, no numbers unless asked | 64 pt (primary actions 96 pt) |
-| 🟡 **Make** | Curious kids, hobbyists | Adds note lengths, effects racks, automation drawing and the Theory Sidecar open by default | 56 pt |
+| 🟢 **Play** | Total beginners of any age | 7 big rooms, toys instead of windows, scale-locked notes, no numbers unless asked | 64 pt (primary actions 96 pt) |
+| 🟡 **Make** | Hobbyists and growing learners | Adds note lengths, effects racks, automation drawing and the Theory Sidecar open by default | 56 pt |
 | 🔴 **Pro** | Producers | Full FL-parity: every parameter, numeric entry, 125 mixer tracks, event editor, FL-style shortcuts | 32 pt (mouse), 44 pt (touch) |
 
 The level is a **view**, not a different project. A beat made in Play mode opens in Pro mode with every parameter intact, and the other way round. Any single control can be "popped" to Pro by long-pressing it (see §2.9), so no one is ever locked out of a feature.
@@ -46,11 +46,11 @@ The level is a **view**, not a different project. A beat made in Play mode opens
 
 ## 1. Feature list mapped to FL Studio equivalents
 
-Legend: **Kid layer** = how it appears in Play/Make. **Pro layer** = what is exposed in Pro mode (FL parity). ⭐ = goes beyond FL Studio.
+Legend: **Starter layer** = how it appears in Play/Make. **Pro layer** = what is exposed in Pro mode (FL parity). ⭐ = goes beyond FL Studio.
 
 ### 1.1 Core workspace map
 
-| FL Studio feature | 22 Studio name | Kid layer (Play / Make) | Pro layer (FL parity) |
+| FL Studio feature | 22 Studio name | Starter layer (Play / Make) | Pro layer (FL parity) |
 |---|---|---|---|
 | Channel Rack | **Toy Box** | A shelf of instrument "toys", each with a face, a color and a shape. Tap = hear it, drag = reorder. | Full channel list, channel groups/filters, target mixer track, channel color/icon, clone, delete, replace, layer channels, MIDI Out channels |
 | Step Sequencer | **Beat Grid** | Rows of big bouncy pads; tap to light, swipe to paint. A ball hops across the pads as the playhead. | Variable steps per pattern (1–512), per-step graph editor (velocity, release, fine pitch, pan, mod X, mod Y, shift), Fill every N, Rotate, Randomize, swing |
@@ -68,7 +68,7 @@ Legend: **Kid layer** = how it appears in Play/Make. **Pro layer** = what is exp
 
 ### 1.2 Channel Rack & Step Sequencer details
 
-| FL feature | 22 Studio Kid layer | Pro layer |
+| FL feature | 22 Studio Starter layer | Pro layer |
 |---|---|---|
 | Channel settings (Sampler: SMP/INS/MISC/FUNC) | "Toy settings" card: 3 big knobs (Tone, Length, Space) | Full sampler: sample start, loop, reverse, time-stretch, envelopes (AHDSR) for volume/pan/cutoff/res/pitch, LFOs, filter types, arpeggiator, keyboard range/root note, polyphony, portamento, slide, mixer track target |
 | Graph editor | Long-press a pad, then a "pad sheet" with sliders for Loud, Pitch, Left/Right | All graph lanes and per-step numeric entry |
@@ -82,7 +82,7 @@ Legend: **Kid layer** = how it appears in Play/Make. **Pro layer** = what is exp
 
 ### 1.3 Piano Roll tools (all mapped)
 
-| FL Piano Roll tool | 22 Studio name (Kid) | What it does |
+| FL Piano Roll tool | 22 Studio name (Starter) | What it does |
 |---|---|---|
 | Draw / Paint | **Pencil** / **Paint roller** | Place one note / paint many notes |
 | Delete, Mute | **Eraser**, **Sleepy** (mute note) | Remove / silence notes without deleting |
@@ -134,7 +134,7 @@ Legend: **Kid layer** = how it appears in Play/Make. **Pro layer** = what is exp
 
 ### 1.5 Mixer
 
-| FL feature | 22 Studio Kid layer | Pro layer |
+| FL feature | 22 Studio Starter layer | Pro layer |
 |---|---|---|
 | Insert tracks (125), Master, Current | Auto-created per toy; Master is "The Big Speaker" | 125 inserts + Master + Current (127 total), manual routing |
 | Effect slots (10 per track) | 3 "sticker slots" in Play, 10 in Pro | Slots with mix knob, enable, reorder, presets |
@@ -314,7 +314,7 @@ Spacing uses an **8-pt grid**. Corner radius: 24 pt for cards, 20 pt for pads, f
 | Math in Theory Boxes | KaTeX-rendered math, Lexend for text | 22 / 16 pt |
 | Pro numeric fields | JetBrains Mono | 13 pt |
 
-All three fonts are open-licensed (SIL OFL). Line length in Theory cards: max 45 characters in Kid level, 65 in Math level.
+All three fonts are open-licensed (SIL OFL). Line length in Theory cards: max 45 characters in the Feel-it depth, 65 in Do-the-math.
 
 ### 2.5 Shape, depth and material: "soft clay"
 
@@ -387,11 +387,11 @@ Opens full-screen from any audio clip: waveform 100% width, 400 pt tall; handles
 ### 2.8 The Theory Box component (visual spec)
 
 - **Closed state**: a glowing, gem-like rounded square, minimum 96 × 96 pt (Play) / 64 pt (Pro), category color, slight inner shine, slow "breathing" glow (opacity 0.6 ↔ 1.0, 2.4 s loop, synced to bars while playing). Label below (e.g., "C major").
-- **Open state** (in the Sidecar, or as a centered 720 × 560 pt card on phones): three big tabs:
-  1. 👂 **Hear it**: play buttons and a mini-instrument to try the idea.
-  2. 👀 **See it**: an animation (staircase, wave, circle, pizza…).
-  3. 🧮 **Math it**: the math, step by step, with live numbers from *your* song.
-- **Reading level selector** at the top: 🧒 Kid · 🔍 Curious · 🎓 Deep. It remembers the user's choice.
+- **Open state** (in the Sidecar, or as a centered 720 × 560 pt card on phones): three big depth tabs, always in the same order (§3.0 explains why):
+  1. ✋ **Feel it**: plain words, a sound and something to do with your hands (play buttons, a mini-instrument, "tap the beat").
+  2. 👀 **See the pattern**: an animation or picture (staircase, wave, circle, pizza…) plus the rule in words.
+  3. 🧮 **Do the math**: the math, step by step, with live numbers from *your* song.
+- The app's level switch only picks which tab opens first (Play → Feel it, Make → See the pattern, Pro → Do the math). Every tab is one tap away at every level, and the app remembers the user's last choice.
 - **"Try it!" challenge** at the bottom (optional mini-quiz, e.g., "Make a major chord: which two jumps?").
 - **Links**: "Related boxes" chips (e.g., Scale → Intervals, Key, Modes).
 
@@ -409,15 +409,42 @@ Opens full-screen from any audio clip: waveform 100% width, 400 pt tall; handles
 
 ## 3. Theory Box system
 
+### 3.0 How people learn here (pedagogy)
+
+22 Studio is for **every beginner**: a child, a teenager, a retired engineer, a rapper who never touched a DAW. The look is playful because play lowers the fear of making mistakes, not because the user is assumed to be young. The words never talk down to anyone. Each design choice below comes from a well-established finding in learning research.
+
+| # | Research idea | What it says | How 22 Studio applies it |
+|---|---|---|---|
+| 1 | **Concrete → Pictorial → Abstract** (Bruner's enactive / iconic / symbolic modes, 1966; the "CPA" approach behind Singapore math) | People understand a new idea best when they first handle it, then see a picture of it, then meet the symbols | The three depth tabs **Feel it → See the pattern → Do the math**, always in this order |
+| 2 | **Sound before symbol** (Pestalozzi; Kodály method; Orff Schulwerk; Gordon's Music Learning Theory and "audiation") | Music literacy works like language: we speak before we read. Hearing and making sounds comes before naming or notating them | Every Theory Box starts with a sound or an action. Note names, Roman numerals and notation appear only after the user has heard the thing |
+| 3 | **Spiral curriculum** (Bruner, *The Process of Education*, 1960) | Any idea can be taught honestly at some level, then revisited at greater depth | The same box (e.g. "fifth") comes back in the Key pill, the chord strip, the tuner and the remix fit strip, each time one layer deeper |
+| 4 | **Scaffolding and fading** (Wood, Bruner & Ross, 1976) inside the **Zone of Proximal Development** (Vygotsky) | Help works best just beyond what a learner can do alone, and should be withdrawn as they improve | Rainbow Lanes and Safety Bubble start on; the app offers to switch them off once the user often works outside them. Hints become rarer as the user succeeds |
+| 5 | **Cognitive load theory** (Sweller, 1988) and **multimedia learning principles** (Mayer, 2009) | Working memory is small. Segment content, cue what matters, cut decoration, pair words with pictures and sound | One idea per card, ≤ 3 sentences per depth, the picture next to the words it explains, no background music under explanations (the song ducks by 12 dB) |
+| 6 | **Worked examples → completion problems** (Sweller & Cooper, 1985; Renkl) | Novices learn faster from fully worked examples, then from half-finished ones | "Do the math" is a worked example with the user's own numbers. "Try it!" is a completion problem ("Which two jumps make a minor chord?") |
+| 7 | **Retrieval practice and spacing** (Roediger & Karpicke, 2006; Cepeda et al., 2006) | Recalling something later, at growing intervals, makes it stick far better than re-reading | Optional "Remember this?" prompts days later, inside the user's own song ("Your song is in G. How many sharps?") |
+| 8 | **Safe start, then productive struggle** (errorless learning for first contact; Kapur's productive failure, 2008) | A first success builds confidence; later, trying before being told deepens understanding | Play mode cannot sound wrong. Make mode adds open challenges ("make the chorus feel brighter without changing tempo") with unlimited undo |
+| 9 | **Constructionism** (Papert, *Mindstorms*, 1980) | People learn best while building something they care about | Theory is never a separate lesson: every number comes from the user's own song ("live numbers rule") |
+| 10 | **Self-determination theory** (Deci & Ryan, 2000) | Lasting motivation needs autonomy, competence and relatedness, not pressure | No streaks, no lives, no punishments. Celebrations reward *making* things. Sharing with friends (with consent) gives relatedness |
+| 11 | **Adult learning / andragogy** (Knowles, 1980) | Adults learn when the content is relevant now and they steer it | Theory appears only on tap; depth is chosen by the user, never by age; Pro users can hide hints entirely |
+| 12 | **Universal Design for Learning** (CAST, UDL Guidelines 3.0) | Offer several ways to perceive, act and stay engaged | Hear + see + read for every idea; touch, mouse, keyboard, MIDI and voice input; color + shape + label |
+
+**Tone of voice: playful, never childish.**
+
+- Speak to the user as a fellow musician: "you", "your song". Never "little one", "buddy", "kiddo", or praise for trivial actions ("Great job pressing Play!").
+- No age labels anywhere in the product: levels are named for what you do (Play, Make, Pro) and depths for how you learn (Feel it, See the pattern, Do the math).
+- Avoid "easy", "simple", "just" and "obviously": they make a stuck user feel stupid.
+- Analogies (staircase, pizza, clock) are chosen because they help at *any* age, and each is followed by the real term ("…called a **semitone**"), so nobody is left with only the metaphor.
+- Every simplification must stay true at the next depth (e.g. "a jump of 3 or 4 steps", never "a third is 4 steps").
+
 ### 3.1 What it is
 
-Every musical object in the app is backed by a **Theory Box**: the Key pill, the Tempo pill, each Rainbow Lane, each Chord Stamp, each time-signature signpost, the Wobble slider, every fader, every effect knob. Tapping one opens an explanation with three layers:
+Every musical object in the app is backed by a **Theory Box**: the Key pill, the Tempo pill, each Rainbow Lane, each Chord Stamp, each time-signature signpost, the Wobble slider, every fader, every effect knob. Tapping one opens an explanation in three depths. They are **depths, not ages**: a 9-year-old may jump straight to the math, and a 50-year-old professional may want the plain-words version first.
 
-| Layer | Goal | Style |
-|---|---|---|
-| 🧒 **Kid** (≈ ages 6–9) | Get the *idea* | ≤ 3 short sentences, a picture, a sound. No symbols except + − × ÷ = and simple fractions. |
-| 🔍 **Curious** (≈ 10–14) | Get the *rule* | Names, patterns, small tables, simple formulas in words. |
-| 🎓 **Deep** (teens/adults) | Get the *why* | Real formulas (exponents, logarithms, modular arithmetic), exact ratios, cents. |
+| Depth | Learning stage (§3.0) | Goal | Style |
+|---|---|---|---|
+| ✋ **Feel it** | Concrete / enactive | Get the *idea* by hearing and doing | ≤ 3 short sentences in plain language, a sound, an action. No symbols except + − × ÷ = and simple fractions. |
+| 👀 **See the pattern** | Pictorial / iconic | Get the *rule* | A picture or animation, names, patterns, small tables, formulas in words. |
+| 🧮 **Do the math** | Abstract / symbolic | Get the *why* | Real formulas (exponents, logarithms, modular arithmetic), exact ratios, cents, worked with the user's own numbers. |
 
 **Live numbers rule**: the math always uses *the user's current values* (their tempo, their key, their note). Example: if the song is at 93 BPM, the Tempo Box says "one beat = 60 000 ÷ 93 ≈ 645 ms", not a generic 120 BPM example.
 
@@ -473,12 +500,12 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 
 **👀 See it:** a staircase of 7 colored steps going up from C to the next C. Big steps are 2 blocks wide, small steps 1 block wide.
 
-**🧒 Kid**
+**✋ Feel it**
 > A scale is a **staircase of notes**. C major has 7 steps, then you are back at C, just higher!
 > The steps go: **big, big, small, big, big, big, small.**
 > Count the blocks: 2 + 2 + 1 + 2 + 2 + 2 + 1 = **12**. Every staircase in music fits inside 12 blocks!
 
-**🔍 Curious**
+**👀 See the pattern**
 > On a piano there are **12 different notes** before the pattern repeats. The distance between two neighbor keys is a **semitone** (half step). A **whole step** is 2 semitones.
 > Major scale pattern: **W W H W W W H** (W = whole, H = half).
 > Start on any note and follow this pattern and you get that note's major scale; that's why there are **12 major scales**.
@@ -488,7 +515,7 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 > | Note | C | D | E | F | G | A | B | C |
 > | Semitones from C | 0 | 2 | 4 | 5 | 7 | 9 | 11 | 12 |
 
-**🎓 Deep**
+**🧮 Do the math**
 > In 12-TET each semitone multiplies the frequency by the same number:
 > $$r = 2^{1/12} \approx 1.059463$$
 > so a note *n* semitones above a root *f₀* has frequency $f = f_0 \cdot 2^{n/12}$. With C4 ≈ 261.63 Hz:
@@ -514,12 +541,12 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 
 #### Box 4: 🟩 Interval: "Perfect fifth" (C → G)
 
-**🧒 Kid**
+**✋ Feel it**
 > When you play C and G together, G wiggles **3 times** for every **2 times** C wiggles. Their wiggles line up again and again, so they sound **smooth and friendly** together.
 
 **👀 See it:** two waves drawn on top of each other; every 2 cycles of the low wave, both waves meet at a glowing dot.
 
-**🔍 Curious**
+**👀 See the pattern**
 > An **interval** is the distance between two notes. A perfect fifth is **7 semitones**. Simple number ratios sound smooth (consonant):
 >
 > | Interval | Semitones | Ratio | Feeling |
@@ -534,7 +561,7 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 >
 > Smaller numbers in the ratio → the waves line up more often → smoother sound.
 
-**🎓 Deep**
+**🧮 Do the math**
 > In 12-TET the fifth is $2^{7/12} \approx 1.498307$, while the pure fifth is exactly $1.5$:
 > $$1200 \cdot \log_2\!\left(\frac{1.5}{2^{7/12}}\right) \approx 1.955 \text{ cents}$$
 > so the equal-tempered fifth is about **2 cents flat**, too small for most people to hear. With C4 at 261.63 Hz, the pure G would be 392.44 Hz; 12-TET gives 392.00 Hz. If both notes sound together, the "beat" rate between the 3rd harmonic of C (784.88 Hz) and the 2nd harmonic of G (784.00 Hz) is ≈ 0.88 Hz, a slow shimmer.
@@ -543,12 +570,12 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 
 #### Box 8: 💗 Chord: "Major triad, stacking thirds"
 
-**🧒 Kid**
+**✋ Feel it**
 > A chord is **3 or more notes played together**. To build one, **take a note, skip one, take one, skip one, take one** on the staircase: C (skip D) **E** (skip F) **G** → **C major**!
 
 **👀 See it:** three blocks stacking like a tower: a tall block of 4 semitones (major third) with a shorter block of 3 semitones (minor third) on top.
 
-**🔍 Curious**
+**👀 See the pattern**
 > The jump of "skip one" is called a **third**. There are two sizes: **major third = 4 semitones**, **minor third = 3 semitones**. Stack two thirds → a **triad**. Two slots × two choices = **2 × 2 = 4 kinds of triads**:
 >
 > | Bottom third + top third | Total span | Name | Example (from C) | Mood |
@@ -560,7 +587,7 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 >
 > Fun fact: augmented = 4 + 4 + 4 = 12 if you keep going, so it cuts the octave into **3 equal pieces**. Keep stacking minor thirds and 3 + 3 + 3 + 3 = 12 cuts it into **4 equal pieces** (the diminished seventh chord).
 
-**🎓 Deep**
+**🧮 Do the math**
 > In just intonation the major triad's frequencies are in the ratio **4 : 5 : 6**: E/C = 5/4 (major third) and G/E = 6/5 (minor third), and multiplying them gives G/C = 5/4 × 6/5 = 6/4 = **3/2**, the perfect fifth. Stacking intervals **multiplies** ratios (and **adds** semitones, because $2^{a/12}\cdot 2^{b/12} = 2^{(a+b)/12}$).
 > The minor triad is **10 : 12 : 15** (6/5 then 5/4, again totaling 3/2).
 > Add a third third and there are $2^3 = 8$ combinations. Seven of them are seventh chords (the first five are the everyday ones); the eighth, 4+4+4, just lands back on the root:
@@ -582,18 +609,18 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 
 #### Box 16: 🟧 Tempo: "120 BPM"
 
-**🧒 Kid**
+**✋ Feel it**
 > **BPM** means **beats per minute**: how many claps fit in one minute. 120 BPM = 120 claps in a minute = **2 claps every second**. Your heart beats around 70–100 times a minute when you rest. Tap the big heart to find the speed of *your* song!
 
 **👀 See it:** a stopwatch with dots dropping on each beat; a counter fills up to 60 seconds.
 
-**🔍 Curious**
+**👀 See the pattern**
 > Time for one beat = 60 seconds ÷ BPM.
 > At **120 BPM**: 60 ÷ 120 = **0.5 s** per beat. A bar of 4 beats = 4 × 0.5 = **2 s**.
 > Typical speeds: hip-hop ≈ 80–100, house ≈ 120–128, dubstep ≈ 140, drum & bass ≈ 170–175 BPM.
 > **Tap the Beat** works backwards: it measures the time between your taps and computes BPM = 60 ÷ (seconds between taps).
 
-**🎓 Deep**
+**🧮 Do the math**
 > $$t_{\text{beat}}\,[\text{ms}] = \frac{60\,000}{\text{BPM}}, \qquad t_{\text{note}} = t_{\text{beat}} \times 4 \times (\text{note fraction})$$
 > (when the beat is a quarter note). At 120 BPM:
 >
@@ -615,17 +642,17 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 
 **👀 See it:** each bar is a **pizza**. The bottom number says what size the slices are; the top number says how many slices are in the bar.
 
-**🧒 Kid**
+**✋ Feel it**
 > **4/4** = 4 quarter-slices of pizza in every bar: ONE two three four.
 > **3/4** = 3 quarter-slices: ONE two three, ONE two three: that's a **waltz**!
 
-**🔍 Curious**
+**👀 See the pattern**
 > Top number = **how many beats** in a bar. Bottom number = **what kind of note gets one beat** (4 = quarter note, 8 = eighth note).
 > Note lengths are fractions of a whole note: whole = 1, half = 1/2, quarter = 1/4, eighth = 1/8, sixteenth = 1/16.
 > A bar of 4/4 must add up to 4/4 = 1: e.g. 1/2 + 1/4 + 1/8 + 1/8 = 1 ✔.
 > **Dotted** notes are 1½ times as long: dotted quarter = 1/4 × 3/2 = **3/8**.
 
-**🎓 Deep**
+**🧮 Do the math**
 > 3/4 and 6/8 are **equal fractions** (3/4 = 6/8), so their bars last exactly the same time, but they **feel different** because the beats are grouped differently:
 >
 > | Signature | Eighth notes in the bar | Grouping | Counted |
@@ -641,13 +668,13 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 
 #### Box 19: 🟧 Swing: "Wobble 66%"
 
-**🧒 Kid**
+**✋ Feel it**
 > Swing makes straight notes **bounce**: long-short, long-short, like a skipping walk.
 
-**🔍 Curious**
+**👀 See the pattern**
 > Without swing, two eighth notes share a beat 50% / 50%. With swing the first gets more time: at **66%** it is about **2 : 1** (long is twice the short). That's the classic **triplet swing** of jazz and shuffle.
 
-**🎓 Deep**
+**🧮 Do the math**
 > Swing percentage $s$ = fraction of the beat-pair given to the first note. Ratio long:short = $s : (1-s)$. At 120 BPM, a beat is 500 ms: $s = 0.5$ → 250/250 ms; $s = 2/3$ → 333/167 ms (2:1); $s = 0.75$ → 375/125 ms (3:1, "dotted" swing).
 > Note: FL Studio's swing knob uses its own 0–100% scale (0 = straight), so the Pro view shows both FL's knob value and the true long:short ratio.
 
@@ -655,10 +682,10 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 
 #### Box 20: 🟧 Polyrhythm: "3 against 2"
 
-**🧒 Kid**
+**✋ Feel it**
 > One drum plays **3** hits while another plays **2** hits in the same time. Say "**nice** cup of **tea**": hits land together on "nice"!
 
-**🔍 Curious / 🎓 Deep**
+**👀 See the pattern / 🧮 Do the math**
 > To fit both, split the time into the **least common multiple**: LCM(3, 2) = **6** slices.
 > 3-pattern hits every 6/3 = 2 slices: **x . x . x .**
 > 2-pattern hits every 6/2 = 3 slices: **x . . x . .**
@@ -668,10 +695,10 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 
 #### Box 21: 🟧 Euclidean rhythm: "3 hits in 8 steps"
 
-**🧒 Kid**
+**✋ Feel it**
 > Share 3 hits among 8 steps as evenly as you can, like sharing 3 cookies with 8 friends sitting in a circle.
 
-**🔍 Curious / 🎓 Deep**
+**👀 See the pattern / 🧮 Do the math**
 > The spacing uses the same idea as Euclid's algorithm for division. 8 ÷ 3 = 2 remainder 2, so the gaps are a mix of 3s and 2s: **3 + 3 + 2 = 8** → **x . . x . . x .**. This is the **tresillo**, heard in reggaeton, Afro-Cuban and pop music. 5 hits in 8 steps gives **x . x x . x x .** (the Cuban **cinquillo**). (Source: G. Toussaint, *The Euclidean Algorithm Generates Traditional Musical Rhythms*, 2005.)
 
 ---
@@ -680,16 +707,16 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 
 **👀 See it:** a big clock face with 12 notes. A bright arrow jumps around the clock by fifths, leaving a trail.
 
-**🧒 Kid**
+**✋ Feel it**
 > The **key** is the song's **home**. In C major, C is home: songs love to end there.
 > The **Circle of Fifths** is a clock of all 12 homes. Neighbors on the clock are **best friends**: they share almost all their notes, so songs can visit them easily.
 
-**🔍 Curious**
+**👀 See the pattern**
 > Go clockwise by a **fifth** (7 semitones) each step: C → G → D → A → E → B → F♯ → C♯/D♭ → A♭ → E♭ → B♭ → F → C.
 > Each step clockwise **adds one sharp** (G major has 1 ♯: F♯; D major has 2: F♯, C♯…). Each step counter-clockwise **adds one flat** (F major has 1 ♭: B♭).
 > Neighbors share **6 of 7 notes**: C major and G major differ only by F vs F♯.
 
-**🎓 Deep**
+**🧮 Do the math**
 > Number the notes C = 0, C♯ = 1, … B = 11. Moving by fifths is **clock arithmetic** (mod 12):
 > $$\text{note}_k = (7k) \bmod 12$$
 > k = 0…11 gives 0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5, which is **every note exactly once**. That works because 7 and 12 share no common factor (gcd(7, 12) = 1). Try a step of 6 instead: 0, 6, 0, 6… you're stuck on 2 notes, because gcd(6, 12) = 6.
@@ -703,13 +730,13 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 
 #### Box 15: 🟪 Transposition: "Move my song up 2"
 
-**🧒 Kid**
+**✋ Feel it**
 > Transposing is like moving your whole song **up or down the stairs together**. Every note moves the same number of steps, so the tune stays the same, just higher or lower.
 
-**🔍 Curious**
+**👀 See the pattern**
 > Add the same number of semitones to every note. **+2**: C–E–G becomes D–F♯–A. The music clock wraps around after 12: G (7) + 7 = 14 → 14 − 12 = **2** = D.
 
-**🎓 Deep**
+**🧮 Do the math**
 > $$n' = (n + k) \bmod 12, \qquad f' = f \cdot 2^{k/12}$$
 > +12 semitones multiplies every frequency by exactly 2 (an octave), so the note name doesn't change.
 > **Speed vs pitch:** if you speed audio up like a record player, pitch changes too: playing at speed ratio $s$ shifts pitch by $12\log_2 s$ semitones (2× speed → +12, "chipmunk"). The Remix room uses **time-stretching** to change speed *without* changing pitch, and **pitch-shifting** to change key *without* changing speed, then picks the smallest shift (between −6 and +6 semitones) to keep the sound natural.
@@ -718,17 +745,17 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 
 #### Box 1–2: 🟦 Pitch, octaves and MIDI
 
-> 🧒 Sound is **air wiggling**. Fast wiggles = high notes, slow wiggles = low notes. **Hz** counts wiggles per second. The A above middle C wiggles **440 times every second**!
-> 🔍 Double the wiggles → the **same note, one octave higher**: A3 = 220 Hz, A4 = 440 Hz, A5 = 880 Hz. People hear roughly 20 Hz to 20 000 Hz (less as we get older).
-> 🎓 MIDI numbers notes 0–127 (7 bits → $2^7 = 128$ values); middle C = 60, A4 = 69: $f(m) = 440 \cdot 2^{(m-69)/12}$ Hz → $f(60) \approx 261.63$ Hz. Velocity (how hard you hit) also uses 0–127.
+> ✋ Sound is **air wiggling**. Fast wiggles = high notes, slow wiggles = low notes. **Hz** counts wiggles per second. The A above middle C wiggles **440 times every second**!
+> 👀 Double the wiggles → the **same note, one octave higher**: A3 = 220 Hz, A4 = 440 Hz, A5 = 880 Hz. People hear roughly 20 Hz to 20 000 Hz (less as we get older).
+> 🧮 MIDI numbers notes 0–127 (7 bits → $2^7 = 128$ values); middle C = 60, A4 = 69: $f(m) = 440 \cdot 2^{(m-69)/12}$ Hz → $f(60) \approx 261.63$ Hz. Velocity (how hard you hit) also uses 0–127.
 
 ---
 
 #### Box 22: 🟦 Waves & timbre: "Why does a flute sound different from a violin?"
 
-> 🧒 Every sound is a **mix of a main wiggle and smaller, faster wiggles** called **harmonics**. Different instruments mix them differently, like different recipes with the same ingredients.
-> 🔍 Harmonics are whole-number multiples of the main frequency: f, 2f, 3f, 4f… For A = 110 Hz: 110, 220, 330, 440, 550 Hz…
-> 🎓 Classic synth waves (Fourier series):
+> ✋ Every sound is a **mix of a main wiggle and smaller, faster wiggles** called **harmonics**. Different instruments mix them differently, like different recipes with the same ingredients.
+> 👀 Harmonics are whole-number multiples of the main frequency: f, 2f, 3f, 4f… For A = 110 Hz: 110, 220, 330, 440, 550 Hz…
+> 🧮 Classic synth waves (Fourier series):
 >
 > | Wave | Harmonics present | Amplitude of harmonic *n* | Sound |
 > |---|---|---|---|
@@ -743,20 +770,20 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 
 #### Box 23: 🟨 Loudness & decibels
 
-> 🧒 The fader makes the sound **bigger or smaller**. If the buddy goes red, it's **too loud** and the sound gets crunchy, but the Safety Bubble catches it.
-> 🔍 Volume is measured in **decibels (dB)**. In digital music, **0 dB is the ceiling**; everything is below it (negative numbers). About **+6 dB = twice the wave height**; about **+10 dB sounds "twice as loud"** to our ears.
-> 🎓 $\Delta L = 20\log_{10}(A_2/A_1)$ dB for amplitude, $10\log_{10}(P_2/P_1)$ for power. $20\log_{10}2 \approx 6.02$ dB. Decibels are logarithmic because our ears hear **ratios**, not differences, the same reason pitch uses $\log_2$.
+> ✋ The fader makes the sound **bigger or smaller**. If the buddy goes red, it's **too loud** and the sound gets crunchy, but the Safety Bubble catches it.
+> 👀 Volume is measured in **decibels (dB)**. In digital music, **0 dB is the ceiling**; everything is below it (negative numbers). About **+6 dB = twice the wave height**; about **+10 dB sounds "twice as loud"** to our ears.
+> 🧮 $\Delta L = 20\log_{10}(A_2/A_1)$ dB for amplitude, $10\log_{10}(P_2/P_1)$ for power. $20\log_{10}2 \approx 6.02$ dB. Decibels are logarithmic because our ears hear **ratios**, not differences, the same reason pitch uses $\log_2$.
 
 #### Box 24: 🟨 Panning (the seesaw)
 
-> 🧒 Push the seesaw left and the sound walks to your left ear.
-> 🎓 Constant-power pan law: with pan angle $\theta \in [0, \pi/2]$, left gain $= \cos\theta$, right gain $= \sin\theta$. Because $\cos^2\theta + \sin^2\theta = 1$, the total power stays the same. In the center each side is $\cos 45° \approx 0.707$, i.e. **−3 dB**.
+> ✋ Push the seesaw left and the sound walks to your left ear.
+> 🧮 Constant-power pan law: with pan angle $\theta \in [0, \pi/2]$, left gain $= \cos\theta$, right gain $= \sin\theta$. Because $\cos^2\theta + \sin^2\theta = 1$, the total power stays the same. In the center each side is $\cos 45° \approx 0.707$, i.e. **−3 dB**.
 
 #### Box 25: 🟨 Compression ("Squeeze")
 
-> 🧒 The squeezer turns down the loud bits so loud and quiet parts are closer together, like a hand gently holding a jumping ball.
-> 🔍 **Threshold** = where squeezing starts. **Ratio 4:1** = for every 4 dB the sound goes over, only 1 dB comes out.
-> 🎓 Above threshold $T$: $L_{out} = T + (L_{in} - T)/R$. Example: $T = -20$ dB, $R = 4$, input $-12$ dB (8 dB over) → output $-20 + 8/4 = -18$ dB → **6 dB of gain reduction**.
+> ✋ The squeezer turns down the loud bits so loud and quiet parts are closer together, like a hand gently holding a jumping ball.
+> 👀 **Threshold** = where squeezing starts. **Ratio 4:1** = for every 4 dB the sound goes over, only 1 dB comes out.
+> 🧮 Above threshold $T$: $L_{out} = T + (L_{in} - T)/R$. Example: $T = -20$ dB, $R = 4$, input $-12$ dB (8 dB over) → output $-20 + 8/4 = -18$ dB → **6 dB of gain reduction**.
 
 #### Box 26: 🟨 Delay sync
 
@@ -764,25 +791,25 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 
 #### Box 29–30: 🟦 Sample rate & bit depth
 
-> 🧒 The computer takes **photos of the sound** very fast, 44 100 photos every second!
-> 🎓 Nyquist–Shannon: a sample rate $f_s$ can capture frequencies up to $f_s/2$. 44.1 kHz → 22.05 kHz, just above human hearing (≈ 20 kHz). Each bit of depth adds ≈ **6.02 dB** of dynamic range: 16-bit ≈ 96 dB, 24-bit ≈ 144 dB.
+> ✋ The computer takes **photos of the sound** very fast, 44 100 photos every second!
+> 🧮 Nyquist–Shannon: a sample rate $f_s$ can capture frequencies up to $f_s/2$. 44.1 kHz → 22.05 kHz, just above human hearing (≈ 20 kHz). Each bit of depth adds ≈ **6.02 dB** of dynamic range: 16-bit ≈ 96 dB, 24-bit ≈ 144 dB.
 
 #### Box 32: 🟦 Beats & chorus
 
-> 🎓 Two notes at 440 Hz and 443 Hz "wobble" 443 − 440 = **3 times per second**. Chorus and unison-detune effects create lush sound by deliberately detuning copies a few cents apart: at 440 Hz, +10 cents ≈ 442.55 Hz → ≈ 2.5 Hz wobble.
+> 🧮 Two notes at 440 Hz and 443 Hz "wobble" 443 − 440 = **3 times per second**. Chorus and unison-detune effects create lush sound by deliberately detuning copies a few cents apart: at 440 Hz, +10 cents ≈ 442.55 Hz → ≈ 2.5 Hz wobble.
 
 #### Box 11: 💗 Chord progressions & Roman numerals
 
-> 🧒 Chords take turns, like friends passing a ball. A famous pass: **1 → 5 → 6 → 4**.
-> 🔍 Number chords by their step in the scale: in C major: I = C, ii = Dm, iii = Em, IV = F, V = G, vi = Am, vii° = B°. Capital = major, small = minor, ° = diminished. **I–V–vi–IV** in C is C–G–Am–F; in G it's G–D–Em–C. Same numbers, new key!
-> 🎓 Roman numerals are **relative** coordinates: chord root = (key root + scale-degree offset) mod 12 with offsets {0, 2, 4, 5, 7, 9, 11}. Transposing a song changes only the key root; the numerals stay the same, which is why producers think in numbers.
+> ✋ Chords take turns, like friends passing a ball. A famous pass: **1 → 5 → 6 → 4**.
+> 👀 Number chords by their step in the scale: in C major: I = C, ii = Dm, iii = Em, IV = F, V = G, vi = Am, vii° = B°. Capital = major, small = minor, ° = diminished. **I–V–vi–IV** in C is C–G–Am–F; in G it's G–D–Em–C. Same numbers, new key!
+> 🧮 Roman numerals are **relative** coordinates: chord root = (key root + scale-degree offset) mod 12 with offsets {0, 2, 4, 5, 7, 9, 11}. Transposing a song changes only the key root; the numerals stay the same, which is why producers think in numbers.
 
 ### 3.4 Theory Box interaction rules
 
 1. **Never blocks music**: opening a box never stops playback; sounds in "Hear it" duck the song by 12 dB while they play.
 2. **One tap opens, one tap closes.** Swipe the card down to dismiss.
 3. **Always actionable**: every box ends with a "Use it" button (e.g., the Chord box: "Stamp this chord"; the Key box: "Change my song to G major").
-4. **Remembered level**: the reading level persists per user; a child profile can be capped at Kid/Curious.
+4. **Remembered level**: the chosen depth persists per user. A parent or teacher can set which tab opens first on a young learner's profile; the other tabs stay reachable.
 5. **Theory Trail** ⭐: boxes the user opened are collected in a "Theory Sticker Book" with gentle progress (no streak pressure, no punishments).
 6. **Glow-on-relevance**: in Play mode, at most **one** box at a time pulses extra-bright when it is relevant (e.g., after the user stamps their first chord, the Chord box pulses once). Never more than one hint per minute.
 
@@ -792,9 +819,9 @@ Below is the real text and math for the most important boxes. Numbers use A4 = 4
 
 ### 4.1 How plugins are organized: the Plugin Zoo
 
-Plugins are grouped by **what they do**, written as verbs a child understands. Each "habitat" has a color, a mascot animal and a one-line description. Every plugin shows **3 big macro knobs** in Play/Make (64 pt) and its full panel on the back of the card (Pro).
+Plugins are grouped by **what they do**, written as plain verbs anyone understands, with no jargon. Each "habitat" has a color, a mascot animal and a one-line description. Every plugin shows **3 big macro knobs** in Play/Make (64 pt) and its full panel on the back of the card (Pro).
 
-| Habitat | Kid label | Mascot | Contains |
+| Habitat | Plain-words label | Mascot | Contains |
 |---|---|---|---|
 | 🎹 **Make Sound** | "Things that play notes" | Parrot | Synths, samplers, drum machines, instrument libraries |
 | 🎛 **Tone** | "Make it brighter or darker" | Owl | EQ, filters |
@@ -812,7 +839,7 @@ Discovery features: search by plain words ("make my voice sound like a robot"), 
 
 ### 4.2 Synthesizers
 
-| 22 Studio plugin | Type / synthesis | Kid macros | FL Studio equivalent(s) |
+| 22 Studio plugin | Type / synthesis | Starter knobs | FL Studio equivalent(s) |
 |---|---|---|---|
 | **Bloop Basic** | Subtractive / virtual analog (3 osc, filter, 2 env, LFO) | Fat · Bright · Bouncy | 3x Osc, MiniSynth, Toxic Biohazard |
 | **Wave Painter** | Wavetable (draw your own waves with a finger) | Shape · Morph · Bright | Harmor, Sytrus (custom waveforms), FLEX |
@@ -854,7 +881,7 @@ Discovery features: search by plain words ("make my voice sound like a robot"), 
 
 ### 4.5 Effects (complete list)
 
-| Habitat | 22 Studio effect | What it does (kid sentence) | Kid macros | FL Studio equivalent(s) |
+| Habitat | 22 Studio effect | What it does (plain words) | Starter knobs | FL Studio equivalent(s) |
 |---|---|---|---|---|
 | Tone | **Tone Owl EQ** (7-band parametric + dynamic mode ⭐) | "Turn up or down the high, middle and low parts of a sound" | Low · Mid · High | Fruity Parametric EQ 2, Fruity 7-Band EQ, mixer 3-band EQ |
 | Tone | **Filter Friend** | "Close the curtain on high or low sounds" | Cutoff · Resonance · Sweep | Fruity Love Philter, Fruity Filter, Fruity Free Filter |
@@ -929,7 +956,7 @@ Every instrument is a "toy" with a family color/shape, a face, three macros, and
 | 🌍 **World & folk** (extra) | Sitar, tanpura, koto, shamisen, guzheng, erhu, oud, bouzouki, balalaika, bagpipes, tin whistle, harmonica, didgeridoo, duduk, gamelan, hang/handpan | Drones, bends, ornaments | Non-Western scales (maqam, raga, pentatonic systems), microtones |
 | 🎬 **Cinematic & FX** | Risers, impacts, whooshes, drones, braams, textures, nature/foley | Length synced to bars | Tension & release |
 
-**Content budget**: ~25 GB full library at studio quality; the kid "Starter Pack" is ≤ 1.5 GB, with the rest streamed or downloaded per family.
+**Content budget**: ~25 GB full library at studio quality; the "Starter Pack" is ≤ 1.5 GB, with the rest streamed or downloaded per family.
 
 ---
 
@@ -1026,7 +1053,7 @@ Each principle has a **rule** you can test and a **metric**.
 | 2 | **Every touch makes sound or motion** | No dead controls: every tap gets audio, visual, and (on supported devices) haptic feedback within 1 frame of the input event | Touch-to-sound latency < 20 ms on tablet, < 10 ms round-trip on desktop with low-latency drivers |
 | 3 | **No wrong notes, no lost work** | Rainbow Lanes on by default; unlimited undo; autosave on every change; deleted items go to **Lost & Found** for 30 days; Rewind Ribbon history | Zero data-loss bugs; 0 confirmation dialogs except "delete project" |
 | 4 | **Big, friendly, findable** | Touch targets ≥ 64 pt in Play (Apple HIG minimum is 44 pt, Material is 48 dp, so we go well above), ≥ 8 pt spacing; any feature reachable in ≤ 3 taps from its room or via search | Mis-tap rate < 3% (measured) |
-| 5 | **Pictures before words, words before numbers** | Kid layer shows icons + 1–3 words; numbers appear only on request or in Pro | Reading level of Kid UI text ≤ grade 2 |
+| 5 | **Sound before pictures, pictures before numbers** | Starter layer shows icons + 1–3 words; numbers appear only on request or in Pro | Starter UI text passes plain-language review (everyday vocabulary, ≤ 12 words per sentence) |
 | 6 | **Explain on demand, never interrupt** | Theory Boxes open only when tapped; max 1 hint pulse per minute; no modal tutorials | Hint dismissal rate tracked; tutorial skippable at every step |
 | 7 | **Same engine, three views** | Play/Make/Pro are views on one project model; nothing a beginner makes needs to be rebuilt | 100% round-trip fidelity Play ↔ Pro (automated test) |
 | 8 | **Advanced is one gesture away** | Long-press → Pop to Pro; gear-flip; ⋯ More; search | Every FL parity feature reachable from Play mode in ≤ 2 gestures + search |
@@ -1034,9 +1061,10 @@ Each principle has a **rule** you can test and a **metric**.
 | 10 | **Forgiving by design** | Safety Bubble limiter on master; gentle quantize (50% strength) by default; "Wait, what did I just play?" captures unrecorded ideas; Fix-it Fairy suggests repairs | No clipping in exported files unless the user disables protections in Pro |
 | 11 | **Playful, not noisy** | Max one celebratory animation at a time; UI sounds ≤ −18 dB vs music; Calm theme and Reduce Motion | Parent/teacher survey: "too distracting" < 10% |
 | 12 | **Honest math** | All Theory Box numbers computed from formulas and unit-tested; reviewed by educators | 0 known factual errors at release |
-| 13 | **Safe for kids** | Child profiles: no ads, no public sharing or chat, no data sale; parent gate for Share/Release and purchases; compliant with COPPA (US), GDPR-K / UK Age Appropriate Design Code | Legal review sign-off before launch |
+| 13 | **Safe for young users** | Child profiles: no ads, no public sharing or chat, no data sale; parent gate for Share/Release and purchases; compliant with COPPA (US), GDPR-K / UK Age Appropriate Design Code | Legal review sign-off before launch |
 | 14 | **Pro-grade underneath** | 64-bit float mix engine, sample-accurate automation, plugin delay compensation, multicore, up to 192 kHz | Null tests vs reference renders; CPU benchmarks vs FL on same projects |
 | 15 | **Delight is earned** | Celebrations happen when the user *creates* (first beat, first song, first export), never for just opening the app; no streaks, no loot boxes | Retention via creation, not compulsion |
+| 16 | **Playful, never childish** | Toy-like visuals for everyone; words follow the tone rules in §3.0; no age labels in the UI | Mixed-age usability panel (teens, adults, seniors): "felt talked down to" < 5% |
 
 ---
 
@@ -1061,7 +1089,7 @@ Each principle has a **rule** you can test and a **metric**.
 | Synths, drum machines, samplers, all effects listed | §4.2–§4.5 |
 | All instrument families | §4.6 |
 | Remix in a few taps | §5.3 (5 taps; 3 minimum) |
-| Child-game feel, concrete design | §2 (sizes, hex colors, fonts, motion specs) |
+| Game-like feel, concrete design | §2 (sizes, hex colors, fonts, motion specs) |
 | Advanced options hidden but reachable | §2.9 |
 
 ### 7.2 Theory Box data model
@@ -1071,12 +1099,12 @@ Each principle has a **rule** you can test and a **metric**.
   "id": "chord.triad.major",
   "category": "chords",
   "color": "#FF7AC8",
-  "title": { "kid": "Happy chord", "curious": "Major triad", "deep": "Major triad (4:5:6)" },
+  "title": { "feel": "Bright chord", "see": "Major triad", "math": "Major triad (4:5:6)" },
   "bindings": ["chordStamp", "chordStrip", "noteSelection.isMajorTriad"],
   "levels": {
-    "kid":     { "text": "Take a note, skip one, take one, skip one, take one!", "visual": "tower-3" },
-    "curious": { "text": "Major third (4) + minor third (3) = 7 semitones", "table": "triad-types" },
-    "deep":    { "math": ["\\frac{E}{C}=\\frac54", "\\frac{G}{E}=\\frac65", "\\frac54\\cdot\\frac65=\\frac32"] }
+    "feel":    { "text": "Take a note, skip one, take one, skip one, take one!", "visual": "tower-3" },
+    "see":     { "text": "Major third (4) + minor third (3) = 7 semitones", "table": "triad-types" },
+    "math":    { "math": ["\\frac{E}{C}=\\frac54", "\\frac{G}{E}=\\frac65", "\\frac54\\cdot\\frac65=\\frac32"] }
   },
   "live": { "root": "$song.key.root", "freqs": "fn:triadFrequencies(root, [0,4,7])" },
   "hearIt": [{ "label": "Play it", "action": "playChord", "args": { "intervals": [0, 4, 7] } }],
@@ -1111,7 +1139,7 @@ Each principle has a **rule** you can test and a **metric**.
 | **Plugin hosting on iPad/Android** | VST/CLAP are desktop formats; iPadOS hosts AUv3 only; Android has no standard plugin format | Desktop: VST3/AU/CLAP. iPad: AUv3. Android: built-in plugins only |
 | **Stem separation quality & speed on tablets** | Neural models are heavy | On-device for short loops (≤ 30 s), cloud for full songs (adult accounts / with parent consent) |
 | **FL project import** | `.flp` is proprietary and undocumented | Best-effort import + DAWproject/MIDI/stems as official interchange |
-| **Kid-friendly text accuracy** | Simplification can become wrong ("a third is always 4") | Three-level text reviewed by educators; Kid text says "a jump" and never contradicts Deep text |
+| **Plain-language accuracy** | Simplification can become wrong ("a third is always 4") | Three-depth text reviewed by educators; Feel-it text says "a jump" and never contradicts the Do-the-math text |
 | **Trademarks** | "808/909", "Auto-Tune" (registered trademark of Antares), FL plugin names | UI uses original names (e.g. **"Tune Buddy"**, never "Auto-Tune"); "-style" wording for drum machines; FL names only in internal docs and Pro "Coming from FL?" help |
 | **Voice synthesis ethics** | Cloning voices without consent | Only licensed, consented voice models; user's own voice requires explicit opt-in |
 
@@ -1129,3 +1157,13 @@ Each principle has a **rule** you can test and a **metric**.
 10. Défossez, A. et al., *Hybrid Demucs / Demucs v4* music source separation (Meta AI, MIT license), github.com/facebookresearch/demucs.
 11. Bitwig & PreSonus, *DAWproject* open exchange format (2023), github.com/bitwig/dawproject.
 12. US FTC, *Children's Online Privacy Protection Rule (COPPA)*; UK ICO, *Age Appropriate Design Code*.
+13. Bruner, J. S., *The Process of Education*, Harvard University Press, 1960; *Toward a Theory of Instruction*, 1966 (spiral curriculum; enactive, iconic and symbolic modes).
+14. Wood, D., Bruner, J. S. & Ross, G., "The Role of Tutoring in Problem Solving", *Journal of Child Psychology and Psychiatry*, 1976 (scaffolding); Vygotsky, L. S., *Mind in Society*, 1978 (zone of proximal development).
+15. Sweller, J., "Cognitive Load During Problem Solving", *Cognitive Science*, 1988; Sweller, J. & Cooper, G., "The Use of Worked Examples…", *Cognition and Instruction*, 1985; Mayer, R. E., *Multimedia Learning*, 2nd ed., Cambridge University Press, 2009.
+16. Roediger, H. L. & Karpicke, J. D., "Test-Enhanced Learning", *Psychological Science*, 2006; Cepeda, N. J. et al., "Distributed Practice in Verbal Recall Tasks", *Psychological Bulletin*, 2006.
+17. Kapur, M., "Productive Failure", *Cognition and Instruction*, 2008.
+18. Papert, S., *Mindstorms: Children, Computers, and Powerful Ideas*, Basic Books, 1980.
+19. Deci, E. L. & Ryan, R. M., "The 'What' and 'Why' of Goal Pursuits", *Psychological Inquiry*, 2000.
+20. Knowles, M. S., *The Modern Practice of Adult Education*, 1980.
+21. Gordon, E. E., *Learning Sequences in Music: A Contemporary Music Learning Theory* (audiation); Choksy, L., *The Kodály Method*; Orff, C. & Keetman, G., *Music for Children (Orff-Schulwerk)*.
+22. CAST, *Universal Design for Learning Guidelines* version 3.0, 2024.
