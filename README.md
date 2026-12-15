@@ -1,6 +1,6 @@
 # 22 Studio
 
-A music studio that feels like a game for any beginner, at any age, but has every feature of FL Studio.
+A professional music studio with a guided, step-by-step path for each kind of track (rap beat, drill, house, melodic EDM, pop with a singer, hardstyle, remix) and every feature of FL Studio. The theory is explained in plain words.
 
 - **Full specification:** [docs/SPEC.md](docs/SPEC.md)
   1. Feature list mapped to FL Studio equivalents
@@ -9,5 +9,7 @@ A music studio that feels like a game for any beginner, at any age, but has ever
   4. Plugin and instrument catalog
   5. Remix workflow (5 taps)
   6. Design principles (with testable metrics)
+  8. Guided production pipelines: research-based steps for each goal, with sources and the points where they disagree
 
-- **Interactive mockup** (tablet, playable): https://claude.ai/artifact/HJiLRJLGEhkb66s3DPp2Qi (private to the owner until shared)
+- **Mockup source:** [mockup/Main.dc.html](mockup/Main.dc.html)
+- **Interactive mockup** (desktop, playable): https://claude.ai/artifact/HJiLRJLGEhkb66s3DPp2Qi (private to the owner until shared)

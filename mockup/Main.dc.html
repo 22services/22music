@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>22 Studio guided production workspace</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible{outline:2px solid #2EC4B6;outline-offset:2px}
+.hov:hover{background:#262B36}
+.fade{animation:fade .25s ease-out}
+.sr{position:absolute;left:-9999px}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; display: grid; grid-template-rows: 60px 68px 44px minmax(0, 1fr) 30px; background: #0E1014; color: #ECEFF4; font-family: Inter, 'Segoe UI', system-ui, sans-serif; font-size: 14px; overflow: hidden">
+
+<!-- TOP BAR -->
+<header style="display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #161920; border-bottom: 1px solid #2A2F3B">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#2EC4B6"></rect><rect x="7" y="9" width="3" height="10" rx="1.5" fill="#0E1014"></rect><rect x="12.5" y="6" width="3" height="16" rx="1.5" fill="#0E1014"></rect><rect x="18" y="11" width="3" height="6" rx="1.5" fill="#0E1014"></rect></svg>
+    <span style="font-weight: 700; font-size: 16px; white-space: nowrap">22 Studio</span>
+  </div>
+  <span style="width: 1px; height: 28px; background: #2A2F3B"></span>
+  <div style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0">
+    <span style="font-weight: 600; font-size: 15px">Night Drive</span>
+    <span style="font-size: 12px; color: #A3ABBD; white-space: nowrap">{{goalSaved}}</span>
+  </div>
+  <div style="flex: 1"></div>
+  <div style="display: flex; align-items: center; gap: 6px">
+    <button aria-label="Stop" onClick="{{stop}}" class="hov" style="width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="#ECEFF4"></rect></svg>
+    </button>
+    <button aria-label="{{playLabel}}" onClick="{{togglePlay}}" style="width: 44px; height: 44px; border-radius: 50%; background: #2EC4B6; display: grid; place-items: center">
+      <sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="#0E1014"></rect><rect x="14" y="5" width="4" height="14" rx="1" fill="#0E1014"></rect></svg></sc-if>
+      <sc-if value="{{notPlaying}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#0E1014"></path></svg></sc-if>
+    </button>
+    <button aria-label="Record" class="hov" style="width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#F2545B"></circle></svg>
+    </button>
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A3ABBD; width: 76px; text-align: center">{{posLabel}}</span>
+  </div>
+  <div style="flex: 1"></div>
+  <div style="display: flex; align-items: center; gap: 2px; background: #1F232C; border: 1px solid #2A2F3B; border-radius: 8px; height: 40px; padding: 0 2px">
+    <button aria-label="Slower" onClick="{{slower}}" class="hov" style="width: 30px; height: 34px; border-radius: 6px; font-size: 16px">−</button>
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; min-width: 70px; text-align: center; white-space: nowrap">{{bpmLabel}}</span>
+    <button aria-label="Faster" onClick="{{faster}}" class="hov" style="width: 30px; height: 34px; border-radius: 6px; font-size: 16px">+</button>
+    <button aria-label="Learn: tempo" onClick="{{openTempo}}" class="hov" style="width: 30px; height: 34px; border-radius: 6px; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"></path></svg></button>
+  </div>
+  <div style="display: flex; align-items: center; gap: 2px; background: #1F232C; border: 1px solid #2A2F3B; border-radius: 8px; height: 40px; padding: 0 2px">
+    <button onClick="{{cycleKey}}" class="hov" style="height: 34px; padding: 0 10px; border-radius: 6px; font-weight: 600; white-space: nowrap">{{key}}</button>
+    <button aria-label="Learn: key" onClick="{{openKey}}" class="hov" style="width: 30px; height: 34px; border-radius: 6px; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"></path></svg></button>
+  </div>
+  <button aria-label="Time signature 4/4, learn more" onClick="{{openTime}}" class="hov" style="height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid #2A2F3B; background: #1F232C; font-family: 'JetBrains Mono', monospace">4/4</button>
+  <div style="display: flex; gap: 2px">
+    <button aria-label="Undo" onClick="{{undo}}" class="hov" style="width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; opacity: {{undoOp}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ECEFF4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg></button>
+    <button aria-label="Redo" onClick="{{redo}}" class="hov" style="width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; opacity: {{redoOp}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ECEFF4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"></path><path d="M20 9H10a6 6 0 0 0 0 12h3"></path></svg></button>
+  </div>
+  <div role="group" aria-label="Mode" style="display: flex; background: #1F232C; border: 1px solid #2A2F3B; border-radius: 8px; padding: 2px">
+    <sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+      <button onClick="{{m.pick}}" style="height: 34px; padding: 0 12px; border-radius: 6px; font-weight: 600; font-size: 13px; background: {{m.bg}}; color: {{m.fg}}">{{m.n}}</button>
+    </sc-for>
+  </div>
+  <button onClick="{{goExport}}" style="height: 40px; padding: 0 16px; border-radius: 8px; background: #ECEFF4; color: #0E1014; font-weight: 700">Export</button>
+</header>
+
+<!-- PIPELINE STEPPER -->
+<nav aria-label="Production steps" style="display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #12151B; border-bottom: 1px solid #2A2F3B">
+  <span style="font-size: 12px; font-weight: 600; color: #A3ABBD; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap">{{goalShort}}</span>
+  <div style="flex: 1; display: flex; align-items: center; min-width: 0">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="7">
+      <button onClick="{{s.go}}" aria-current="{{s.cur}}" style="flex: 1; min-width: 0; height: 46px; margin-left: {{s.ml}}; clip-path: {{s.clip}}; background: {{s.bg}}; color: {{s.fg}}; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; padding: 0 18px">
+        <sc-if value="{{s.done}}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7FE3D9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if><span style="overflow: hidden; text-overflow: ellipsis">{{s.n}}</span>
+      </button>
+    </sc-for>
+  </div>
+</nav>
+
+<!-- WORKSPACE TABS -->
+<div role="tablist" aria-label="Workspaces" style="display: flex; align-items: stretch; gap: 4px; padding: 0 16px; background: #161920; border-bottom: 1px solid #2A2F3B">
+  <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="8">
+    <button role="tab" aria-selected="{{tb.on}}" onClick="{{tb.go}}" style="padding: 0 14px; font-size: 14px; font-weight: {{tb.fw}}; color: {{tb.fg}}; border-bottom: 2px solid {{tb.line}}; white-space: nowrap">{{tb.n}}</button>
+  </sc-for>
+</div>
+
+<!-- MAIN -->
+<div style="display: grid; grid-template-columns: 210px minmax(0, 1fr) {{guideW}}; min-height: 0">
+
+  <!-- TRACK LIST -->
+  <aside aria-label="Tracks" style="background: #12151B; border-right: 1px solid #2A2F3B; padding: 12px 10px; display: flex; flex-direction: column; gap: 6px; overflow: auto">
+    <span style="font-size: 12px; font-weight: 600; color: #A3ABBD; text-transform: uppercase; letter-spacing: .06em; padding: 0 4px 4px">Tracks</span>
+    <sc-for list="{{tracks}}" as="tr" hint-placeholder-count="6">
+      <div style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 6px 0 0; border-radius: 8px; background: #1A1E26; overflow: hidden">
+        <span style="width: 4px; align-self: stretch; background: {{tr.c}}"></span>
+        <button onClick="{{tr.tap}}" style="flex: 1; min-width: 0; text-align: left; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 44px">{{tr.n}}</button>
+        <button aria-label="{{tr.mLabel}}" onClick="{{tr.mute}}" style="width: 28px; height: 28px; border-radius: 6px; font-size: 12px; font-weight: 700; background: {{tr.mBg}}; color: {{tr.mFg}}">M</button>
+        <button aria-label="{{tr.sLabel}}" onClick="{{tr.solo}}" style="width: 28px; height: 28px; border-radius: 6px; font-size: 12px; font-weight: 700; background: {{tr.sBg}}; color: {{tr.sFg}}">S</button>
+      </div>
+    </sc-for>
+    <button class="hov" style="height: 40px; border-radius: 8px; border: 1px dashed #3A4150; color: #A3ABBD; font-weight: 500">+ Add track</button>
+  </aside>
+
+  <!-- WORKSPACE -->
+  <main style="padding: 18px 22px; overflow: auto; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+
+    <sc-if value="{{isSetup}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: baseline; gap: 12px"><h1 style="margin: 0; font-size: 22px; font-weight: 700; white-space: nowrap">What are you making?</h1><span style="color: #A3ABBD">Each goal comes with its own step-by-step path.</span></div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{goals}}" as="g" hint-placeholder-count="7">
+          <button onClick="{{g.pick}}" style="text-align: left; padding: 12px 14px; border-radius: 10px; background: {{g.bg}}; border: 1px solid {{g.border}}; display: flex; flex-direction: column; gap: 5px">
+            <span style="display: flex; justify-content: space-between; gap: 10px; width: 100%"><span style="font-weight: 700; font-size: 15px">{{g.n}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3ABBD; white-space: nowrap">{{g.range}}</span></span>
+            <span style="font-size: 13px; color: #A3ABBD; line-height: 1.4">{{g.d}}</span>
+            <span style="font-size: 12px; color: #7FE3D9; line-height: 1.4">{{g.path}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+        <span style="color: #A3ABBD; font-size: 13px">Key</span>
+        <div style="display: flex; background: #1F232C; border: 1px solid #2A2F3B; border-radius: 8px; padding: 2px">
+          <sc-for list="{{keyOpts}}" as="k" hint-placeholder-count="2"><button onClick="{{k.pick}}" style="height: 34px; padding: 0 12px; border-radius: 6px; font-weight: 600; font-size: 13px; background: {{k.bg}}; color: {{k.fg}}">{{k.n}}</button></sc-for>
+        </div>
+        <label style="display: flex; align-items: center; gap: 8px; flex: 1; min-width: 260px; height: 40px; padding: 0 12px; border-radius: 8px; background: #1F232C; border: 1px solid #2A2F3B">
+          <span style="color: #A3ABBD; font-size: 13px; white-space: nowrap">Reference track</span>
+          <input type="text" placeholder="A song you want yours to sound like" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #ECEFF4; font: inherit">
+        </label>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isBeat}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <h1 style="margin: 0; font-size: 20px; font-weight: 700">Beat</h1>
+        <span style="color: #A3ABBD; font-size: 13px; white-space: nowrap">Step sequencer · 1 bar · 16 steps</span>
+        <div style="flex: 1"></div>
+        <button onClick="{{openSwing}}" class="hov" style="height: 36px; padding: 0 10px; border-radius: 8px; color: #F5B83D; font-weight: 600; font-size: 13px; white-space: nowrap">{{swingLabel}}</button>
+        <label style="display: flex; align-items: center"><span class="sr">Swing amount</span><input type="range" min="0" max="100" value="{{wobble}}" onChange="{{setWobble}}" style="width: 120px; accent-color: #2EC4B6"></label>
+        <button onClick="{{loadPreset}}" class="hov" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #2A2F3B; font-weight: 600; font-size: 13px; white-space: nowrap">{{presetLabel}}</button>
+      </div>
+      <div style="display: grid; grid-template-columns: 110px repeat(16, minmax(0, 1fr)); gap: 6px">
+        <span></span>
+        <sc-for list="{{cols}}" as="c" hint-placeholder-count="16"><span style="height: 18px; border-radius: 3px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{c.fg}}; background: {{c.bg}}; display: grid; place-items: center">{{c.n}}</span></sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+          <div style="display: grid; grid-template-columns: 110px repeat(16, minmax(0, 1fr)); gap: 6px; align-items: center">
+            <button onClick="{{r.tap}}" class="hov" style="height: 52px; border-radius: 8px; display: flex; align-items: center; gap: 8px; padding: 0 8px; font-weight: 500; text-align: left; white-space: nowrap"><span style="width: 8px; height: 8px; flex: none; border-radius: 2px; background: {{r.c}}"></span>{{r.n}}</button>
+            <sc-for list="{{r.pads}}" as="p" hint-placeholder-count="16">
+              <button aria-label="{{p.label}}" aria-pressed="{{p.on}}" onClick="{{p.toggle}}" style="height: 52px; border-radius: 6px; background: {{p.bg}}; box-shadow: {{p.shadow}}"></button>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isMelody}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <h1 style="margin: 0; font-size: 20px; font-weight: 700; white-space: nowrap">Melody</h1>
+        <span style="color: #A3ABBD; font-size: 13px; flex: 1">{{melSub}}</span>
+        <button onClick="{{openScale}}" class="hov" style="height: 36px; padding: 0 10px; border-radius: 8px; color: #F5B83D; font-weight: 600; font-size: 13px; white-space: nowrap">Learn the scale</button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{chords}}" as="ch" hint-placeholder-count="7">
+          <button onClick="{{ch.play}}" style="height: 54px; border-radius: 8px; background: {{ch.bg}}; border: 1px solid {{ch.border}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+            <span style="font-weight: 700; font-size: 16px">{{ch.n}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A3ABBD">{{ch.r}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: 52px repeat(16, minmax(0, 1fr)); gap: 4px">
+        <span></span>
+        <sc-for list="{{cols}}" as="c" hint-placeholder-count="16"><span style="height: 16px; border-radius: 3px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{c.fg}}; background: {{c.bg}}; display: grid; place-items: center">{{c.n}}</span></sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <sc-for list="{{lanes}}" as="ln" hint-placeholder-count="7">
+          <div style="display: grid; grid-template-columns: 52px repeat(16, minmax(0, 1fr)); gap: 4px; height: 40px">
+            <button onClick="{{ln.tap}}" style="border-radius: 6px; background: {{ln.lbg}}; font-weight: 700; color: {{ln.lfg}}">{{ln.n}}</button>
+            <sc-for list="{{ln.cells}}" as="cl" hint-placeholder-count="16">
+              <button aria-label="{{cl.label}}" onClick="{{cl.toggle}}" style="border-radius: 4px; background: {{cl.bg}}; box-shadow: {{cl.shadow}}"></button>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isSong}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <h1 style="margin: 0; font-size: 20px; font-weight: 700">Song</h1>
+        <span style="color: #A3ABBD; font-size: 13px; flex: 1">{{songSummary}}</span>
+        <button onClick="{{openBars}}" class="hov" style="height: 36px; padding: 0 10px; border-radius: 8px; color: #F5B83D; font-weight: 600; font-size: 13px; white-space: nowrap">Why blocks of 8 and 16?</button>
+      </div>
+      <div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px; align-items: center">
+        <span></span>
+        <div style="display: flex; gap: 2px">
+          <sc-for list="{{sections}}" as="sc" hint-placeholder-count="7">
+            <div style="width: {{sc.w}}; min-width: 0; height: 40px; border-radius: 6px; background: #232833; padding: 4px 6px; box-sizing: border-box; overflow: hidden">
+              <div style="font-weight: 600; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sc.n}}</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A3ABBD; white-space: nowrap">{{sc.bars}}</div>
+            </div>
+          </sc-for>
+        </div>
+        <sc-for list="{{lanesSong}}" as="ls" hint-placeholder-count="5">
+          <span style="font-weight: 500; display: flex; align-items: center; gap: 8px; white-space: nowrap"><span style="width: 8px; height: 8px; flex: none; border-radius: 2px; background: {{ls.c}}"></span>{{ls.n}}</span>
+          <div style="display: flex; gap: 2px; height: 60px">
+            <sc-for list="{{ls.segs}}" as="sg" hint-placeholder-count="7">
+              <div style="width: {{sg.w}}; min-width: 0; border-radius: 6px; background: {{sg.bg}}; border: 1px solid {{sg.border}}; box-sizing: border-box"></div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isMix}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <h1 style="margin: 0; font-size: 20px; font-weight: 700">Mix</h1>
+        <span style="color: #A3ABBD; font-size: 13px; flex: 1">Click a level to learn about decibels. A safety limiter on the master prevents clipping.</span>
+        <button onClick="{{openSpace}}" class="hov" style="height: 36px; padding: 0 10px; border-radius: 8px; color: #F5B83D; font-weight: 600; font-size: 13px; white-space: nowrap">Where sounds live</button>
+      </div>
+      <div style="display: flex; gap: 8px; flex: 1; min-height: 0">
+        <sc-for list="{{strips}}" as="st" hint-placeholder-count="7">
+          <div style="flex: 1; min-width: 0; border-radius: 10px; background: {{st.card}}; border: 1px solid #2A2F3B; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 6px">
+            <span style="width: 100%; height: 4px; border-radius: 2px; background: {{st.c}}"></span>
+            <span style="font-weight: 600; white-space: nowrap">{{st.n}}</span>
+            <span style="font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 3px 8px; border-radius: 4px; background: {{st.tagBg}}; color: {{st.tagFg}}">{{st.tag}}</span>
+            <label style="display: flex; flex: 1; min-height: 0"><span class="sr">{{st.n}}</span>
+              <input type="range" min="0" max="100" value="{{st.v}}" onChange="{{st.set}}" style="writing-mode: vertical-lr; direction: rtl; height: 100%; min-height: 200px; width: 40px; accent-color: {{st.c}}">
+            </label>
+            <button onClick="{{st.open}}" class="hov" style="height: 36px; padding: 0 8px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; white-space: nowrap">{{st.dbLabel}}</button>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isSounds}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <h1 style="margin: 0; font-size: 20px; font-weight: 700; white-space: nowrap">Sounds</h1>
+        <label style="flex: 1; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 8px; background: #1F232C; border: 1px solid #2A2F3B">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3ABBD" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+          <span class="sr">Search sounds</span>
+          <input type="search" placeholder="dark piano, hard 808, euphoric lead…" style="flex: 1; border: 0; outline: none; background: transparent; color: #ECEFF4; font: inherit">
+        </label>
+      </div>
+      <span style="color: #A3ABBD; font-size: 13px">{{previewLabel}}</span>
+      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{fams}}" as="fm" hint-placeholder-count="10">
+          <button onClick="{{fm.tap}}" class="hov" style="text-align: left; padding: 12px; border-radius: 10px; background: #1A1E26; border: 1px solid #2A2F3B; display: flex; flex-direction: column; gap: 8px; min-height: 108px">
+            <span style="width: 28px; height: 4px; border-radius: 2px; background: {{fm.c}}"></span>
+            <span style="font-weight: 600">{{fm.n}}</span>
+            <span style="font-size: 12px; color: #A3ABBD; line-height: 1.4">{{fm.ex}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isRemix}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <h1 style="margin: 0; font-size: 20px; font-weight: 700">Remix</h1>
+        <span style="height: 28px; padding: 0 10px; border-radius: 6px; background: #232833; font-size: 12px; font-weight: 600; display: flex; align-items: center; white-space: nowrap">{{rxTapsLabel}}</span>
+        <div style="flex: 1"></div>
+        <button onClick="{{rxReset}}" class="hov" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #2A2F3B; font-weight: 600; font-size: 13px">Start over</button>
+      </div>
+      <sc-if value="{{rxEmpty}}" hint-placeholder-val="{{ true }}">
+        <div style="height: 200px; border-radius: 12px; border: 2px dashed #3A4150; background: #14171D; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px">
+          <span style="font-size: 18px; font-weight: 700">Drop an acapella, stems or a full song</span>
+          <span style="color: #A3ABBD; font-size: 13px">Tempo, key and stems are detected automatically. Check the rights before you release.</span>
+          <button onClick="{{rxLoad}}" style="height: 44px; padding: 0 16px; border-radius: 8px; background: #ECEFF4; color: #0E1014; font-weight: 700">Import the demo acapella (92 BPM, B♭ minor)</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{rxLoaded}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button onClick="{{openRemix}}" class="hov" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #1D4F4A; background: #14302D; font-weight: 600; font-size: 13px">{{rxTempoLabel}}</button>
+          <button onClick="{{openRemix}}" class="hov" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #1D4F4A; background: #14302D; font-weight: 600; font-size: 13px">Key B♭ minor → A minor (−1 semitone) ✓</button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{stems}}" as="sm" hint-placeholder-count="4">
+            <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) 64px; gap: 8px; align-items: center">
+              <span style="font-weight: 500; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{sm.c}}"></span>{{sm.n}}</span>
+              <div style="height: 44px; border-radius: 6px; background: #1A1E26; opacity: {{sm.op}}; display: flex; align-items: center; gap: 2px; padding: 0 8px; overflow: hidden">
+                <sc-for list="{{sm.wave}}" as="wv" hint-placeholder-count="60"><span style="flex: 1; height: {{wv.h}}; border-radius: 1px; background: {{sm.c}}"></span></sc-for>
+              </div>
+              <button onClick="{{sm.toggle}}" style="height: 36px; border-radius: 6px; font-weight: 600; font-size: 13px; background: {{sm.bBg}}; color: {{sm.bFg}}">{{sm.b}}</button>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: stretch">
+          <button onClick="{{rxShake}}" style="padding: 0 18px; border-radius: 8px; background: #2EC4B6; color: #0E1014; font-weight: 700; min-height: 56px; white-space: nowrap">Generate 3 ideas</button>
+          <sc-for list="{{vars}}" as="va" hint-placeholder-count="3">
+            <button class="fade" onClick="{{va.pick}}" style="flex: 1; min-width: 0; text-align: left; padding: 8px 12px; border-radius: 8px; background: {{va.bg}}; border: 1px solid {{va.border}}; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-weight: 600">{{va.n}}</span><span style="font-size: 12px; color: #A3ABBD; line-height: 1.35">{{va.d}}</span>
+            </button>
+          </sc-for>
+          <button onClick="{{rxAdd}}" style="padding: 0 16px; border-radius: 8px; font-weight: 700; white-space: nowrap; background: {{addBg}}; color: {{addFg}}">{{addLabel}}</button>
+        </div>
+        <sc-if value="{{rxDone}}" hint-placeholder-val="{{ false }}">
+          <p class="fade" style="margin: 0; padding: 10px 14px; border-radius: 8px; background: #14302D; border: 1px solid #1D4F4A; font-size: 13px">{{rxDoneLabel}}</p>
+        </sc-if>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{isExport}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <h1 style="margin: 0; font-size: 20px; font-weight: 700">Export</h1>
+        <span style="color: #A3ABBD; font-size: 13px; flex: 1">Choose what to deliver. Everything renders at studio quality.</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{exports}}" as="ex" hint-placeholder-count="6">
+          <button onClick="{{ex.toggle}}" aria-pressed="{{ex.on}}" style="text-align: left; padding: 14px; border-radius: 10px; background: {{ex.bg}}; border: 1px solid {{ex.border}}; display: flex; gap: 10px; align-items: flex-start">
+            <span style="width: 20px; height: 20px; flex: none; border-radius: 5px; border: 2px solid {{ex.box}}; background: {{ex.fill}}; display: grid; place-items: center; box-sizing: border-box"><sc-if value="{{ex.on}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0E1014" stroke-width="4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if></span>
+            <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">{{ex.n}}</span><span style="font-size: 12px; color: #A3ABBD; line-height: 1.4">{{ex.d}}</span></span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center">
+        <button onClick="{{doExport}}" style="height: 44px; padding: 0 20px; border-radius: 8px; background: #2EC4B6; color: #0E1014; font-weight: 700; white-space: nowrap">{{exportLabel}}</button>
+        <span style="color: #A3ABBD; font-size: 13px">{{exportNote}}</span>
+      </div>
+    </sc-if>
+  </main>
+
+  <!-- GUIDE PANEL -->
+  <sc-if value="{{guided}}" hint-placeholder-val="{{ true }}">
+  <aside aria-label="Step guide" style="background: #161920; border-left: 1px solid #2A2F3B; overflow: auto; display: flex; flex-direction: column">
+    <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #2A2F3B">
+      <span style="font-size: 12px; font-weight: 600; color: #7FE3D9; text-transform: uppercase; letter-spacing: .06em">{{stepHead}}</span>
+      <h2 style="margin: 0; font-size: 20px; font-weight: 700">{{stepName}}</h2>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <sc-for list="{{tasks}}" as="tk" hint-placeholder-count="3">
+          <button onClick="{{tk.toggle}}" aria-pressed="{{tk.on}}" class="hov" style="display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 7px 8px; border-radius: 8px; min-height: 36px">
+            <span style="width: 18px; height: 18px; flex: none; margin-top: 1px; border-radius: 5px; border: 2px solid {{tk.box}}; background: {{tk.fill}}; display: grid; place-items: center; box-sizing: border-box"><sc-if value="{{tk.on}}" hint-placeholder-val="{{ false }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0E1014" stroke-width="4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if></span>
+            <span style="line-height: 1.45; color: {{tk.fg}}; text-decoration: {{tk.dec}}">{{tk.t}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{hasActions}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; gap: 6px; flex-wrap: wrap">
+          <sc-for list="{{actions}}" as="ac" hint-placeholder-count="2"><button onClick="{{ac.run}}" class="hov" style="height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid #2A2F3B; font-size: 13px; font-weight: 600">{{ac.n}}</button></sc-for>
+        </div>
+      </sc-if>
+      <button onClick="{{next}}" style="height: 46px; border-radius: 8px; background: {{nextBg}}; color: {{nextFg}}; font-weight: 700">{{nextLabel}}</button>
+    </div>
+
+    <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"></path></svg>
+        <div style="display: flex; flex-direction: column; min-width: 0">
+          <span style="font-size: 12px; font-weight: 600; color: #F5B83D; text-transform: uppercase; letter-spacing: .06em">{{whyLabel}}</span>
+          <span style="font-weight: 700; font-size: 16px">{{t.title}}</span>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Depth" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #1F232C; border: 1px solid #2A2F3B; border-radius: 8px; padding: 2px">
+        <sc-for list="{{depths}}" as="d" hint-placeholder-count="3">
+          <button role="tab" aria-selected="{{d.on}}" onClick="{{d.pick}}" style="height: 34px; border-radius: 6px; font-size: 12.5px; font-weight: 600; background: {{d.bg}}; color: {{d.fg}}; white-space: nowrap">{{d.n}}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{showCircle}}" hint-placeholder-val="{{ false }}">
+        <div style="position: relative; width: 220px; height: 220px; align-self: center; border-radius: 50%; border: 1px solid #2A2F3B; background: #12151B; flex: none">
+          <sc-for list="{{circle}}" as="cn" hint-placeholder-count="12">
+            <span style="position: absolute; left: {{cn.x}}; top: {{cn.y}}; width: 34px; height: 34px; border-radius: 50%; background: {{cn.bg}}; color: {{cn.fg}}; font-weight: 600; font-size: 12px; display: grid; place-items: center">{{cn.n}}</span>
+          </sc-for>
+          <span style="position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: 11px; color: #A3ABBD; line-height: 1.4">clockwise<br>+7 semitones<br>+1 sharp</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{showCols}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: flex-end; gap: 5px; height: 190px; flex: none; border-bottom: 1px solid #2A2F3B">
+          <sc-for list="{{colsVis}}" as="cv" hint-placeholder-count="8">
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #A3ABBD; white-space: nowrap">{{cv.sub}}</span>
+              <span class="fade" style="width: 100%; height: {{cv.h}}; border-radius: 4px 4px 0 0; background: {{cv.c}}"></span>
+              <span style="font-size: 12px; font-weight: 600; white-space: nowrap; padding-bottom: 4px">{{cv.label}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{showRows}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{rowsVis}}" as="rv" hint-placeholder-count="2">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 12px; color: #A3ABBD">{{rv.label}}</span>
+              <div style="display: flex; gap: 2px; height: 32px">
+                <sc-for list="{{rv.segs}}" as="sg" hint-placeholder-count="4"><span class="fade" style="width: {{sg.w}}; border-radius: 4px; background: {{sg.c}}; color: {{sg.fg}}; font-size: 11px; font-weight: 600; display: grid; place-items: center; overflow: hidden; white-space: nowrap">{{sg.t}}</span></sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #D5DAE3; text-wrap: pretty">{{t.text}}</p>
+      <sc-if value="{{hasLines}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <sc-for list="{{t.lines}}" as="ml" hint-placeholder-count="4"><span style="padding: 7px 10px; border-radius: 6px; background: #12151B; border: 1px solid #232833; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.45">{{ml.s}}</span></sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{hasUse}}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{t.use}}" class="hov" style="min-height: 40px; border-radius: 8px; border: 1px solid #5A4A1E; color: #F5B83D; font-weight: 600">{{t.useLabel}}</button>
+      </sc-if>
+      <span style="font-size: 12px; color: #8A93A6; line-height: 1.5">Numbers are calculated from your project as it is now.</span>
+    </div>
+  </aside>
+  </sc-if>
+</div>
+
+<!-- STATUS BAR -->
+<footer style="display: flex; align-items: center; gap: 16px; padding: 0 16px; background: #12151B; border-top: 1px solid #2A2F3B; font-size: 12px; color: #A3ABBD">
+  <span style="display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #2EC4B6"></span>{{status}}</span>
+  <div style="flex: 1"></div>
+  <span style="font-family: 'JetBrains Mono', monospace">{{footLabel}}</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startGoal":{"editor":"enum","options":["trap","drill","house","edm","pop","hard","remix"],"default":"trap"},"$preview":{"width":1440,"height":900}}'>
+const FC = { kick: '#F2545B', snare: '#F28C38', hat: '#F5C542', shaker: '#A3E635', bass: '#8B6CF6', keys: '#38BDF8', vox: '#EC6FA9' };
+const ROWS = [['kick', 'Kick'], ['snare', 'Clap'], ['hat', 'Hi-hat'], ['shaker', 'Perc'], ['bass', '808 / Bass']];
+const FAMS = [['Drums', '#F2545B', 'Kicks · claps · 808 kits · breaks', 'kick'], ['Bass', '#8B6CF6', '808 · sub · Reese · electric', 'bass'], ['Piano & keys', '#38BDF8', 'Grand · electric · organ', 'keys'], ['Guitar', '#F28C38', 'Acoustic · electric · nylon', 'guitar'], ['Synth', '#2EC4B6', 'Leads · pads · plucks · supersaw', 'synth'], ['Strings', '#EC6FA9', 'Violin · cello · orchestral', 'strings'], ['Brass', '#C9963A', 'Trumpet · horn · stabs', 'brass'], ['Woodwinds', '#4ADE80', 'Flute · sax · clarinet', 'wind'], ['Percussion', '#A3E635', 'Shakers · congas · rims', 'shaker'], ['Vocals', '#5B7CFA', 'Chops · choirs · ad-libs', 'vox']];
+const KEYS = {
+  'C major': { sc: [0, 2, 4, 5, 7, 9, 11], nm: ['C', 'D', 'E', 'F', 'G', 'A', 'B'], bass: 65.41, bassLbl: 'C2', ch: [['C', 'I', [0, 4, 7]], ['Dm', 'ii', [2, 5, 9]], ['Em', 'iii', [4, 7, 11]], ['F', 'IV', [5, 9, 12]], ['G', 'V', [7, 11, 14]], ['Am', 'vi', [9, 12, 16]], ['B°', 'vii°', [11, 14, 17]]] },
+  'A minor': { sc: [-3, -1, 0, 2, 4, 5, 7], nm: ['A', 'B', 'C', 'D', 'E', 'F', 'G'], bass: 55, bassLbl: 'A1', ch: [['Am', 'i', [-3, 0, 4]], ['B°', 'ii°', [-1, 2, 5]], ['C', 'III', [0, 4, 7]], ['Dm', 'iv', [2, 5, 9]], ['Em', 'v', [4, 7, 11]], ['F', 'VI', [5, 9, 12]], ['G', 'VII', [7, 11, 14]]] }
+};
+const NN = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+const nn = (x) => NN[((x % 12) + 12) % 12];
+const PRE = {
+  trap: { kick: [0, 7, 10], snare: [8], hat: [0, 2, 4, 6, 8, 10, 12, 13, 14, 15], shaker: [6, 14], bass: [0, 7, 10] },
+  drill: { kick: [0, 7, 11], snare: [8], hat: [0, 3, 6, 8, 11, 14], shaker: [4, 12], bass: [0, 7, 11, 14] },
+  house: { kick: [0, 4, 8, 12], snare: [4, 12], hat: [2, 6, 10, 14], shaker: [1, 3, 5, 7, 9, 11, 13, 15], bass: [2, 6, 10, 14] },
+  edm: { kick: [0, 4, 8, 12], snare: [4, 12], hat: [2, 6, 10, 14], shaker: [], bass: [0, 3, 6, 8, 11, 14] },
+  pop: { kick: [0, 6, 8], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14], shaker: [3, 11], bass: [0, 6, 8, 14] },
+  hard: { kick: [0, 4, 8, 12], snare: [4, 12], hat: [2, 6, 10, 14], shaker: [], bass: [2, 6, 10, 14] },
+  remix: { kick: [0, 4, 8, 12], snare: [4, 12], hat: [2, 6, 10, 14], shaker: [3, 7, 11, 15], bass: [0, 3, 8, 11] }
+};
+const MIXT = ['Mix', 'mix', 'loud', ['Balance kick and bass first: they must not overlap', 'Duck the bass when the kick hits (sidechain)', 'Then fit everything else around them'], []];
+const MASTER = ['Master', 'export', 'loud', ['Light limiter for loudness, without squashing the drums', 'Check on headphones, in a car and on a phone', 'Export WAV 24-bit and an MP3'], []];
+const RAPEND = [
+  ['Arrange', 'song', 'bars', ['Intro 8 · Hook 8 · Verse 16 · Hook 8', 'Mute the 808 for the first 4 bars of a verse, then bring it back', 'Change one thing every 8 bars'], []],
+  ['Vocal space', 'mix', 'space', ['Lower hi-hats and claps a little: they fight with the voice', 'Keep about 6 dB of headroom: no limiter on the beat you send', 'Pan extra parts left and right'], [['Set master to −6 dB', 'headroom']]],
+  ['Export', 'export', 'loud', ['Beat as WAV 24-bit', 'Stems (one file per track) for the engineer', 'Tagged MP3 preview to send to artists'], []]
+];
+const GOALS = {
+  trap: { n: 'Rap beat (trap)', short: 'Rap beat', range: '130–150 BPM', bpm: 140, key: 'A minor', sw: 0, d: 'Rap instrumentals in the French and US trap style: dark loop, half-time drums, heavy 808, space for the voice.',
+    struct: [['Intro', 8], ['Hook', 8], ['Verse 1', 16], ['Hook', 8], ['Verse 2', 16], ['Hook', 8], ['Outro', 4]],
+    steps: [['Setup', 'setup', 'tempo', ['Choose the goal: Rap beat', 'Tempo 140 BPM (it feels like 70: half-time)', 'A minor key for a darker mood', 'Pick a reference track to compare with'], [['Set 140 BPM', 'bpm:140'], ['Use A minor', 'key:A minor']]],
+      ['Melody', 'melody', 'scale', ['Write a 2–4 bar loop with 3 to 5 notes', 'Use a dark sound: piano, bell, pluck or a sample', 'Leave gaps: the rapper fills them'], []],
+      ['Drums', 'beat', 'groove', ['Kick on beat 1, clap on beat 3 (half-time)', 'Hi-hats in 1/8 notes, then 1/16 or triplet rolls at the end of phrases', 'Keep hi-hats short and not too loud'], [['Load trap drums', 'preset']]],
+      ['808', 'beat', 'bass808', ['808 plays the root note of each chord', 'Add slides between some notes', 'Light saturation so phones can hear it'], []]].concat(RAPEND) },
+  drill: { n: 'Drill', short: 'Drill', range: '140–150 BPM', bpm: 144, key: 'A minor', sw: 0, d: 'UK and French drill: cold minor melodies, sliding 808s, off-beat kicks and skipping triplet hats.',
+    struct: [['Intro', 8], ['Hook', 8], ['Verse 1', 16], ['Hook', 8], ['Verse 2', 16], ['Hook', 8], ['Outro', 4]],
+    steps: [['Setup', 'setup', 'tempo', ['Choose the goal: Drill', 'Tempo 140–150 BPM, half-time feel', 'A minor (or any minor key)'], [['Set 144 BPM', 'bpm:144'], ['Use A minor', 'key:A minor']]],
+      ['Dark melody', 'melody', 'scale', ['Slow, sad notes on piano, strings or choir', 'A short motif that repeats', 'Try a counter-melody higher up'], []],
+      ['Drums', 'beat', 'groove', ['Clap or snare on beat 3', 'Kicks off the beat (syncopated)', 'Hi-hats in triplet groups that skip'], [['Load drill drums', 'preset']]],
+      ['Sliding 808', 'beat', 'bass808', ['Long 808 notes that glide between pitches', 'Place 808 hits between the kicks', 'Every glide lands on a note of the key'], []]].concat(RAPEND) },
+  house: { n: 'House', short: 'House', range: '120–128 BPM', bpm: 124, key: 'A minor', sw: 20, d: 'Club music built on a four-on-the-floor kick, a groovy bassline and chord stabs, arranged in 16-bar blocks.',
+    struct: [['Intro', 16], ['Build', 8], ['Drop', 16], ['Breakdown', 16], ['Build', 8], ['Drop', 16], ['Outro', 16]],
+    steps: [['Setup', 'setup', 'tempo', ['Choose the goal: House', 'Tempo 120–128 BPM', 'Add a little swing for groove'], [['Set 124 BPM', 'bpm:124']]],
+      ['Groove', 'beat', 'groove', ['Kick on every beat (four-on-the-floor)', 'Clap on beats 2 and 4', 'Open hi-hat on the off-beats'], [['Load house drums', 'preset']]],
+      ['Bassline', 'beat', 'bass808', ['Bass on the off-beats, between the kicks', 'Stay on the root, add one passing note', 'Duck it under the kick'], []],
+      ['Chords & hook', 'melody', 'chord', ['2–4 chords that loop', 'Piano or synth stabs on the off-beats', 'A short vocal or synth hook'], []],
+      ['Arrange', 'song', 'bars', ['Work in 16-bar blocks', 'DJ-friendly intro: add one element every 8 bars', 'Breakdown without kick, then build and drop'], []],
+      MIXT, MASTER] },
+  edm: { n: 'Melodic EDM (Avicii-style)', short: 'Melodic EDM', range: '124–128 BPM', bpm: 128, key: 'C major', sw: 0, d: 'Song-first dance music: a hook you can sing, played on piano, then bright chords, layered leads and a big drop.',
+    struct: [['Intro', 8], ['Verse', 16], ['Build', 8], ['Drop', 16], ['Breakdown', 16], ['Build', 8], ['Drop', 16], ['Outro', 8]],
+    steps: [['Setup', 'setup', 'tempo', ['Choose the goal: Melodic EDM', 'Tempo 124–128 BPM', 'Major key for an uplifting feel'], [['Set 128 BPM', 'bpm:128'], ['Use C major', 'key:C major']]],
+      ['Hook', 'melody', 'scale', ['Write the hook on piano first: you should be able to sing it', 'Repeat it with one small change the second time', 'Stay inside the scale lanes'], []],
+      ['Chords', 'melody', 'chord', ['Put 4 chords under the hook, e.g. I–V–vi–IV', 'Each chord should contain the main hook note', 'Try the vi chord for emotion'], []],
+      ['Sound design', 'sounds', 'wave', ['Layer the lead: piano + bright saw synth', 'Add reverb and tempo-synced delay', 'Pick one signature sound'], []],
+      ['Drums & bass', 'beat', 'groove', ['Four-on-the-floor kick, clap on 2 and 4', 'Bass follows the chord roots', 'Sidechain the chords to the kick'], [['Load EDM drums', 'preset']]],
+      ['Arrange', 'song', 'bars', ['Intro → verse → build → drop', 'Breakdown with only piano and vocal', 'Biggest drop at the end'], []],
+      MIXT, MASTER] },
+  pop: { n: 'Pop dance with a singer (Guetta-style)', short: 'Pop + singer', range: '118–128 BPM', bpm: 124, key: 'C major', sw: 0, d: 'A real song first (chords, topline, lyrics), sung by a vocalist, then dance production and a drop built around the voice.',
+    struct: [['Intro', 4], ['Verse', 8], ['Pre', 4], ['Chorus', 8], ['Drop', 8], ['Verse', 8], ['Pre', 4], ['Chorus', 8], ['Drop', 8], ['Outro', 4]],
+    steps: [['Song idea', 'melody', 'chord', ['Start with chords on piano or guitar', 'Write the topline (the sung melody) and lyrics', 'Starting from a beat works too'], []],
+      ['Singer key', 'setup', 'key', ['Find the key where the chorus is comfortable for the singer', 'Transpose the song if needed', 'Keep the highest chorus note reachable'], [['Use C major', 'key:C major'], ['Use A minor', 'key:A minor']]],
+      ['Vocal', 'mix', 'space', ['Record or import the lead vocal', 'Keep the best parts of each take and tune gently', 'Add backing vocals and harmonies'], []],
+      ['Production', 'beat', 'groove', ['Drums, bass and the drop built around the vocal', 'Make a vocal chop for the drop', 'Keep verses lighter than choruses'], [['Load pop drums', 'preset']]],
+      ['Arrange', 'song', 'bars', ['Verse · Pre-chorus · Chorus · Drop', 'Reach the first chorus within about 45 seconds', 'Second chorus bigger than the first'], []],
+      ['Mix', 'mix', 'space', ['Vocal first: clear at 2–5 kHz', 'Carve space in the beat for the voice', 'Check at low volume'], []], MASTER] },
+  hard: { n: 'Hardstyle / Hardcore', short: 'Hardstyle', range: '150 · hardcore 160–200', bpm: 150, key: 'A minor', sw: 0, d: 'Distorted, tuned kicks and euphoric or raw leads. Hardstyle sits near 150 BPM; hardcore runs faster.',
+    struct: [['Intro', 16], ['Mid-intro', 16], ['Break', 32], ['Climax', 32], ['Mid-outro', 16], ['Outro', 16]],
+    steps: [['Setup', 'setup', 'tempo', ['Choose the goal: Hardstyle / Hardcore', '150 BPM for hardstyle, 160–200 for hardcore', 'A minor key'], [['Set 150 BPM', 'bpm:150'], ['Set 170 BPM', 'bpm:170']]],
+      ['Kick', 'beat', 'wave', ['Layer a punchy click with a long tail', 'Distort → EQ → distort again', 'Tune the kick tail to the key'], [['Load hard drums', 'preset']]],
+      ['Lead', 'melody', 'scale', ['A big minor-key lead melody', 'Use the relative major for euphoric moments', 'Layer saw synths for width'], []],
+      ['Arrange', 'song', 'bars', ['Intro · Mid-intro · Break · Climax · Mid-outro · Outro', 'Long break with the melody, then the climax', 'Kick off during the break'], []],
+      ['Mix', 'mix', 'loud', ['The kick comes first: everything makes room for it', 'Cut the lows from everything except kick and bass', 'Watch the limiter: hard tracks clip easily'], []], MASTER] },
+  remix: { n: 'Remix', short: 'Remix', range: 'any tempo', bpm: 124, key: 'A minor', sw: 10, d: 'Take an acapella or stems, keep the vocal as the anchor and change at least two big things: drums, bass, chords or genre.',
+    struct: [['Intro', 16], ['Vocal verse', 16], ['Build', 8], ['Drop', 16], ['Breakdown', 16], ['Drop', 16], ['Outro', 16]],
+    steps: [['Get parts', 'remix', 'remix', ['Import the acapella or stems', 'Ask for permission before releasing', 'Listen 3 times: note what to keep'], []],
+      ['Tempo & key', 'remix', 'remix', ['Check the detected tempo and key by ear', 'Watch out for half or double tempo', 'Fit the vocal to your tempo'], []],
+      ['New chords', 'melody', 'chord', ['New chords in the vocal’s key', 'Each chord should fit the vocal’s main notes', 'Try a darker or brighter version'], []],
+      ['Drums & bass', 'beat', 'groove', ['Change at least two big things (drums + bass)', 'New groove, new genre', 'Keep the vocal as the anchor'], [['Load remix drums', 'preset']]],
+      ['Arrange', 'song', 'bars', ['Arrange around the vocal phrases', 'Tension in the build, release in the drop', 'DJ-friendly intro and outro'], []],
+      ['Mix & master', 'mix', 'loud', ['Vocal clear, kick and bass balanced', 'Light limiter', 'Compare with the original'], []],
+      ['Release', 'export', 'loud', ['Credit the original artist', 'Release only with permission', 'Export WAV and MP3'], []]] }
+};
+const GOAL_ORDER = ['trap', 'drill', 'house', 'edm', 'pop', 'hard', 'remix'];
+const RECIPES = [['Chop & flip', 'Slices the music into 16 pieces and reorders them.'], ['Half-time', 'Drums at half-speed feel, vocal unchanged.'], ['Drum swap', 'New drums in a house groove.'], ['New chords', 'Same vocal over vi–IV–I–V.'], ['Key change', 'Last chorus up a whole step.'], ['Vocal stutter', 'Syllables repeat in rhythm.'], ['Filter build', '8-bar sweep and snare roll into the drop.'], ['Bass + drums only', '4 bars stripped back, then everything.'], ['Lo-fi', 'Warm tape, crunch and vinyl noise.'], ['Instrument swap', 'Melody replayed on strings.']];
+const mk = (on) => { const a = Array(16).fill(false); on.forEach((i) => { a[i] = true; }); return a; };
+const beatOf = (g) => { const p = PRE[g], b = {}; ROWS.forEach(([id]) => { b[id] = mk(p[id]); }); return b; };
+const f2 = (x) => (Math.round(x * 100) / 100).toFixed(2);
+const r1 = (x) => String(Math.round(x * 10) / 10);
+const fq = (s) => 261.63 * Math.pow(2, s / 12);
+const dbOf = (v) => Math.round(v * 0.46 - 40);
+const mmss = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+const lanesFor = (n) => { const s = n.toLowerCase();
+  if (/intro/.test(s)) return { drums: false, perc: true, bass: false, keys: true, vox: false };
+  if (/outro/.test(s)) return { drums: true, perc: true, bass: false, keys: false, vox: false };
+  if (/break/.test(s)) return { drums: false, perc: false, bass: false, keys: true, vox: true };
+  if (/build|pre/.test(s)) return { drums: false, perc: true, bass: false, keys: true, vox: true };
+  if (/verse/.test(s)) return { drums: true, perc: false, bass: true, keys: false, vox: true };
+  return { drums: true, perc: true, bass: true, keys: true, vox: true }; };
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const g = GOALS[props.startGoal] ? props.startGoal : 'trap', G = GOALS[g], tasks = {};
+    G.steps[0][3].forEach((_, j) => { tasks[g + '.0.' + j] = true; });
+    this.state = { goal: g, step: 1, done: { 0: true }, tasks, ws: G.steps[1][1], th: null, tl: 'feel', guided: true,
+      bpm: G.bpm, key: G.key, wobble: G.sw, playing: false, pos: -1, beat: beatOf(g), mel: { '0-0': true, '2-3': true, '4-6': true, '2-8': true, '1-11': true, '0-14': true },
+      past: [], future: [], mute: {}, solo: null, chord: 0, mixSel: 'master',
+      vols: { kick: 72, snare: 66, hat: 60, shaker: 56, bass: 72, keys: 66, master: 74 },
+      rx: { taps: 0, loaded: false, stems: { vox: true, drums: true, bass: false, music: true }, vars: [], pick: -1, added: false },
+      exp: { wav: true, stems: true, mp3: true, midi: false, video: false, tag: false }, exported: false };
+    this._taps = [];
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  ac() { if (!this._ac) { const A = window.AudioContext || window.webkitAudioContext; this._ac = new A(); } if (this._ac.state === 'suspended') this._ac.resume(); return this._ac; }
+  voice(f, dur, type, att, vol, cut, when) { const c = this.ac(), t = c.currentTime + (when || 0), o = c.createOscillator(), g = c.createGain(), fl = c.createBiquadFilter();
+    o.type = type || 'triangle'; o.frequency.value = f; fl.type = 'lowpass'; fl.frequency.value = cut || 4000;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + (att || 0.005)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(fl); fl.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05); }
+  noise(dur, type, f, vol) { const c = this.ac(), t = c.currentTime, n = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; fl.type = type; fl.frequency.value = f;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(fl); fl.connect(g); g.connect(c.destination); s.start(t); }
+  vf(id) { const v = this.state.vols; return Math.min(2.2, Math.pow(10, (dbOf(v[id]) + 7) / 20)) * Math.min(1.6, Math.pow(10, (dbOf(v.master) + 6) / 20)); }
+  audible(id) { const st = this.state; return st.solo ? st.solo === id : !st.mute[id]; }
+  hit(id) { try { const k = this.vf(id), st = this.state;
+      if (id === 'kick') { const c = this.ac(), t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12); g.gain.setValueAtTime(0.9 * k, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.4); if (st.goal === 'hard') this.voice(KEYS[st.key].bass, 0.28, 'square', 0.002, 0.22 * k, 1100); }
+      else if (id === 'snare') { this.noise(0.16, 'bandpass', 1500, 0.55 * k); this.noise(0.05, 'highpass', 3000, 0.25 * k); }
+      else if (id === 'hat') this.noise(0.045, 'highpass', 7500, 0.26 * k);
+      else if (id === 'shaker') this.noise(0.08, 'bandpass', 5000, 0.2 * k);
+      else if (id === 'bass') { const f = KEYS[st.key].bass, rap = st.goal === 'trap' || st.goal === 'drill'; this.voice(f, rap ? 0.6 : 0.22, rap ? 'sine' : 'sawtooth', 0.004, (rap ? 0.55 : 0.32) * k, rap ? 400 : 700); }
+    } catch (e) { } }
+  fam(f) { try { const sc = KEYS[this.state.key].sc;
+      if (f === 'kick' || f === 'shaker' || f === 'bass') this.hit(f);
+      else if (f === 'keys') [0, 2, 4].forEach((d) => this.voice(fq(sc[d]), 0.9, 'triangle', 0.005, 0.18));
+      else if (f === 'guitar') [0, 2, 4, 0].forEach((d, i) => this.voice(fq(sc[d] + (i === 3 ? 12 : 0)), 0.6, 'sawtooth', 0.003, 0.12, 2200, i * 0.03));
+      else if (f === 'synth') [0, 4].forEach((d) => { this.voice(fq(sc[d]) * 1.003, 0.7, 'sawtooth', 0.01, 0.1, 3500); this.voice(fq(sc[d]) * 0.997, 0.7, 'sawtooth', 0.01, 0.1, 3500); });
+      else if (f === 'strings') [0, 2, 4].forEach((d) => this.voice(fq(sc[d]), 1.4, 'sawtooth', 0.35, 0.09, 1800));
+      else if (f === 'brass') this.voice(fq(sc[0] - 12), 0.8, 'square', 0.08, 0.12, 1500);
+      else if (f === 'wind') this.voice(fq(sc[4]), 0.8, 'sine', 0.06, 0.25);
+      else if (f === 'vox') [0, 2, 4].forEach((d) => this.voice(fq(sc[d]), 1.2, 'triangle', 0.25, 0.14, 1200));
+    } catch (e) { } }
+  playChord(i) { try { KEYS[this.state.key].ch[i][2].forEach((s) => this.voice(fq(s), 1.1, 'triangle', 0.005, 0.18)); } catch (e) { } }
+  seq(list, gap) { list.forEach((s, i) => { try { this.voice(fq(s), gap * 0.95, 'triangle', 0.005, 0.2, 3000, i * gap); } catch (e) { } }); }
+  snap() { return JSON.stringify({ beat: this.state.beat, mel: this.state.mel }); }
+  commit(ch) { this.setState(Object.assign({}, ch, { past: this.state.past.slice(-49).concat([this.snap()]), future: [] })); }
+  undo() { const p = this.state.past; if (!p.length) return; const s = JSON.parse(p[p.length - 1]); this.setState({ beat: s.beat, mel: s.mel, past: p.slice(0, -1), future: this.state.future.concat([this.snap()]) }); }
+  redo() { const f = this.state.future; if (!f.length) return; const s = JSON.parse(f[f.length - 1]); this.setState({ beat: s.beat, mel: s.mel, future: f.slice(0, -1), past: this.state.past.concat([this.snap()]) }); }
+  tick() { const st = this.state, next = (st.pos + 1) % 16, sc = KEYS[st.key].sc;
+    ROWS.forEach(([id]) => { if (st.beat[id][next] && this.audible(id)) this.hit(id); });
+    if (this.audible('keys')) for (let d = 0; d < 7; d++) if (st.mel[d + '-' + next]) { try { this.voice(fq(sc[d]), 0.32, 'triangle', 0.005, 0.2 * this.vf('keys'), 3000); } catch (e) { } }
+    this.setState({ pos: next });
+    const s16 = 60000 / st.bpm / 4, s = 0.5 + 0.25 * st.wobble / 100;
+    this._t = setTimeout(() => this.tick(), next % 2 === 0 ? 2 * s16 * s : 2 * s16 * (1 - s)); }
+  togglePlay() { if (this.state.playing) { clearTimeout(this._t); this.setState({ playing: false, pos: -1 }); } else { try { this.ac(); } catch (e) { } this.setState({ playing: true, pos: -1 }, () => this.tick()); } }
+  goStep(i) { const G = GOALS[this.state.goal]; this.setState({ step: i, ws: G.steps[i][1], th: null }); }
+  pickGoal(g) { const G = GOALS[g]; clearTimeout(this._t); this.setState({ goal: g, step: 0, done: {}, tasks: { [g + '.0.0']: true }, ws: G.steps[0][1], th: null, bpm: G.bpm, key: G.key, wobble: G.sw, beat: beatOf(g), playing: false, pos: -1 }); }
+  run(a) { const st = this.state;
+    if (a.indexOf('bpm:') === 0) this.setState({ bpm: Number(a.slice(4)) });
+    else if (a.indexOf('key:') === 0) this.setState({ key: a.slice(4) });
+    else if (a === 'preset') { this.commit({ beat: beatOf(st.goal) }); this.hit('kick'); }
+    else if (a === 'headroom') this.setState({ vols: Object.assign({}, st.vols, { master: 74 }), mixSel: 'master', th: 'loud' }); }
+  tapTempo() { const now = Date.now(); this._taps = this._taps.filter((x) => now - x < 2500).concat([now]); this.hit('kick');
+    if (this._taps.length >= 2) { const g = []; for (let i = 1; i < this._taps.length; i++) g.push(this._taps[i] - this._taps[i - 1]); this.setState({ bpm: Math.max(60, Math.min(220, Math.round(60000 / (g.reduce((a, b) => a + b, 0) / g.length)))) }); } }
+
+  theory(id) {
+    const st = this.state, bpm = st.bpm, ms = 60000 / bpm, K = KEYS[st.key], G = GOALS[st.goal], minor = st.key === 'A minor';
+    const half = st.goal === 'trap' || st.goal === 'drill';
+    let o;
+    if (id === 'tempo') { const beats2 = bpm / 30, segs = [];
+      for (let i = 0; i < Math.floor(beats2); i++) segs.push({ w: (ms / 2000 * 100) + '%', c: i % 2 ? '#2A5753' : '#2EC4B6', fg: i % 2 ? '#ECEFF4' : '#0E1014', t: String(i + 1) });
+      if (beats2 % 1 > 0.05) segs.push({ w: ((beats2 % 1) * ms / 2000 * 100) + '%', c: '#232833', fg: '#ECEFF4', t: '' });
+      o = { cat: 'Rhythm', title: 'Tempo: ' + bpm + ' BPM',
+        feel: 'BPM means beats per minute. ' + bpm + ' BPM is ' + bpm + ' claps in one minute, about ' + r1(bpm / 60) + ' every second. ' + G.short + ' usually sits at ' + G.range + '. Tap along with a song you like to find its tempo.',
+        see: 'Each block is one beat. In 2 seconds at ' + bpm + ' BPM you fit ' + r1(beats2) + ' beats. A faster tempo means shorter blocks.',
+        math: 'One formula gives every note length. Tempo-synced delays use these numbers.',
+        lines: ['beat = 60 000 ÷ ' + bpm + ' = ' + r1(ms) + ' ms', '1/8 note = ' + r1(ms / 2) + ' ms', '1/16 note = ' + r1(ms / 4) + ' ms', 'dotted 1/8 = ' + r1(ms * 0.75) + ' ms', '1/8 triplet = ' + r1(ms / 3) + ' ms', 'one bar = ' + r1(ms * 4) + ' ms'],
+        vis: 'rows', rows: [{ label: '2 seconds at ' + bpm + ' BPM', segs }], useLabel: 'Tap the tempo (4 taps or more)', use: () => this.tapTempo() };
+    } else if (id === 'time') { const g = (a) => a.map((x) => ({ w: '16.66%', c: x[1] ? '#2EC4B6' : '#232833', fg: x[1] ? '#0E1014' : '#ECEFF4', t: x[0] }));
+      o = { cat: 'Rhythm', title: 'Time signature: 4/4',
+        feel: '4/4 means four beats in every bar: ONE two three four. Almost all rap, house, EDM and pop uses it. Count along out loud.',
+        see: '3/4 and 6/8 hold the same six eighth notes but group them differently: 2+2+2 sways like a waltz, 3+3 rocks like a boat. The fraction gives the length; the grouping gives the feel.',
+        math: 'Note lengths are fractions of a whole note, and a bar has to add up.',
+        lines: ['1/2 + 1/4 + 1/8 + 1/8 = 1  → one bar of 4/4', 'dotted 1/4 = 1/4 × 3/2 = 3/8', '1/8 triplet = 1/8 × 2/3 = 1/12', '3/4 = 6/8: same length, different feel'],
+        vis: 'rows', rows: [{ label: '3/4: groups of 2', segs: g([['ONE', 1], ['and', 0], ['two', 1], ['and', 0], ['three', 1], ['and', 0]]) }, { label: '6/8: groups of 3', segs: g([['ONE', 1], ['two', 0], ['three', 0], ['FOUR', 1], ['five', 0], ['six', 0]]) }],
+        useLabel: 'Count me in', use: () => { [0, 1, 2, 3].forEach((i) => { try { this.voice(i ? 1200 : 1800, 0.06, 'square', 0.001, 0.12, 6000, i * ms / 1000); } catch (e) { } }); } };
+    } else if (id === 'swing') { const s = 0.5 + 0.25 * st.wobble / 100, pct = Math.round(s * 100), pair = ms / 2;
+      o = { cat: 'Rhythm', title: 'Swing: ' + st.wobble + '%',
+        feel: 'Swing turns straight notes into a bounce: long-short, long-short, like skipping instead of walking. House and hip-hop often use a little; trap usually uses none.',
+        see: 'Straight timing splits each pair of notes 50 / 50. Right now the first note gets ' + pct + '% of the time and the second ' + (100 - pct) + '%.',
+        math: 's is the share of each pair of notes given to the first one.',
+        lines: ['long : short = ' + pct + ' : ' + (100 - pct) + ' ≈ ' + f2(s / (1 - s)) + ' : 1', 'two 1/16 notes at ' + bpm + ' BPM = ' + r1(pair) + ' ms', '→ ' + r1(pair * s) + ' ms + ' + r1(pair * (1 - s)) + ' ms', 's = 2/3 (≈ 67%) is classic 2 : 1 triplet swing'],
+        vis: 'rows', rows: [{ label: 'Straight', segs: [{ w: '50%', c: '#2EC4B6', fg: '#0E1014', t: '50' }, { w: '50%', c: '#2A5753', fg: '#ECEFF4', t: '50' }] }, { label: 'Your swing', segs: [{ w: pct + '%', c: '#2EC4B6', fg: '#0E1014', t: String(pct) }, { w: (100 - pct) + '%', c: '#2A5753', fg: '#ECEFF4', t: String(100 - pct) }] }],
+        useLabel: 'Set 2:1 swing', use: () => this.setState({ wobble: 67 }) };
+    } else if (id === 'key') {
+      o = { cat: 'Harmony', title: 'Key: ' + st.key,
+        feel: minor ? 'The key is the song’s home. In A minor, A feels like home and the mood is darker than C major, even though both use the same 7 notes.' : 'The key is the song’s home. In C major, C feels like home: melodies want to land there. It sounds bright and open.',
+        see: 'Each step clockwise on the circle jumps up a fifth (7 semitones) and adds one sharp. Neighbours share 6 of their 7 notes. Every major key has a relative minor 3 semitones lower with the same notes: C major ↔ A minor.',
+        math: 'Number the notes C = 0 … B = 11 and count on a 12-hour clock.',
+        lines: ['note(k) = 7k mod 12 → 0 7 2 9 4 11 6 1 8 3 10 5', 'every note once, because gcd(7, 12) = 1', 'relative minor = root − 3: (0 − 3) mod 12 = 9 = A', '12 pure fifths: (3/2)¹² ≈ 129.75 vs 2⁷ = 128', 'gap ≈ 23.46 cents → each tempered fifth ≈ 1.96 cents narrow'],
+        vis: 'circle', useLabel: 'Hear the circle of fifths', use: () => this.seq([0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5, 12], 0.22) };
+    } else if (id === 'scale') { const rel = K.sc.map((x) => x - K.sc[0]).concat([12]);
+      o = { cat: 'Harmony', title: st.key + ' scale',
+        feel: minor ? 'A scale is a ladder of 7 notes that sound good together. A minor starts on A. Its third note (C) sits only 3 semitones above A, closer than in a major scale, and that is what makes it sound dark. Click the lane letters to hear each note.' : 'A scale is a ladder of 7 notes that sound good together. C major goes: big, big, small, big, big, big, small step, then back to C one octave higher.',
+        see: minor ? 'Steps: 2+1+2+2+1+2+2 = 12 semitones. It uses the same 7 notes as C major, just starting from A. The scale lock only shows these notes, so nothing clashes.' : 'Steps: 2+2+1+2+2+2+1 = 12 semitones, one octave. Use this step pattern from any note and you get that note’s major scale.',
+        math: 'Every semitone multiplies the frequency by the same number.',
+        lines: minor ? ['ratio = 2^(1/12) ≈ 1.0595', 'f = 220 Hz × 2^(n/12)  (A3 = 220 Hz)', 'C4: n = 3 → 261.63 Hz', 'E4: n = 7 → 329.63 Hz (pure 3/2 → 330.00)', 'A4: n = 12 → 440 Hz = 2 × A3'] : ['ratio = 2^(1/12) ≈ 1.0595', 'f = 261.63 Hz × 2^(n/12)  (C4)', 'E4: n = 4 → 329.63 Hz (pure 5/4 → 327.03)', 'G4: n = 7 → 392.00 Hz (pure 3/2 → 392.44)', 'C5: n = 12 → 523.25 Hz = 2 × C4'],
+        vis: 'cols', cols: rel.map((s, i) => ({ h: (16 + s * 10) + 'px', c: i === 0 || i === 7 ? '#2EC4B6' : '#2A5753', label: K.nm[i % 7], sub: i ? '+' + (s - rel[i - 1]) : '0' })),
+        useLabel: 'Play the scale', use: () => this.seq(K.sc.concat([K.sc[0] + 12]), 0.25) };
+    } else if (id === 'chord') { const c = K.ch[st.chord], s = c[2], a = s[1] - s[0], b = s[2] - s[1];
+      const q = a === 4 ? 'major' : b === 4 ? 'minor' : 'diminished', mood = q === 'major' ? 'bright' : q === 'minor' ? 'darker and softer' : 'tense, it wants to move on', names = s.map(nn), sz = (x) => (x === 4 ? 'major' : 'minor');
+      const ratio = q === 'major' ? ['pure ratio 4 : 5 : 6', '5/4 × 6/5 = 3/2 → a perfect fifth'] : q === 'minor' ? ['pure ratio 10 : 12 : 15', '6/5 × 5/4 = 3/2 → still a perfect fifth'] : ['3 + 3 = 6 semitones: a tritone', '2^(6/12) = √2 ≈ 1.414'];
+      o = { cat: 'Harmony', title: 'Chord: ' + c[0] + ' (' + c[1] + ')',
+        feel: 'A chord is three notes played together. Recipe: take a note, skip one, take one, skip one, take one. ' + c[0] + ' = ' + names.join(' ') + '. It sounds ' + mood + '. Click any chord to hear it.',
+        see: c[0] + ' stacks a ' + sz(a) + ' third (' + a + ' semitones) under a ' + sz(b) + ' third (' + b + '). Two sizes of third in two slots gives 2 × 2 = 4 kinds of triad. The Roman numeral is the chord’s position in the key, so I–V–vi–IV works in every key.',
+        math: 'Stacking intervals adds semitones and multiplies frequency ratios.',
+        lines: ratio.concat(['2^(' + a + '/12) × 2^(' + b + '/12) = 2^(' + (a + b) + '/12)', names.map((n, i) => n + ' ' + fq(s[i]).toFixed(2)).join(' · ') + ' Hz']),
+        vis: 'cols', cols: [{ h: '36px', c: '#2EC4B6', label: names[0], sub: 'root' }, { h: (36 + a * 12) + 'px', c: '#2A9D93', label: names[1], sub: '+' + a }, { h: (36 + (a + b) * 12) + 'px', c: '#2A5753', label: names[2], sub: '+' + b }],
+        useLabel: 'Play ' + c[0], use: () => this.playChord(st.chord) };
+    } else if (id === 'bass808') { const f = K.bass;
+      o = { cat: 'Low end', title: (half ? '808' : 'Bassline') + ' on ' + K.nm[0],
+        feel: half ? 'The 808 is a deep bass drum that plays notes. It usually plays the lowest note of each chord (the root), so the beat feels heavy and solid. Slides make it bend from one note to the next.' : 'The bass plays the lowest note of each chord (the root) and locks to the kick. In house it often sits on the off-beats, between the kicks, so the two never fight.',
+        see: 'Low notes vibrate slowly. One octave lower = half as many vibrations. Small speakers can’t play the deepest notes, so producers add a little distortion: it creates higher copies of the note that phones can play.',
+        math: 'Same note, different octaves: multiply or divide by 2.',
+        lines: [K.bassLbl + ' = ' + f2(f) + ' Hz', 'one octave up = ' + f2(f * 2) + ' Hz (× 2)', 'slide up 3 semitones: × 2^(3/12) ≈ 1.189 → ' + f2(f * 1.189207) + ' Hz', 'distortion adds harmonics at ' + Math.round(f * 2) + ', ' + Math.round(f * 3) + ', ' + Math.round(f * 4) + ' Hz…'],
+        vis: 'cols', cols: [1, 2, 3, 4, 5].map((n) => ({ h: (150 / n) + 'px', c: n === 1 ? '#8B6CF6' : '#4C3D8F', label: n === 1 ? 'f' : n + 'f', sub: Math.round(f * n) + '' })),
+        useLabel: 'Hear the ' + (half ? '808' : 'bass'), use: () => this.hit('bass') };
+    } else if (id === 'groove') { const step = ms / 4;
+      o = half ? { cat: 'Rhythm', title: 'Half-time groove',
+        feel: 'At ' + bpm + ' BPM the hi-hats run fast, but the clap lands only on beat 3 of each bar. Your head nods at half the speed: that is the half-time feel of trap and drill.',
+        see: 'The grid shows 16 steps per bar. Kick on step 1, clap on step 9 (beat 3). Hi-hats fill the steps in between, with quick rolls before a new phrase.',
+        math: 'Half-time: the groove feels like half the tempo.',
+        lines: [bpm + ' ÷ 2 = ' + r1(bpm / 2) + ' BPM felt', '1/16 hi-hat = 60 000 ÷ ' + bpm + ' ÷ 4 = ' + r1(step) + ' ms', '1/16 triplet roll = 60 000 ÷ ' + bpm + ' ÷ 6 = ' + r1(ms / 6) + ' ms', 'clap every 2 beats = ' + r1(ms * 2) + ' ms'],
+        vis: 'rows', rows: [{ label: 'One bar: where the clap lands', segs: [{ w: '50%', c: '#232833', fg: '#ECEFF4', t: 'beats 1–2' }, { w: '50%', c: '#F28C38', fg: '#0E1014', t: 'clap on 3' }] }], useLabel: 'Load the ' + G.short + ' drums', use: () => this.run('preset') }
+      : { cat: 'Rhythm', title: 'Four-on-the-floor',
+        feel: 'The kick hits on every beat, like footsteps: one, two, three, four. The clap lands on 2 and 4, and an open hi-hat sits exactly between the kicks. That is the engine of house and EDM.',
+        see: 'On the 16-step grid the kick is on steps 1, 5, 9 and 13. The off-beat hi-hat sits on 3, 7, 11 and 15, exactly halfway.',
+        math: 'Everything is a fraction of the beat.',
+        lines: ['kick every 60 000 ÷ ' + bpm + ' = ' + r1(ms) + ' ms', 'off-beat hi-hat: + ' + r1(ms / 2) + ' ms after each kick', '4 kicks per bar × 16 bars = 64 kicks per section', '16 bars at ' + bpm + ' BPM = ' + r1(16 * 4 * 60 / bpm) + ' s'],
+        vis: 'rows', rows: [{ label: 'One beat', segs: [{ w: '50%', c: '#F2545B', fg: '#0E1014', t: 'kick' }, { w: '50%', c: '#F5C542', fg: '#0E1014', t: 'hi-hat' }] }], useLabel: 'Load the ' + G.short + ' drums', use: () => this.run('preset') };
+    } else if (id === 'bars') { const tot = G.struct.reduce((a, x) => a + x[1], 0), sec = tot * 4 * 60 / bpm;
+      o = { cat: 'Structure', title: 'Song length: ' + tot + ' bars',
+        feel: 'Songs are built from blocks of 4, 8 and 16 bars. One bar is 4 beats. Listeners and DJs feel these blocks without counting, so a change every 8 bars keeps people hooked.',
+        see: 'Each block below is a section of your ' + G.short + ' track, drawn to scale. Longer blocks mean more time.',
+        math: 'Bars → seconds at your tempo.',
+        lines: ['1 bar = 4 × 60 ÷ ' + bpm + ' = ' + f2(240 / bpm) + ' s', '8 bars = ' + r1(8 * 240 / bpm) + ' s · 16 bars = ' + r1(16 * 240 / bpm) + ' s', tot + ' bars = ' + mmss(sec) + ' min'],
+        vis: 'rows', rows: [{ label: G.short + ' structure', segs: G.struct.map((x, i) => ({ w: (x[1] / tot * 100) + '%', c: i % 2 ? '#2A5753' : '#2EC4B6', fg: i % 2 ? '#ECEFF4' : '#0E1014', t: String(x[1]) })) }], useLabel: '', use: null };
+    } else if (id === 'space') { const b = [['Sub', 20, 60], ['Bass', 60, 250], ['Low-mid', 250, 500], ['Mid', 500, 2000], ['Voice', 2000, 5000], ['Air', 5000, 20000]];
+      o = { cat: 'Mixing', title: 'Where sounds live',
+        feel: 'Every sound lives somewhere from low (808, bass) to high (hi-hats). A voice lives in the middle. If the beat fills the middle, the voice gets buried, so producers leave it room.',
+        see: 'This bar is your hearing, from 20 Hz to 20 000 Hz. The highlighted zone (2–5 kHz) is where words become clear. Hi-hats, claps and bright synths often crowd it.',
+        math: 'Hearing works in octaves: each octave doubles the frequency.',
+        lines: ['20 Hz → 20 000 Hz = log₂(1000) ≈ 10 octaves', 'voice clarity 2–5 kHz = log₂(2.5) ≈ 1.3 octaves', '6 dB of headroom: peaks at 10^(−6/20) ≈ 0.5 of full scale'],
+        vis: 'rows', rows: [{ label: 'Hearing range (to scale, in octaves)', segs: b.map((x) => ({ w: (Math.log2(x[2] / x[1]) / Math.log2(1000) * 100) + '%', c: x[0] === 'Voice' ? '#F5B83D' : '#232833', fg: x[0] === 'Voice' ? '#0E1014' : '#ECEFF4', t: x[0] })) }], useLabel: '', use: null };
+    } else if (id === 'wave') { const f = K.bass;
+      o = { cat: 'Sound design', title: 'Harmonics and distortion',
+        feel: 'Every sound is a main note plus quieter, higher copies called harmonics. The mix of harmonics is why a piano and a saw synth playing the same note sound different. Distortion adds more of them, which makes a kick or lead sound hard and bright.',
+        see: 'The bars show the harmonics of a saw wave: each one is a little quieter than the last. A pure sine has only the first bar.',
+        math: 'Harmonics are whole-number multiples of the note.',
+        lines: ['harmonics: f, 2f, 3f, 4f…', 'saw wave: harmonic n has strength 1/n', 'kick tuned to ' + K.bassLbl + ' (' + f2(f) + ' Hz) → ' + Math.round(f * 2) + ', ' + Math.round(f * 3) + ', ' + Math.round(f * 4) + ' Hz…', 'hard clipping adds odd harmonics (3f, 5f…)'],
+        vis: 'cols', cols: [1, 2, 3, 4, 5, 6].map((n) => ({ h: (150 / n) + 'px', c: n === 1 ? '#2EC4B6' : '#2A5753', label: n === 1 ? 'f' : n + 'f', sub: '1/' + n })),
+        useLabel: 'Hear a saw lead', use: () => this.fam('synth') };
+    } else if (id === 'loud') { const sid = st.mixSel, db = dbOf(st.vols[sid]), amp = Math.pow(10, db / 20), nm = sid === 'master' ? 'Master' : sid === 'keys' ? 'Keys' : ROWS.find((r) => r[0] === sid)[1];
+      o = { cat: 'Mixing', title: 'Level: ' + nm + ' at ' + db + ' dB',
+        feel: 'Faders make each sound louder or quieter. If a level turns red, it is too loud and will distort. The safety limiter on the master catches it.',
+        see: 'Loudness is measured in decibels (dB). 0 dB is the ceiling. About +6 dB doubles the height of the wave; about +10 dB sounds roughly twice as loud.',
+        math: 'Our ears hear ratios, so loudness uses logarithms.',
+        lines: ['ΔL = 20 × log₁₀(A₂ / A₁) dB', '20 × log₁₀(2) ≈ 6.02 dB', nm + ': ' + db + ' dB → ' + f2(amp) + ' × the ceiling', 'streaming services often play songs around −14 LUFS'],
+        vis: 'cols', cols: [{ h: '140px', c: '#2A2F3B', label: 'Ceiling', sub: '0 dB' }, { h: Math.min(160, Math.max(4, 140 * amp)) + 'px', c: db > 0 ? '#F2545B' : '#2EC4B6', label: nm, sub: db + ' dB' }],
+        useLabel: 'Set to −6 dB', use: () => this.setState({ vols: Object.assign({}, st.vols, { [sid]: 74 }) }) };
+    } else { const r = bpm / 92, semis = 12 * Math.log2(r);
+      o = { cat: 'Remix', title: 'Fitting the parts',
+        feel: 'The demo acapella was recorded at 92 BPM. It now plays at ' + bpm + ' BPM so it locks to your project, without sounding squeaky or slowed down.',
+        see: 'Same phrase, shorter bars: time-stretching changes the speed but keeps the pitch. Then a small pitch shift moves it into your key. Detectors sometimes read half or double the real tempo, so always check by ear.',
+        math: 'Speed and pitch are linked unless you stretch.',
+        lines: ['speed ratio = ' + bpm + ' ÷ 92 ≈ ' + f2(r), 'speeding up alone would shift pitch by 12 × log₂(' + f2(r) + ') ≈ ' + r1(semis) + ' semitones', 'B♭ minor → A minor: −1 semitone (× 2^(−1/12) ≈ 0.944)', 'A minor uses the same 7 notes as C major'],
+        vis: 'rows', rows: [{ label: '4 beats at 92 BPM = ' + r1(240 / 92) + ' s', segs: [{ w: '100%', c: '#2A5753', fg: '#ECEFF4', t: 'original' }] }, { label: '4 beats at ' + bpm + ' BPM = ' + r1(240 / bpm) + ' s', segs: [{ w: Math.min(100, 92 / bpm * 100) + '%', c: '#2EC4B6', fg: '#0E1014', t: 'fitted' }] }],
+        useLabel: '', use: null };
+    }
+    const lv = st.tl;
+    return Object.assign(o, { text: o[lv], lines: lv === 'math' ? o.lines.map((s) => ({ s })) : [] });
+  }
+
+  renderVals() {
+    const st = this.state, G = GOALS[st.goal], K = KEYS[st.key], S = G.steps[st.step], ws = st.ws;
+    const thId = st.th || S[2], t = this.theory(thId);
+    const doneCount = G.steps.filter((_, i) => st.done[i]).length;
+    const circleOrder = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯', 'A♭', 'E♭', 'B♭', 'F'];
+    const rx = st.rx, wave = (seed) => Array.from({ length: 60 }, (_, i) => ({ h: (18 + Math.abs(Math.sin(i * seed) * 72)) + '%' }));
+    const last = st.step === G.steps.length - 1;
+    const tot = G.struct.reduce((a, x) => a + x[1], 0);
+    const laneDefs = [['drums', 'Drums', FC.kick], ['perc', 'Perc', FC.shaker], ['bass', '808 / Bass', FC.bass], ['keys', 'Keys / Lead', FC.keys], ['vox', 'Vocal / FX', FC.vox]];
+    const tabDefs = [['setup', 'Setup'], ['beat', 'Beat'], ['melody', 'Melody'], ['song', 'Song'], ['mix', 'Mix'], ['sounds', 'Sounds'], ['remix', 'Remix'], ['export', 'Export']];
+    const stripIds = [['kick', 'Kick', FC.kick], ['snare', 'Clap', FC.snare], ['hat', 'Hi-hat', FC.hat], ['shaker', 'Perc', FC.shaker], ['bass', '808 / Bass', FC.bass], ['keys', 'Keys', FC.keys], ['master', 'Master', '#ECEFF4']];
+    const expDefs = [['wav', 'Full mix · WAV 24-bit', 'Studio-quality master of the whole track.'], ['stems', 'Stems', 'One file per track, for a mix engineer or a singer.'], ['mp3', 'MP3 preview', 'Small file to send to artists or post.'], ['tag', 'Producer tag', 'Adds your voice tag to the MP3 preview.'], ['midi', 'MIDI', 'Notes only, to open in another app.'], ['video', 'Video', 'Visualizer clip for social media.']];
+    const expCount = expDefs.filter((e) => st.exp[e[0]]).length;
+    return {
+      goalSaved: G.n + ' · saved', goalShort: G.short, key: st.key, wobble: st.wobble,
+      bpmLabel: st.bpm + ' BPM', swingLabel: 'Swing ' + st.wobble + '%', presetLabel: 'Load ' + G.short + ' drums',
+      melSub: 'Piano roll · scale lock on: only the 7 notes of ' + st.key + ' are shown',
+      previewLabel: 'Previews play at ' + st.bpm + ' BPM in ' + st.key + '. Click a family to hear it.',
+      footLabel: st.bpm + ' BPM · ' + st.key + ' · 4/4 · 48 kHz',
+      playing: st.playing, notPlaying: !st.playing, playLabel: st.playing ? 'Pause' : 'Play',
+      posLabel: st.pos < 0 ? '1.1.1' : '1.' + (Math.floor(st.pos / 4) + 1) + '.' + (st.pos % 4 + 1),
+      togglePlay: () => this.togglePlay(), stop: () => { clearTimeout(this._t); this.setState({ playing: false, pos: -1 }); },
+      slower: () => this.setState({ bpm: Math.max(60, st.bpm - 1) }), faster: () => this.setState({ bpm: Math.min(220, st.bpm + 1) }),
+      cycleKey: () => this.setState({ key: st.key === 'C major' ? 'A minor' : 'C major' }),
+      openTempo: () => this.setState({ th: 'tempo', guided: true }), openKey: () => this.setState({ th: 'key', guided: true }), openTime: () => this.setState({ th: 'time', guided: true }),
+      openSwing: () => this.setState({ th: 'swing', guided: true }), openScale: () => this.setState({ th: 'scale', guided: true }), openBars: () => this.setState({ th: 'bars', guided: true }), openSpace: () => this.setState({ th: 'space', guided: true }), openRemix: () => this.setState({ th: 'remix', guided: true }),
+      undo: () => this.undo(), redo: () => this.redo(), undoOp: st.past.length ? 1 : 0.55, redoOp: st.future.length ? 1 : 0.55,
+      modes: [['Guided', true], ['Free', false]].map(([n, v]) => ({ n, bg: st.guided === v ? '#ECEFF4' : 'transparent', fg: st.guided === v ? '#0E1014' : '#A3ABBD', pick: () => this.setState({ guided: v }) })),
+      goExport: () => this.setState({ ws: 'export' }), guided: st.guided, guideW: st.guided ? '360px' : '0px',
+      steps: G.steps.map((s, i) => { const cur = i === st.step, done = !!st.done[i], n = G.steps.length;
+        return { n: s[0], done: done && !cur, cur: cur ? 'step' : 'false', ml: i ? '-10px' : '0px',
+          clip: i === 0 ? 'polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%)' : i === n - 1 ? 'polygon(0 0, 100% 0, 100% 100%, 0 100%, 16px 50%)' : 'polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%)',
+          bg: cur ? '#2EC4B6' : done ? '#1D4F4A' : '#232833', fg: cur ? '#0B1F1D' : done ? '#D6F7F3' : '#A3ABBD', go: () => this.goStep(i) }; }),
+      tabs: tabDefs.map(([id, n]) => ({ n, on: ws === id, fg: ws === id ? '#ECEFF4' : '#A3ABBD', fw: ws === id ? 600 : 500, line: ws === id ? '#2EC4B6' : 'transparent', go: () => this.setState({ ws: id }) })),
+      tracks: [['kick', 'Kick', FC.kick], ['snare', 'Clap', FC.snare], ['hat', 'Hi-hat', FC.hat], ['shaker', 'Perc', FC.shaker], ['bass', '808 / Bass', FC.bass], ['keys', 'Keys', FC.keys]].map(([id, n, c]) => { const m = !!st.mute[id], s = st.solo === id;
+        return { n, c, tap: () => (id === 'keys' ? this.fam('keys') : this.hit(id)), mLabel: 'Mute ' + n, sLabel: 'Solo ' + n,
+          mBg: m ? '#F5B83D' : '#262B36', mFg: m ? '#0E1014' : '#A3ABBD', sBg: s ? '#2EC4B6' : '#262B36', sFg: s ? '#0E1014' : '#A3ABBD',
+          mute: () => this.setState({ mute: Object.assign({}, st.mute, { [id]: !m }) }), solo: () => this.setState({ solo: s ? null : id }) }; }),
+      isSetup: ws === 'setup', isBeat: ws === 'beat', isMelody: ws === 'melody', isSong: ws === 'song', isMix: ws === 'mix', isSounds: ws === 'sounds', isRemix: ws === 'remix', isExport: ws === 'export',
+      goals: GOAL_ORDER.map((g) => { const X = GOALS[g], on = g === st.goal; return { n: X.n, range: X.range, d: X.d, path: X.steps.map((s) => s[0]).join(' → '), bg: on ? '#14302D' : '#1A1E26', border: on ? '#2EC4B6' : '#2A2F3B', pick: () => this.pickGoal(g) }; }),
+      keyOpts: ['C major', 'A minor'].map((k) => ({ n: k, bg: st.key === k ? '#ECEFF4' : 'transparent', fg: st.key === k ? '#0E1014' : '#A3ABBD', pick: () => this.setState({ key: k }) })),
+      setWobble: (e) => this.setState({ wobble: Number(e.target.value), th: 'swing' }), loadPreset: () => this.run('preset'),
+      cols: Array.from({ length: 16 }, (_, i) => ({ n: i % 4 === 0 ? String(i / 4 + 1) : '', bg: i === st.pos ? '#2EC4B6' : 'transparent', fg: i === st.pos ? '#0E1014' : '#8A93A6' })),
+      rows: ROWS.map(([id, n]) => ({ n, c: FC[id], tap: () => this.hit(id),
+        pads: st.beat[id].map((on, s) => ({ on, label: n + ' step ' + (s + 1) + (on ? ', on' : ', off'),
+          bg: on ? FC[id] : (Math.floor(s / 4) % 2 ? '#1A1E26' : '#232833'),
+          shadow: s === st.pos ? 'inset 0 0 0 2px #ECEFF4' : on ? 'inset 0 -3px 0 rgba(0,0,0,.25)' : 'inset 0 0 0 1px #2A2F3B',
+          toggle: () => { const beat = JSON.parse(JSON.stringify(st.beat)); beat[id][s] = !on; if (!on) this.hit(id); this.commit({ beat }); } })) })),
+      chords: K.ch.map((c, i) => ({ n: c[0], r: c[1], bg: st.chord === i && thId === 'chord' ? '#14302D' : '#1A1E26', border: st.chord === i && thId === 'chord' ? '#2EC4B6' : '#2A2F3B', play: () => { this.playChord(i); this.setState({ chord: i, th: 'chord' }); } })),
+      lanes: [6, 5, 4, 3, 2, 1, 0].map((d) => ({ n: K.nm[d], lbg: d === 0 ? '#2EC4B6' : '#232833', lfg: d === 0 ? '#0E1014' : '#ECEFF4', tap: () => { try { this.voice(fq(K.sc[d]), 0.4, 'triangle', 0.005, 0.22); } catch (e) { } },
+        cells: Array.from({ length: 16 }, (_, s) => { const on = !!st.mel[d + '-' + s]; return { label: K.nm[d] + ' step ' + (s + 1) + (on ? ', on' : ', off'), bg: on ? FC.keys : (Math.floor(s / 4) % 2 ? '#1A1E26' : '#20242D'), shadow: s === st.pos ? 'inset 0 0 0 2px #ECEFF4' : 'none',
+          toggle: () => { const mel = Object.assign({}, st.mel); if (on) delete mel[d + '-' + s]; else { mel[d + '-' + s] = true; try { this.voice(fq(K.sc[d]), 0.3, 'triangle', 0.005, 0.22); } catch (e) { } } this.commit({ mel }); } }; }) })),
+      songSummary: G.struct.length + ' sections · ' + tot + ' bars · ' + mmss(tot * 240 / st.bpm) + ' at ' + st.bpm + ' BPM',
+      sections: G.struct.map(([n, b]) => ({ n, bars: b + ' bars', w: 'calc(' + (b / tot * 100) + '% - 2px)' })),
+      lanesSong: laneDefs.map(([id, n, c]) => ({ n, c, segs: G.struct.map(([sn, b]) => { const on = lanesFor(sn)[id]; return { w: 'calc(' + (b / tot * 100) + '% - 2px)', bg: on ? c + '40' : 'transparent', border: on ? c : '#232833' }; }) })),
+      strips: stripIds.map(([id, n, c]) => { const v = st.vols[id], db = dbOf(v), hot = db > 0, near = !hot && db > -3;
+        return { n, c, v, dbLabel: (db > 0 ? '+' : '') + db + ' dB', card: id === 'master' ? '#1A1E26' : '#161920', tag: hot ? 'CLIP' : near ? 'HOT' : 'OK', tagBg: hot ? '#F2545B' : near ? '#F5B83D' : '#1D4F4A', tagFg: hot || near ? '#0E1014' : '#D6F7F3',
+          open: () => this.setState({ mixSel: id, th: 'loud', guided: true }), set: (e) => this.setState({ vols: Object.assign({}, st.vols, { [id]: Number(e.target.value) }), mixSel: id, th: 'loud' }) }; }),
+      fams: FAMS.map(([n, c, ex, f]) => ({ n, c, ex, tap: () => this.fam(f) })),
+      rxTapsLabel: 'Remix in ' + rx.taps + ' of 5 clicks', rxEmpty: !rx.loaded, rxLoaded: rx.loaded, rxDone: rx.added, rxDoneLabel: 'Done in ' + rx.taps + ' clicks. The remix was added to the Song from the first drop, and every part stays editable.',
+      rxTempoLabel: 'Tempo 92 → ' + st.bpm + ' BPM ✓',
+      rxReset: () => this.setState({ rx: { taps: 0, loaded: false, stems: { vox: true, drums: true, bass: false, music: true }, vars: [], pick: -1, added: false } }),
+      rxLoad: () => { this.fam('vox'); this.setState({ rx: Object.assign({}, rx, { taps: rx.taps + 2, loaded: true }), th: 'remix' }); },
+      stems: [['vox', 'Vocal', FC.vox, 1.7], ['drums', 'Drums', FC.kick, 2.9], ['bass', 'Bass', FC.bass, 0.6], ['music', 'Music', FC.keys, 1.1]].map(([id, n, c, seed]) => { const on = rx.stems[id];
+        return { n, c, op: on ? 1 : 0.35, wave: wave(seed), b: on ? 'On' : 'Off', bBg: on ? '#1D4F4A' : '#262B36', bFg: on ? '#D6F7F3' : '#A3ABBD', toggle: () => this.setState({ rx: Object.assign({}, rx, { stems: Object.assign({}, rx.stems, { [id]: !on }) }) }) }; }),
+      rxShake: () => { this.fam('synth'); this.setState({ rx: Object.assign({}, rx, { taps: rx.taps + 1, vars: RECIPES.slice().sort(() => Math.random() - 0.5).slice(0, 3), pick: -1, added: false }) }); },
+      vars: rx.vars.map((v, i) => ({ n: v[0], d: v[1], bg: rx.pick === i ? '#14302D' : '#1A1E26', border: rx.pick === i ? '#2EC4B6' : '#2A2F3B', pick: () => { this.fam(i === 0 ? 'kick' : i === 1 ? 'strings' : 'guitar'); this.setState({ rx: Object.assign({}, rx, { taps: rx.taps + 1, pick: i }) }); } })),
+      addBg: rx.added ? '#1D4F4A' : rx.pick >= 0 ? '#ECEFF4' : '#232833', addFg: rx.added ? '#D6F7F3' : rx.pick >= 0 ? '#0E1014' : '#A3ABBD', addLabel: rx.added ? 'Added ✓' : 'Add to Song',
+      rxAdd: () => { if (rx.pick < 0 || rx.added) return; this.setState({ rx: Object.assign({}, rx, { taps: rx.taps + 1, added: true }) }); },
+      exports: expDefs.map(([id, n, d]) => { const on = !!st.exp[id]; return { n, d, on, bg: on ? '#14302D' : '#1A1E26', border: on ? '#2EC4B6' : '#2A2F3B', box: on ? '#2EC4B6' : '#6A7385', fill: on ? '#2EC4B6' : 'transparent', toggle: () => this.setState({ exp: Object.assign({}, st.exp, { [id]: !on }), exported: false }) }; }),
+      exportLabel: 'Export ' + expCount + ' files', doExport: () => this.setState({ exported: true }),
+      exportNote: st.exported ? 'Rendering ' + expCount + ' files… (mockup: no files are written)' : 'Beats sent to artists: keep about 6 dB of headroom and skip the limiter.',
+      stepHead: 'Step ' + (st.step + 1) + ' of ' + G.steps.length + ' · ' + doneCount + ' done', stepName: S[0],
+      tasks: S[3].map((tx, j) => { const k = st.goal + '.' + st.step + '.' + j, on = !!st.tasks[k]; return { t: tx, on, box: on ? '#2EC4B6' : '#6A7385', fill: on ? '#2EC4B6' : 'transparent', fg: on ? '#8A93A6' : '#ECEFF4', dec: on ? 'line-through' : 'none', toggle: () => this.setState({ tasks: Object.assign({}, st.tasks, { [k]: !on }) }) }; }),
+      hasActions: S[4].length > 0, actions: S[4].map(([n, a]) => ({ n, run: () => this.run(a) })),
+      nextLabel: last ? (st.done[st.step] ? 'Track complete ✓' : 'Finish the track') : 'Mark done · next: ' + G.steps[st.step + 1][0],
+      nextBg: last && st.done[st.step] ? '#1D4F4A' : '#2EC4B6', nextFg: last && st.done[st.step] ? '#D6F7F3' : '#0E1014',
+      next: () => { const done = Object.assign({}, st.done, { [st.step]: true }); if (last) this.setState({ done }); else this.setState({ done, step: st.step + 1, ws: G.steps[st.step + 1][1], th: null }); },
+      t, whyLabel: 'Why it works · ' + t.cat, hasLines: t.lines.length > 0, hasUse: !!t.use,
+      depths: [['feel', 'Feel it'], ['see', 'See the pattern'], ['math', 'Do the math']].map(([id, n]) => ({ n, on: st.tl === id, bg: st.tl === id ? '#ECEFF4' : 'transparent', fg: st.tl === id ? '#0E1014' : '#A3ABBD', pick: () => this.setState({ tl: id }) })),
+      showCircle: st.tl === 'see' && t.vis === 'circle', showCols: st.tl === 'see' && t.vis === 'cols', showRows: st.tl === 'see' && t.vis === 'rows',
+      circle: circleOrder.map((n, k) => { const home = n === 'C'; return { n, x: (110 + 86 * Math.sin(k * Math.PI / 6) - 17) + 'px', y: (110 - 86 * Math.cos(k * Math.PI / 6) - 17) + 'px', bg: home ? '#2EC4B6' : (k === 1 || k === 11) ? '#2A5753' : '#232833', fg: home ? '#0E1014' : '#ECEFF4' }; }),
+      colsVis: t.cols || [], rowsVis: t.rows || [],
+      status: 'Step ' + (st.step + 1) + ' of ' + G.steps.length + ': ' + S[0] + ' · ' + G.n
+    };
+  }
+}
+</script>
+</body>
+</html>

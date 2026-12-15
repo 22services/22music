@@ -1,14 +1,14 @@
 # 22 Studio: Product Specification
 
-> **A music studio that feels like a toy box but has every feature of FL Studio.**
-> Any beginner, at any age, can make a beat within 30 seconds. Producers can go all the way to a mastered, released track without leaving the app.
+> **A professional music studio with a guided path for every kind of track, and every feature of FL Studio.**
+> It looks and works like a real production tool. The words and the music theory stay simple enough for a first-timer. Pick a goal (rap beat, drill, house, melodic EDM, pop with a singer, hardstyle, remix), follow the steps, and finish a track that is ready to send to an artist or release.
 
 | | |
 |---|---|
-| **Document** | Product & design specification, v1.0 |
+| **Document** | Product & design specification, v2.0 (v2 adds the professional design direction in §2.0 and the guided production pipelines in §8) |
 | **Date** | 2026-12-15 |
 | **Platforms** | iPad / Android tablets (primary, touch-first), Windows & macOS desktop (mouse + keyboard + touch), phones (reduced layout) |
-| **Mascot** | **Bloop**: a round, squishy speaker with eyes that bounces to the beat and works as the guide |
+| **Guide** | The **Production Path** (step bar) and the **Step Guide** panel (§2.0, §8). The v1 mascot is dropped |
 | **Parity target** | FL Studio Producer/Signature/All Plugins edition feature set (Image-Line, versions 21 → 2025) |
 
 ---
@@ -23,6 +23,7 @@
 5. [Remix workflow](#5-remix-workflow)
 6. [Design principles](#6-design-principles)
 7. [Appendices](#7-appendices): coverage checklist, data models, risks, references
+8. [Guided production pipelines](#8-guided-production-pipelines): research-based steps for each goal
 
 ---
 
@@ -228,6 +229,69 @@ Legend: **Starter layer** = how it appears in Play/Make. **Pro layer** = what is
 ---
 
 ## 2. UI layout and visual design
+
+### 2.0 Design direction v2: a professional studio with plain words
+
+**Why v2.** The v1 "Candy Lab" toy styling (§2.2–2.6: cream background, Baloo 2 font, soft-clay buttons, the Bloop mascot, confetti) looked like a children's game. Users who want to make tracks like David Guetta or the producers behind Ninho need a tool that *looks* like what professionals use. v2 keeps every feature and the plain-language theory, and replaces the toy look with a professional studio look.
+
+**The rule: professional look, plain words.**
+
+| What | Professional (keep) | Plain (keep) |
+|---|---|---|
+| Visual design | Dark studio UI, dense but calm, real transport, real mixer strips, real piano roll | One accent color for "what to do next", one for "learn" |
+| Words | Real terms that producers use (BPM, 808, stems, headroom, sidechain) | Each real term has a "Why it works" card with Feel it / See the pattern / Do the math (§3) |
+| Process | Same stages as real production: songwriting → arranging → recording → editing → mixing → mastering (Waves; EDMProd) | Split into small steps with checkboxes, for one goal at a time (§8) |
+
+The v1 room content (Beat, Melody, Song, Mix, Sounds, Remix), the Theory Box system (§3), the plugin catalog (§4) and the Remix flow (§5) all stay. Where §2.2–2.6 disagree with this section, this section wins.
+
+#### 2.0.1 Main screen (desktop 1440 × 900; tablet uses the same layout at 1194 × 834 with a narrower guide)
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────────────┐
+│ 22 Studio │ Night Drive  ■ ▶ ●  1.1.1      [– 140 BPM + ⓘ] [A minor ⓘ] [4/4] ↶ ↷ [Guided|Free] [Export] │ 60
+├──────────────────────────────────────────────────────────────────────────────────────────┤
+│ RAP BEAT  ✓ Setup ❯ Melody ❯ Drums ❯ 808 ❯ Arrange ❯ Vocal space ❯ Export               │ 68  ← Production Path
+├──────────────────────────────────────────────────────────────────────────────────────────┤
+│ Setup  Beat  Melody  Song  Mix  Sounds  Remix  Export                                    │ 44  ← workspace tabs
+├────────────┬───────────────────────────────────────────────────────┬─────────────────────┤
+│ TRACKS     │  Active workspace                                     │ STEP 2 OF 7         │
+│ ▌Kick   M S│  (step sequencer, piano roll, arrangement,            │ Melody              │
+│ ▌Clap   M S│   mixer, browser, remix, export)                       │ ☐ task  ☐ task      │
+│ ▌Hi-hat M S│                                                       │ [Mark done · next]  │
+│ ▌808    M S│                                                       │ ── Why it works ──  │
+│ + Add track│                                                       │ Feel / See / Math   │
+├────────────┴───────────────────────────────────────────────────────┴─────────────────────┤
+│ ● Step 2 of 7: Melody · Rap beat                                140 BPM · A minor · 48 kHz │ 30
+└──────────────────────────────────────────────────────────────────────────────────────────┘
+   210 px                                                               360 px (hidden in Free)
+```
+
+- **Production Path** (step bar): chevron steps for the chosen goal, like an order-tracking bar in business software. States: *done* (dark teal + check), *current* (teal, dark text), *upcoming* (grey). Clicking any step jumps to it: the path guides but never locks.
+- **Workspace tabs**: the tools stay reachable at all times. Each step opens the right tab for you, but the user can change tab freely.
+- **Step Guide** (right): the step's tasks as checkboxes, one-click actions (for example "Set 140 BPM", "Load trap drums", "Set master to −6 dB"), the **Mark done · next** button, and the "Why it works" card for the step's theory (§3).
+- **Guided / Free**: Free hides the Step Guide for experienced users. The ⓘ buttons still open theory cards, and the guide comes back for them.
+
+#### 2.0.2 Tokens
+
+| Token | Value | Use |
+|---|---|---|
+| `bg` | `#0E1014` | App background |
+| `panel` / `panel-2` | `#161920` / `#12151B` | Bars, side panels |
+| `raised` | `#1A1E26`, `#1F232C`, `#232833` | Cards, inputs, empty pads |
+| `line` | `#2A2F3B` | 1 px borders |
+| `text` / `text-2` / `text-3` | `#ECEFF4` / `#A3ABBD` / `#8A93A6` | Text: 16.5 : 1, 8.3 : 1, 6.2 : 1 on `bg` (all pass WCAG AA 4.5 : 1) |
+| `accent` | `#2EC4B6` (dark text `#0E1014` on it) | Play, current step, primary action |
+| `accent-done` | `#1D4F4A` | Completed steps and states |
+| `learn` | `#F5B83D` | Everything that opens theory (ⓘ, "Why it works") |
+| `danger` | `#F2545B` | Record, clipping |
+
+Track colors (always paired with a name, never color alone): Kick `#F2545B`, Clap/Snare `#F28C38`, Hi-hat `#F5C542`, Perc `#A3E635`, 808/Bass `#8B6CF6`, Keys `#38BDF8`, Synth `#2EC4B6`, Strings `#EC6FA9`, Brass `#C9963A`, Woodwinds `#4ADE80`, Vocals `#5B7CFA`.
+
+**Type**: Inter (UI, 12–22 px; 600–700 for headings), JetBrains Mono (BPM, bar position, dB, formulas). Both are SIL OFL. **Shape**: 6–10 px radius, 1 px borders, no drop shadows except a 3 px inner shade on lit pads. **Targets**: ≥ 40 px on desktop, ≥ 44 pt on touch (Apple HIG). **Motion**: 150–250 ms fades only, off with Reduce Motion. No confetti, no mascot, no emoji in the UI.
+
+#### 2.0.3 Mockup
+
+The interactive mockup of v2 is the "22 Studio · guided production" board in the project's design canvas, and its source is kept in `mockup/Main.dc.html`. It implements all seven goals of §8, the step bar, the Step Guide and 13 live "Why it works" cards (tempo, time signature, swing, key, scale, chord, 808/bass, groove, song length, vocal space, harmonics, level, remix fitting).
 
 ### 2.1 Canvas and breakpoints
 
@@ -1064,7 +1128,8 @@ Each principle has a **rule** you can test and a **metric**.
 | 13 | **Safe for young users** | Child profiles: no ads, no public sharing or chat, no data sale; parent gate for Share/Release and purchases; compliant with COPPA (US), GDPR-K / UK Age Appropriate Design Code | Legal review sign-off before launch |
 | 14 | **Pro-grade underneath** | 64-bit float mix engine, sample-accurate automation, plugin delay compensation, multicore, up to 192 kHz | Null tests vs reference renders; CPU benchmarks vs FL on same projects |
 | 15 | **Delight is earned** | Celebrations happen when the user *creates* (first beat, first song, first export), never for just opening the app; no streaks, no loot boxes | Retention via creation, not compulsion |
-| 16 | **Playful, never childish** | Toy-like visuals for everyone; words follow the tone rules in §3.0; no age labels in the UI | Mixed-age usability panel (teens, adults, seniors): "felt talked down to" < 5% |
+| 16 | **Professional look, plain words** | Studio-grade visuals (§2.0); real producer terms, each with a plain explanation one click away; words follow the tone rules in §3.0; no age labels in the UI | Mixed-age usability panel: "felt talked down to" < 5% and "looks like a real studio" ≥ 80% |
+| 17 | **A path for every goal** | Every goal has its own research-based step list (§8); steps can be skipped or reordered, never locked | Share of new users who export a finished track in their first week; step drop-off per goal |
 
 ---
 
@@ -1167,3 +1232,88 @@ Each principle has a **rule** you can test and a **metric**.
 20. Knowles, M. S., *The Modern Practice of Adult Education*, 1980.
 21. Gordon, E. E., *Learning Sequences in Music: A Contemporary Music Learning Theory* (audiation); Choksy, L., *The Kodály Method*; Orff, C. & Keetman, G., *Music for Children (Orff-Schulwerk)*.
 22. CAST, *Universal Design for Learning Guidelines* version 3.0, 2024.
+
+---
+
+## 8. Guided production pipelines
+
+### 8.1 How the pipelines were built
+
+Each goal's steps come from published producer guides and interviews (sources in §8.4). Two findings shaped the design.
+
+1. **There is no single correct order.** The general stages are songwriting → arranging → recording → editing → mixing → mastering, but they overlap (Waves, "The 6 Stages of Music Production"; EDMProd, "Production Pyramid"). So the Production Path is a *suggested* order: every step can be opened at any time.
+2. **Famous producers disagree with each other, and sometimes with themselves.** The app does not claim one "real" method. Where sources disagree, the step text says so and offers the other route (see §8.3).
+
+### 8.2 The seven goals
+
+Tempo ranges are typical, not rules. "Workspace" is the tab a step opens; "card" is the theory card it shows.
+
+| Goal | Default | Steps (workspace · card) | Main research points |
+|---|---|---|---|
+| **Rap beat (trap)** | 140 BPM, A minor | Setup (setup · tempo) › Melody (melody · scale) › Drums (beat · groove) › 808 (beat · bass808) › Arrange (song · bars) › Vocal space (mix · space) › Export (export · level) | About 140 BPM in 4/4 with a half-time feel; the 808 is the focal point and plays the roots; hi-hats in 1/8, with 1/16 or triplet rolls at phrase ends; drop the 808 for the first bars of a verse; light saturation lets the 808 cut through on small speakers (Native Instruments; EDMProd) |
+| **Drill** | 144 BPM, A minor | Setup › Dark melody › Drums › Sliding 808 › Arrange › Vocal space › Export | 140–150 BPM, half-time; sliding 808s; off-beat kicks; triplet, skipping hi-hats; dark minor melodies (eMastered; Beats to Rap On) |
+| **House** | 124 BPM, A minor, 20 % swing | Setup › Groove (beat · four-on-the-floor) › Bassline (beat · bass) › Chords & hook (melody · chord) › Arrange (song · bars) › Mix › Master | Kick on every beat, clap on 2 and 4, off-beat hats; sections of 8/16/32 bars (16 bars ≈ 30 s at 128 BPM); DJ intro adds an element every 8 bars; breakdown removes the drums (Mixed In Key; Computer Music) |
+| **Melodic EDM (Avicii-style)** | 128 BPM, C major | Setup › Hook (melody · scale) › Chords (melody · chord) › Sound design (sounds · harmonics) › Drums & bass (beat · groove) › Arrange › Mix › Master | Hook written first on piano, simple enough to sing; layered piano + saw leads; drums come later (MusicRadar); some breakdowns start from chords instead (Native Instruments, "Levels") |
+| **Pop dance with a singer (Guetta-style)** | 124 BPM, C major | Song idea (melody · chord) › Singer key (setup · key) › Vocal (mix · space) › Production (beat · groove) › Arrange › Mix › Master | Song first: lyrics, vocal, piano or guitar, then dance production (Billboard interview); sometimes drums first, then a hook (Sound on Sound); key chosen for the singer's range; vocal clarity at about 2–5 kHz (Sage Audio; iZotope) |
+| **Hardstyle / Hardcore** | 150 BPM, A minor (hardcore 160–200) | Setup › Kick (beat · harmonics) › Lead (melody · scale) › Arrange › Mix › Master | Hardstyle about 150 BPM (sources say 145–160); kick chain distortion → EQ → distortion, tuned to the key; structure Intro › Mid-intro › Break › Climax › Mid-outro › Outro (Native Instruments; eMastered; Wikipedia) |
+| **Remix** | 124 BPM, A minor | Get parts (remix) › Tempo & key (remix · remix fitting) › New chords (melody · chord) › Drums & bass (beat · groove) › Arrange › Mix & master › Release | Start from stems or an acapella (remix contests provide them); confirm detected tempo and key by ear (detectors can read half or double tempo); the vocal is the anchor; change at least two big things; extreme time-stretching damages vocals; clear the rights before release (EDMProd; Produce Like A Pro; Native Instruments; Antares) |
+
+**Rules for beats made for vocalists** (rap beat, drill, pop goals): keep hi-hats and claps lower than you think, since they fight the voice; give instruments different registers and pan them away from the center; leave about 6 dB of headroom and no master limiter on a beat sent to an artist; deliver WAV, stems and a tagged MP3 (Reverb; iZotope; MasteringBox; Sound on Sound).
+
+### 8.3 Where the sources disagree (shown to the user, not hidden)
+
+| Question | Source A | Source B | What the app does |
+|---|---|---|---|
+| Avicii: melody first or chords first? | Melody first, sketched in FL's step sequencer and piano roll (MusicRadar) | Chords first in the "Levels" breakdown (Native Instruments) | The Hook step comes first; the Chords step says "starting from chords works too" |
+| David Guetta: vocal first or beat first? | Lyrics, vocal and piano first, production after (Billboard) | Drums first, then the hook (Sound on Sound) | The Song idea step lists both routes; the steps can be reordered |
+| Hardstyle tempo | 150–160 BPM (Native Instruments) | 145–150 BPM (eMastered); early hardstyle about 140 | Default 150, range shown as a range |
+| Hardcore / frenchcore tempo | Mainstream hardcore 160–180 | Frenchcore about 200 (sources vary) | "Set 170 BPM" action, range 160–200 shown |
+| Trap and drill: melody first? | No source gives a fixed order | | Melody first is **our** suggestion, labelled as such in the step |
+
+### 8.4 Sources
+
+General workflow
+- Waves, "The 6 Stages of Music Production": waves.com
+- EDMProd, "The Production Pyramid": edmprod.com/production-pyramid
+- ICMP, music production guides: icmp.ac.uk
+
+Remix
+- EDMProd, "How to Remix a Song": edmprod.com/how-to-remix-a-song
+- Produce Like A Pro, "How to Remix a Song": producelikeapro.com/blog/how-to-remix-a-song
+- Native Instruments blog, "How to remix a song": blog.native-instruments.com/remix-a-song
+- Beats to Rap On, "How to remix a song": beatstorapon.com/blog/how-to-remix-a-song
+- Antares, "The Complete Guide to Remixing": antarestech.com/blog/the-complete-guide-to-remixing
+
+Avicii and melodic EDM
+- MusicRadar, "How to write melodies like Avicii": musicradar.com/how-to/avicii-melodies
+- MusicRadar, "Country-style EDM": musicradar.com/how-to/country-style-edm
+- Native Instruments blog, "EDM chord progressions": native-instruments.com/en/blog
+- EDMProd, "Piano-driven chord and melody": edmprod.com
+
+Trap and drill
+- Native Instruments blog, "How to make a trap beat": native-instruments.com/en/blog
+- EDMProd, "How to make trap music": edmprod.com/how-to-make-trap-music
+- eMastered, "How to make a drill beat": emastered.com/blog/how-to-make-a-drill-beat
+- Beats to Rap On, "How to make a drill beat": beatstorapon.com/blog/how-to-make-a-drill-beat-bpm-808s-drums
+
+House arrangement
+- Mixed In Key / Captain Plugins wiki, "How to arrange a dance music track": mixedinkey.com/captain-plugins/wiki/how-to-arrange-a-dance-music-track
+- Learn How To Produce Music, arrangement guides: learnhowtoproducemusic.com
+- *Computer Music* magazine, arrangement features (via PressReader)
+
+Hardstyle and hardcore
+- Native Instruments blog, "Hardstyle music": native-instruments.com/en/blog
+- eMastered, "How to make hardstyle": emastered.com/blog/how-to-make-hardstyle
+- Wikipedia, "Hardstyle", "Frenchcore", "Mainstream hardcore"
+
+David Guetta
+- *Sound on Sound*, David Guetta interview: soundonsound.com/people/david-guetta
+- *Billboard*, David Guetta songwriting interview
+- *DJ Mag* and EDM.com interviews
+
+Beats for vocalists
+- Reverb, "What you're getting wrong when mixing hip-hop beats": reverb.com/news
+- iZotope, "How to write better song arrangements around vocals": izotope.com/en/learn
+- MasteringBox, "Producing beats for rappers": masteringbox.com/learn
+- *Sound on Sound*, "Making space" (mixing)
+- Sage Audio, "How to make space for vocals": sageaudio.com/articles
