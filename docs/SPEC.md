@@ -1270,7 +1270,23 @@ Tempo ranges are typical, not rules. "Workspace" is the tab a step opens; "card"
 | Hardcore / frenchcore tempo | Mainstream hardcore 160–180 | Frenchcore about 200 (sources vary) | "Set 170 BPM" action, range 160–200 shown |
 | Trap and drill: melody first? | No source gives a fixed order | | Melody first is **our** suggestion, labelled as such in the step |
 
-### 8.4 Sources
+### 8.4 The Remix path in detail (built and playable in the mockup)
+
+Every step has its own screen with working audio. The demo vocal is synthesized (a sawtooth voice through three formant filters), so no real singer or copyrighted recording is involved.
+
+| Step | Screen | What the user does | What it teaches (theory card) |
+|---|---|---|---|
+| 1. Get parts | Stem list with waveforms | Load the demo, play the original, choose **Keep** or **Replace** for each stem (vocal, drums, bass, music), mute and solo | Stems add up to the song; song − instrumental ≈ acapella; AI separation when stems are missing |
+| 2. Tempo & key | Tempo card and key card | Confirm the detected tempo (46 / **92** / 184); pick a normal or half-time vocal grid; compare **time-stretch** with **speed change**; move the key −3 to +3 semitones, with formant correction on or off | Stretch ratio = (project BPM ÷ grid) ÷ 92, with a quality badge: clean (0.85–1.17), noticeable (0.7–1.41), extreme above that. Speed change moves pitch by 12·log₂(ratio) semitones. A key shift multiplies frequency by 2^(s/12). Without formant correction the voice changes character |
+| 3. New chords | 5 presets and a 7 × 4 chord grid | Try a preset or set each bar's chord; pick a chord sound (piano, stabs, pluck, supersaw, pad, bell, organ) | **Fit score** for each bar = (time on chord notes + ½ × time on other key notes) ÷ time sung. Original i–VI–III–VII scores 97 %, i–iv–i–v 83 %, i–iv–VI–v 79 %, VI–VII–i–i 64 %, VI–III–VII–i 61 % |
+| 4. Drums & bass | 8 genres, a drum grid you can edit, 6 bass styles | Original groove, house, Afro house, melodic EDM, trap and drill (half-time), lo-fi, hardstyle; "Suggest a remix" | **Remix meter**: tempo, key, chords, chord sound, drums, bass. Green from 2 changes, following the "change at least two big things" advice |
+| 5. Arrange | Timeline: 8 sections × 4 parts | Click a section to set 4, 8 or 16 bars; click blocks to switch parts on or off; play the whole track | Builds play a snare roll plus a high-pass sweep; each drop starts with a crash; bars → seconds at the current tempo |
+| 6. Mix & master | 4 bus faders and master, sidechain, vocal reverb, limiter, live peak meter, A/B | Balance the mix, switch on sidechain pumping, compare with the original | Ducking depth in dB = 20·log₁₀(gain); kick period = 60 000 ÷ BPM ms |
+| 7. Release | Rights checklist, credit, render | Tick both permissions (master and composition) and the credit; type an artist name; **render the full arrangement to a WAV file** (44.1 kHz, 16-bit stereo, offline rendering) | Two rights in every song; release only with both. Not legal advice |
+
+Mockup limits, stated plainly: there is no file import, no real AI stem separation and no real time-stretch algorithm (the synthesized vocal is simply re-rendered at the new tempo; the "artifacts" of an extreme stretch are simulated with a tremolo). The production app would use a phase-vocoder or élastique-class stretcher and a Demucs-class separator (§7.5, ref. 10).
+
+### 8.5 Sources
 
 General workflow
 - Waves, "The 6 Stages of Music Production": waves.com

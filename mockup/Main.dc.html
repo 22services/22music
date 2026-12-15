@@ -258,46 +258,258 @@ button:focus-visible,input:focus-visible{outline:2px solid #2EC4B6;outline-offse
     </sc-if>
 
     <sc-if value="{{isRemix}}" hint-placeholder-val="{{ false }}">
-      <div style="display: flex; align-items: center; gap: 12px">
-        <h1 style="margin: 0; font-size: 20px; font-weight: 700">Remix</h1>
-        <span style="height: 28px; padding: 0 10px; border-radius: 6px; background: #232833; font-size: 12px; font-weight: 600; display: flex; align-items: center; white-space: nowrap">{{rxTapsLabel}}</span>
-        <div style="flex: 1"></div>
-        <button onClick="{{rxReset}}" class="hov" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #2A2F3B; font-weight: 600; font-size: 13px">Start over</button>
-      </div>
-      <sc-if value="{{rxEmpty}}" hint-placeholder-val="{{ true }}">
-        <div style="height: 200px; border-radius: 12px; border: 2px dashed #3A4150; background: #14171D; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px">
-          <span style="font-size: 18px; font-weight: 700">Drop an acapella, stems or a full song</span>
-          <span style="color: #A3ABBD; font-size: 13px">Tempo, key and stems are detected automatically. Check the rights before you release.</span>
-          <button onClick="{{rxLoad}}" style="height: 44px; padding: 0 16px; border-radius: 8px; background: #ECEFF4; color: #0E1014; font-weight: 700">Import the demo acapella (92 BPM, B♭ minor)</button>
+      <sc-if value="{{rxOff}}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 28px; border-radius: 12px; border: 1px solid #2A2F3B; background: #14171D; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+          <h1 style="margin: 0; font-size: 20px; font-weight: 700">Remix studio</h1>
+          <span style="color: #A3ABBD; line-height: 1.5">The remix studio follows the Remix path: get the parts, fit tempo and key, write new chords, build drums and bass, arrange, mix, then release.</span>
+          <button onClick="{{startRemix}}" style="height: 44px; padding: 0 16px; border-radius: 8px; background: #2EC4B6; color: #0E1014; font-weight: 700">Start a remix project</button>
         </div>
       </sc-if>
-      <sc-if value="{{rxLoaded}}" hint-placeholder-val="{{ false }}">
-        <div style="display: flex; gap: 8px; flex-wrap: wrap">
-          <button onClick="{{openRemix}}" class="hov" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #1D4F4A; background: #14302D; font-weight: 600; font-size: 13px">{{rxTempoLabel}}</button>
-          <button onClick="{{openRemix}}" class="hov" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #1D4F4A; background: #14302D; font-weight: 600; font-size: 13px">Key B♭ minor → A minor (−1 semitone) ✓</button>
+      <sc-if value="{{rxOn}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <h1 style="margin: 0; font-size: 20px; font-weight: 700; white-space: nowrap">{{rxTitle}}</h1>
+          <span style="color: #A3ABBD; font-size: 13px; flex: 1">{{rxSub}}</span>
+          <button onClick="{{rxLearn}}" class="hov" style="height: 36px; padding: 0 10px; border-radius: 8px; color: #F5B83D; font-weight: 600; font-size: 13px; white-space: nowrap">Why it works</button>
+          <button onClick="{{rxPlayBtn}}" style="height: 40px; min-width: 150px; padding: 0 16px; border-radius: 8px; background: {{rxPlayBg}}; color: {{rxPlayFg}}; font-weight: 700; white-space: nowrap">{{rxPlayLabel}}</button>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 6px">
-          <sc-for list="{{stems}}" as="sm" hint-placeholder-count="4">
-            <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) 64px; gap: 8px; align-items: center">
-              <span style="font-weight: 500; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{sm.c}}"></span>{{sm.n}}</span>
-              <div style="height: 44px; border-radius: 6px; background: #1A1E26; opacity: {{sm.op}}; display: flex; align-items: center; gap: 2px; padding: 0 8px; overflow: hidden">
-                <sc-for list="{{sm.wave}}" as="wv" hint-placeholder-count="60"><span style="flex: 1; height: {{wv.h}}; border-radius: 1px; background: {{sm.c}}"></span></sc-for>
-              </div>
-              <button onClick="{{sm.toggle}}" style="height: 36px; border-radius: 6px; font-weight: 600; font-size: 13px; background: {{sm.bBg}}; color: {{sm.bFg}}">{{sm.b}}</button>
+
+        <sc-if value="{{rxNeedLoad}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: #2A2414; border: 1px solid #5A4A1E">
+            <span style="flex: 1; line-height: 1.45">No parts loaded yet. Load the demo stems to hear this step.</span>
+            <button onClick="{{rxLoad}}" style="height: 36px; padding: 0 14px; border-radius: 8px; background: #ECEFF4; color: #0E1014; font-weight: 700; white-space: nowrap">Load demo parts</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{rxScrParts}}" hint-placeholder-val="{{ false }}">
+          <sc-if value="{{rxEmpty}}" hint-placeholder-val="{{ true }}">
+            <div style="min-height: 250px; border-radius: 12px; border: 2px dashed #3A4150; background: #14171D; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center">
+              <span style="font-size: 18px; font-weight: 700">Drop an acapella, stems or a full song</span>
+              <span style="color: #A3ABBD; font-size: 13px; max-width: 560px; line-height: 1.5">The full app detects tempo and key, and splits a full song into 4 stems with AI separation. This mockup comes with one demo that already has its stems.</span>
+              <button onClick="{{rxLoad}}" style="height: 44px; padding: 0 16px; border-radius: 8px; background: #ECEFF4; color: #0E1014; font-weight: 700">Load the demo: Night Drive (92 BPM, B♭ minor)</button>
             </div>
-          </sc-for>
-        </div>
-        <div style="display: flex; gap: 8px; align-items: stretch">
-          <button onClick="{{rxShake}}" style="padding: 0 18px; border-radius: 8px; background: #2EC4B6; color: #0E1014; font-weight: 700; min-height: 56px; white-space: nowrap">Generate 3 ideas</button>
-          <sc-for list="{{vars}}" as="va" hint-placeholder-count="3">
-            <button class="fade" onClick="{{va.pick}}" style="flex: 1; min-width: 0; text-align: left; padding: 8px 12px; border-radius: 8px; background: {{va.bg}}; border: 1px solid {{va.border}}; display: flex; flex-direction: column; gap: 2px">
-              <span style="font-weight: 600">{{va.n}}</span><span style="font-size: 12px; color: #A3ABBD; line-height: 1.35">{{va.d}}</span>
-            </button>
-          </sc-for>
-          <button onClick="{{rxAdd}}" style="padding: 0 16px; border-radius: 8px; font-weight: 700; white-space: nowrap; background: {{addBg}}; color: {{addFg}}">{{addLabel}}</button>
-        </div>
-        <sc-if value="{{rxDone}}" hint-placeholder-val="{{ false }}">
-          <p class="fade" style="margin: 0; padding: 10px 14px; border-radius: 8px; background: #14302D; border: 1px solid #1D4F4A; font-size: 13px">{{rxDoneLabel}}</p>
+          </sc-if>
+          <sc-if value="{{rxLoadedB}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; gap: 16px; align-items: center; padding: 12px 14px; border-radius: 10px; background: #1A1E26; border: 1px solid #2A2F3B">
+              <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">Night Drive (demo)</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3ABBD">92 BPM · B♭ minor · 4/4 · 4-bar vocal phrase</span></div>
+              <div style="flex: 1"></div>
+              <span style="font-size: 12px; color: #A3ABBD; max-width: 380px; line-height: 1.45">The vocal is synthesized: there is no real singer, and it is free to practise with.</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) 180px 64px; gap: 8px 10px; align-items: center">
+              <span style="font-size: 12px; color: #8A93A6; font-weight: 600">STEM</span><span style="font-size: 12px; color: #8A93A6; font-weight: 600">ORIGINAL · 4 BARS</span><span style="font-size: 12px; color: #8A93A6; font-weight: 600">IN YOUR REMIX</span><span style="font-size: 12px; color: #8A93A6; font-weight: 600">LISTEN</span>
+              <sc-for list="{{rxStems}}" as="sm" hint-placeholder-count="4">
+                <span style="font-weight: 600; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; flex: none; border-radius: 2px; background: {{sm.c}}"></span>{{sm.n}}</span>
+                <div style="height: 52px; border-radius: 6px; background: #14171D; border: 1px solid #232833; opacity: {{sm.op}}; display: flex; align-items: center; gap: 2px; padding: 0 6px; overflow: hidden">
+                  <sc-for list="{{sm.wave}}" as="wv" hint-placeholder-count="64"><span style="flex: 1; height: {{wv.h}}; border-radius: 1px; background: {{wv.c}}"></span></sc-for>
+                </div>
+                <div style="display: flex; background: #1F232C; border: 1px solid #2A2F3B; border-radius: 8px; padding: 2px">
+                  <sc-for list="{{sm.kr}}" as="kr" hint-placeholder-count="2"><button onClick="{{kr.pick}}" style="flex: 1; height: 32px; border-radius: 6px; font-weight: 600; font-size: 13px; background: {{kr.bg}}; color: {{kr.fg}}">{{kr.n}}</button></sc-for>
+                </div>
+                <div style="display: flex; gap: 4px">
+                  <button aria-label="{{sm.mLabel}}" onClick="{{sm.mute}}" style="width: 28px; height: 28px; border-radius: 6px; font-size: 12px; font-weight: 700; background: {{sm.mBg}}; color: {{sm.mFg}}">M</button>
+                  <button aria-label="{{sm.sLabel}}" onClick="{{sm.solo}}" style="width: 28px; height: 28px; border-radius: 6px; font-size: 12px; font-weight: 700; background: {{sm.sBg}}; color: {{sm.sFg}}">S</button>
+                </div>
+              </sc-for>
+            </div>
+            <p style="margin: 0; color: #A3ABBD; font-size: 13px; line-height: 1.5">Most remixes keep only the vocal and replace everything else. A kept stem plays the original part at your new tempo and key.</p>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{rxScrFit}}" hint-placeholder-val="{{ false }}">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+            <div style="padding: 16px; border-radius: 10px; background: #1A1E26; border: 1px solid #2A2F3B; display: flex; flex-direction: column; gap: 12px">
+              <span style="font-size: 12px; font-weight: 600; color: #A3ABBD; letter-spacing: .06em">TEMPO</span>
+              <div style="display: flex; align-items: center; gap: 10px"><span style="width: 84px; color: #A3ABBD; font-size: 13px">Detected</span>
+                <div style="display: flex; background: #1F232C; border: 1px solid #2A2F3B; border-radius: 8px; padding: 2px"><sc-for list="{{rxCands}}" as="x" hint-placeholder-count="3"><button onClick="{{x.pick}}" style="height: 32px; padding: 0 12px; border-radius: 6px; font-weight: 600; font-size: 13px; background: {{x.bg}}; color: {{x.fg}}; white-space: nowrap">{{x.n}}</button></sc-for></div></div>
+              <span style="font-size: 12px; color: #A3ABBD; line-height: 1.45">{{rxCandHint}}</span>
+              <div style="display: flex; align-items: center; gap: 10px"><span style="width: 84px; color: #A3ABBD; font-size: 13px">Vocal grid</span>
+                <div style="display: flex; background: #1F232C; border: 1px solid #2A2F3B; border-radius: 8px; padding: 2px"><sc-for list="{{rxGrids}}" as="x" hint-placeholder-count="2"><button onClick="{{x.pick}}" style="height: 32px; padding: 0 12px; border-radius: 6px; font-weight: 600; font-size: 13px; background: {{x.bg}}; color: {{x.fg}}; white-space: nowrap">{{x.n}}</button></sc-for></div></div>
+              <div style="display: flex; align-items: center; gap: 10px"><span style="width: 84px; color: #A3ABBD; font-size: 13px">Method</span>
+                <div style="display: flex; background: #1F232C; border: 1px solid #2A2F3B; border-radius: 8px; padding: 2px"><sc-for list="{{rxMethods}}" as="x" hint-placeholder-count="2"><button onClick="{{x.pick}}" style="height: 32px; padding: 0 12px; border-radius: 6px; font-weight: 600; font-size: 13px; background: {{x.bg}}; color: {{x.fg}}; white-space: nowrap">{{x.n}}</button></sc-for></div></div>
+              <div style="display: flex; align-items: center; gap: 12px; padding-top: 4px; border-top: 1px solid #2A2F3B">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 500">{{rxRatioLabel}}</span>
+                <span style="padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; background: {{rxTq.bg}}; color: {{rxTq.fg}}">{{rxTq.t}}</span>
+              </div>
+              <span style="font-size: 13px; color: #D5DAE3; line-height: 1.5">{{rxTempoText}}</span>
+            </div>
+            <div style="padding: 16px; border-radius: 10px; background: #1A1E26; border: 1px solid #2A2F3B; display: flex; flex-direction: column; gap: 12px">
+              <span style="font-size: 12px; font-weight: 600; color: #A3ABBD; letter-spacing: .06em">KEY</span>
+              <div style="display: flex; align-items: center; gap: 10px"><span style="width: 84px; color: #A3ABBD; font-size: 13px">Detected</span><span style="font-weight: 700">B♭ minor</span></div>
+              <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+                <sc-for list="{{rxKeys}}" as="x" hint-placeholder-count="7"><button onClick="{{x.pick}}" style="height: 50px; border-radius: 8px; background: {{x.bg}}; border: 1px solid {{x.border}}; color: {{x.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-weight: 700">{{x.n}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px">{{x.sub}}</span></button></sc-for>
+              </div>
+              <button onClick="{{rxFormant}}" style="height: 38px; padding: 0 12px; border-radius: 8px; text-align: left; font-weight: 600; font-size: 13px; border: 1px solid {{rxFormB}}; background: {{rxFormBg}}; color: #ECEFF4">{{rxFormLabel}}</button>
+              <div style="display: flex; align-items: center; gap: 12px; padding-top: 4px; border-top: 1px solid #2A2F3B">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 500">{{rxKeyBig}}</span>
+                <span style="padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; background: {{rxKq.bg}}; color: {{rxKq.fg}}">{{rxKq.t}}</span>
+              </div>
+              <span style="font-size: 13px; color: #D5DAE3; line-height: 1.5">{{rxKeyText}}</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button onClick="{{rxSoloVox}}" class="hov" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #2A2F3B; font-weight: 600">{{rxSoloLabel}}</button>
+            <span style="align-self: center; color: #A3ABBD; font-size: 13px">Switch Method while it plays to hear the difference.</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{rxScrChords}}" hint-placeholder-val="{{ false }}">
+          <sc-if value="{{rxKeepMusic}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: #2A2414; border: 1px solid #5A4A1E">
+              <span style="flex: 1">You are keeping the original Music stem, so new chords are not playing.</span>
+              <button onClick="{{rxReplaceMusic}}" style="height: 34px; padding: 0 12px; border-radius: 8px; background: #ECEFF4; color: #0E1014; font-weight: 700">Replace the music</button>
+            </div>
+          </sc-if>
+          <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{rxProgs}}" as="x" hint-placeholder-count="5">
+              <button onClick="{{x.pick}}" style="text-align: left; padding: 8px 12px; border-radius: 8px; background: {{x.bg}}; border: 1px solid {{x.border}}; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-weight: 700">{{x.n}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3ABBD">{{x.num}}</span><span style="font-size: 12px; font-weight: 600; color: {{x.fc}}">{{x.fit}}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <div style="display: grid; grid-template-columns: 120px repeat(4, minmax(0, 1fr)); gap: 4px">
+              <span style="font-size: 12px; color: #8A93A6; font-weight: 600; align-self: end; padding-bottom: 6px">CHORD</span>
+              <sc-for list="{{rxBars}}" as="b" hint-placeholder-count="4">
+                <div style="padding: 6px 8px; border-radius: 6px; background: #14171D; border: 1px solid {{b.border}}; display: flex; align-items: center; gap: 8px">
+                  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 13px">{{b.n}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A3ABBD; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{b.notes}}</span></div>
+                  <span style="padding: 3px 8px; border-radius: 5px; font-size: 12px; font-weight: 700; background: {{b.fbg}}; color: {{b.ffg}}">{{b.fit}}</span>
+                </div>
+              </sc-for>
+            </div>
+            <sc-for list="{{rxMatrix}}" as="mr" hint-placeholder-count="7">
+              <div style="display: grid; grid-template-columns: 120px repeat(4, minmax(0, 1fr)); gap: 4px; height: 34px">
+                <button onClick="{{mr.hear}}" class="hov" style="border-radius: 6px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; background: #1A1E26"><span style="font-weight: 700">{{mr.n}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A3ABBD">{{mr.num}}</span></button>
+                <sc-for list="{{mr.cells}}" as="mc" hint-placeholder-count="4"><button aria-label="{{mc.label}}" aria-pressed="{{mc.on}}" onClick="{{mc.pick}}" style="border-radius: 6px; background: {{mc.bg}}; color: {{mc.fg}}; font-weight: 700; font-size: 13px; box-shadow: inset 0 0 0 1px #2A2F3B">{{mc.t}}</button></sc-for>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+            <span style="color: #A3ABBD; font-size: 13px">Chord sound</span>
+            <div style="display: flex; background: #1F232C; border: 1px solid #2A2F3B; border-radius: 8px; padding: 2px"><sc-for list="{{rxInsts}}" as="x" hint-placeholder-count="7"><button onClick="{{x.pick}}" style="height: 32px; padding: 0 11px; border-radius: 6px; font-weight: 600; font-size: 13px; background: {{x.bg}}; color: {{x.fg}}; white-space: nowrap">{{x.n}}</button></sc-for></div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{rxScrGroove}}" hint-placeholder-val="{{ false }}">
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{rxGenres}}" as="x" hint-placeholder-count="8">
+              <button onClick="{{x.pick}}" style="text-align: left; padding: 9px 12px; border-radius: 8px; background: {{x.bg}}; border: 1px solid {{x.border}}; display: flex; flex-direction: column; gap: 3px">
+                <span style="display: flex; justify-content: space-between; gap: 6px; width: 100%"><span style="font-weight: 700">{{x.n}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A3ABBD; white-space: nowrap">{{x.meta}}</span></span>
+                <span style="font-size: 12px; color: #A3ABBD; line-height: 1.35">{{x.d}}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 5px">
+            <sc-for list="{{rxDrumRows}}" as="r" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: 96px repeat(16, minmax(0, 1fr)); gap: 5px; height: 36px">
+                <span style="display: flex; align-items: center; gap: 8px; font-weight: 500"><span style="width: 8px; height: 8px; flex: none; border-radius: 2px; background: {{r.c}}"></span>{{r.n}}</span>
+                <sc-for list="{{r.pads}}" as="p" hint-placeholder-count="16"><button aria-label="{{p.label}}" aria-pressed="{{p.on}}" onClick="{{p.toggle}}" style="border-radius: 5px; background: {{p.bg}}; box-shadow: {{p.shadow}}"></button></sc-for>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+            <span style="color: #A3ABBD; font-size: 13px; width: 86px">Bass</span>
+            <div style="display: flex; background: #1F232C; border: 1px solid #2A2F3B; border-radius: 8px; padding: 2px"><sc-for list="{{rxBasses}}" as="x" hint-placeholder-count="6"><button onClick="{{x.pick}}" style="height: 32px; padding: 0 11px; border-radius: 6px; font-weight: 600; font-size: 13px; background: {{x.bg}}; color: {{x.fg}}; white-space: nowrap">{{x.n}}</button></sc-for></div>
+            <div style="flex: 1"></div>
+            <button onClick="{{rxSuggest}}" class="hov" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #2A2F3B; font-weight: 600; font-size: 13px">Suggest a remix</button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-radius: 10px; background: #14171D; border: 1px solid {{rxMeterBorder}}">
+            <span style="font-weight: 700; color: {{rxMeterFg}}; margin-right: 4px">{{rxMeterLabel}}</span>
+            <sc-for list="{{rxDims}}" as="x" hint-placeholder-count="6"><span style="height: 26px; padding: 0 10px; border-radius: 13px; font-size: 12px; font-weight: 600; display: flex; align-items: center; background: {{x.bg}}; color: {{x.fg}}">{{x.n}}</span></sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{rxScrArrange}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3ABBD; flex: 1">{{rxArrSummary}}</span>
+            <button onClick="{{rxArrReset}}" class="hov" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #2A2F3B; font-weight: 600; font-size: 13px">Reset arrangement</button>
+          </div>
+          <div style="position: relative">
+            <div style="display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 8px; align-items: center">
+              <span style="font-size: 12px; color: #8A93A6; font-weight: 600">SECTION</span>
+              <div style="display: flex; gap: 2px">
+                <sc-for list="{{rxSecs}}" as="sc" hint-placeholder-count="8">
+                  <button onClick="{{sc.tap}}" aria-label="{{sc.label}}" style="width: {{sc.w}}; min-width: 0; height: 44px; border-radius: 6px; background: {{sc.bg}}; padding: 4px 6px; text-align: left; overflow: hidden">
+                    <div style="font-weight: 600; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sc.n}}</div>
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A3ABBD; white-space: nowrap">{{sc.bars}}</div>
+                  </button>
+                </sc-for>
+              </div>
+              <sc-for list="{{rxLanes}}" as="ln" hint-placeholder-count="4">
+                <span style="font-weight: 500; display: flex; align-items: center; gap: 8px; white-space: nowrap"><span style="width: 8px; height: 8px; flex: none; border-radius: 2px; background: {{ln.c}}"></span>{{ln.n}}</span>
+                <div style="display: flex; gap: 2px; height: 54px">
+                  <sc-for list="{{ln.cells}}" as="cl" hint-placeholder-count="8"><button aria-label="{{cl.label}}" aria-pressed="{{cl.on}}" onClick="{{cl.toggle}}" style="width: {{cl.w}}; min-width: 0; border-radius: 6px; background: {{cl.bg}}; border: 1px solid {{cl.border}}"></button></sc-for>
+                </div>
+              </sc-for>
+            </div>
+            <sc-if value="{{rxShowHead}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 0; bottom: 0; width: 2px; background: #ECEFF4; left: {{rxHead}}; pointer-events: none"></span></sc-if>
+          </div>
+          <p style="margin: 0; color: #A3ABBD; font-size: 13px; line-height: 1.5">Click a section name to change its length (4, 8 or 16 bars). Click a block to switch that part on or off. Build sections play a snare roll and a filter sweep; each drop starts with a crash.</p>
+        </sc-if>
+
+        <sc-if value="{{rxScrMix}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="color: #A3ABBD; font-size: 13px">Listen to</span>
+            <div style="display: flex; background: #1F232C; border: 1px solid #2A2F3B; border-radius: 8px; padding: 2px"><sc-for list="{{rxABs}}" as="x" hint-placeholder-count="2"><button onClick="{{x.pick}}" style="height: 32px; padding: 0 12px; border-radius: 6px; font-weight: 600; font-size: 13px; background: {{x.bg}}; color: {{x.fg}}; white-space: nowrap">{{x.n}}</button></sc-for></div>
+            <span style="color: #A3ABBD; font-size: 13px">Compare at the same volume: louder always sounds better.</span>
+          </div>
+          <div style="display: flex; gap: 10px; flex: 1; min-height: 0">
+            <div style="flex: 1; display: flex; gap: 8px; min-width: 0">
+              <sc-for list="{{rxStrips}}" as="st" hint-placeholder-count="5">
+                <div style="flex: 1; min-width: 0; border-radius: 10px; background: {{st.card}}; border: 1px solid #2A2F3B; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 6px">
+                  <span style="width: 100%; height: 4px; border-radius: 2px; background: {{st.c}}"></span>
+                  <span style="font-weight: 600; white-space: nowrap">{{st.n}}</span>
+                  <label style="display: flex; flex: 1; min-height: 0"><span class="sr">{{st.n}}</span>
+                    <input type="range" min="0" max="100" value="{{st.v}}" onChange="{{st.set}}" style="writing-mode: vertical-lr; direction: rtl; height: 100%; min-height: 180px; width: 40px; accent-color: {{st.c}}">
+                  </label>
+                  <button onClick="{{st.open}}" class="hov" style="height: 34px; padding: 0 8px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; white-space: nowrap">{{st.dbLabel}}</button>
+                </div>
+              </sc-for>
+            </div>
+            <div style="width: 290px; flex: none; display: flex; flex-direction: column; gap: 8px">
+              <div style="padding: 12px; border-radius: 10px; background: #1A1E26; border: 1px solid #2A2F3B; display: flex; flex-direction: column; gap: 8px">
+                <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-weight: 700">Sidechain</span><button onClick="{{rxScToggle}}" style="height: 30px; padding: 0 12px; border-radius: 6px; font-weight: 700; font-size: 12px; background: {{rxScBg}}; color: {{rxScFg}}">{{rxScLabel}}</button></div>
+                <span style="font-size: 12px; color: #A3ABBD; line-height: 1.4">Bass and chords duck on every kick.</span>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #A3ABBD">Depth<input type="range" min="10" max="100" value="{{rxScAmt}}" onChange="{{rxSetScAmt}}" style="flex: 1; accent-color: #2EC4B6"></label>
+              </div>
+              <div style="padding: 12px; border-radius: 10px; background: #1A1E26; border: 1px solid #2A2F3B; display: flex; flex-direction: column; gap: 8px">
+                <span style="font-weight: 700">Vocal reverb</span>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #A3ABBD">Amount<input type="range" min="0" max="100" value="{{rxRev}}" onChange="{{rxSetRev}}" style="flex: 1; accent-color: #5B7CFA"></label>
+              </div>
+              <div style="padding: 12px; border-radius: 10px; background: #1A1E26; border: 1px solid #2A2F3B; display: flex; flex-direction: column; gap: 8px">
+                <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-weight: 700">Master limiter</span><button onClick="{{rxLimToggle}}" style="height: 30px; padding: 0 12px; border-radius: 6px; font-weight: 700; font-size: 12px; background: {{rxLimBg}}; color: {{rxLimFg}}">{{rxLimLabel}}</button></div>
+                <span style="font-size: 12px; color: #A3ABBD; line-height: 1.4">Catches peaks so the file never clips.</span>
+                <div style="height: 10px; border-radius: 5px; background: #14171D; overflow: hidden"><div style="height: 100%; width: {{rxMeterW}}; background: {{rxMeterC}}"></div></div>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #D5DAE3">{{rxPeakLabel}}</span>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{rxScrRelease}}" hint-placeholder-val="{{ false }}">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+            <div style="padding: 16px; border-radius: 10px; background: #1A1E26; border: 1px solid #2A2F3B; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 12px; font-weight: 600; color: #A3ABBD; letter-spacing: .06em">RIGHTS</span>
+              <sc-for list="{{rxRights}}" as="x" hint-placeholder-count="3">
+                <button onClick="{{x.toggle}}" aria-pressed="{{x.on}}" class="hov" style="display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 8px; border-radius: 8px">
+                  <span style="width: 18px; height: 18px; flex: none; margin-top: 1px; border-radius: 5px; border: 2px solid {{x.box}}; background: {{x.fill}}; box-sizing: border-box"></span>
+                  <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{x.n}}</span><span style="font-size: 12px; color: #A3ABBD; line-height: 1.4">{{x.d}}</span></span>
+                </button>
+              </sc-for>
+              <span style="padding: 8px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; background: {{rxRelBg}}; color: {{rxRelFg}}">{{rxRelLabel}}</span>
+            </div>
+            <div style="padding: 16px; border-radius: 10px; background: #1A1E26; border: 1px solid #2A2F3B; display: flex; flex-direction: column; gap: 10px">
+              <span style="font-size: 12px; font-weight: 600; color: #A3ABBD; letter-spacing: .06em">CREDIT AND FILE</span>
+              <label style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 8px; background: #1F232C; border: 1px solid #2A2F3B">
+                <span style="color: #A3ABBD; font-size: 13px; white-space: nowrap">Artist name</span>
+                <input type="text" value="{{rxArtist}}" onChange="{{rxSetArtist}}" placeholder="Your artist name" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #ECEFF4; font: inherit">
+              </label>
+              <span style="font-size: 18px; font-weight: 700">{{rxReleaseTitle}}</span>
+              <button onClick="{{rxRender}}" style="height: 44px; border-radius: 8px; background: #2EC4B6; color: #0E1014; font-weight: 700">{{rxRenderLabel}}</button>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3ABBD">{{rxWavInfo}}</span>
+              <sc-if value="{{rxHasWav}}" hint-placeholder-val="{{ false }}">
+                <a href="{{rxWav}}" download="{{rxFile}}" style="height: 40px; border-radius: 8px; border: 1px solid #2EC4B6; color: #7FE3D9; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">Download WAV</a>
+              </sc-if>
+            </div>
+          </div>
         </sc-if>
       </sc-if>
     </sc-if>
@@ -411,7 +623,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #2EC4B6;outline-offse
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"startGoal":{"editor":"enum","options":["trap","drill","house","edm","pop","hard","remix"],"default":"trap"},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"startGoal":{"editor":"enum","options":["trap","drill","house","edm","pop","hard","remix"],"default":"remix"},"$preview":{"width":1440,"height":900}}'>
 const FC = { kick: '#F2545B', snare: '#F28C38', hat: '#F5C542', shaker: '#A3E635', bass: '#8B6CF6', keys: '#38BDF8', vox: '#EC6FA9' };
 const ROWS = [['kick', 'Kick'], ['snare', 'Clap'], ['hat', 'Hi-hat'], ['shaker', 'Perc'], ['bass', '808 / Bass']];
 const FAMS = [['Drums', '#F2545B', 'Kicks · claps · 808 kits · breaks', 'kick'], ['Bass', '#8B6CF6', '808 · sub · Reese · electric', 'bass'], ['Piano & keys', '#38BDF8', 'Grand · electric · organ', 'keys'], ['Guitar', '#F28C38', 'Acoustic · electric · nylon', 'guitar'], ['Synth', '#2EC4B6', 'Leads · pads · plucks · supersaw', 'synth'], ['Strings', '#EC6FA9', 'Violin · cello · orchestral', 'strings'], ['Brass', '#C9963A', 'Trumpet · horn · stabs', 'brass'], ['Woodwinds', '#4ADE80', 'Flute · sax · clarinet', 'wind'], ['Percussion', '#A3E635', 'Shakers · congas · rims', 'shaker'], ['Vocals', '#5B7CFA', 'Chops · choirs · ad-libs', 'vox']];
@@ -482,18 +694,105 @@ const GOALS = {
       ['Lead', 'melody', 'scale', ['A big minor-key lead melody', 'Use the relative major for euphoric moments', 'Layer saw synths for width'], []],
       ['Arrange', 'song', 'bars', ['Intro · Mid-intro · Break · Climax · Mid-outro · Outro', 'Long break with the melody, then the climax', 'Kick off during the break'], []],
       ['Mix', 'mix', 'loud', ['The kick comes first: everything makes room for it', 'Cut the lows from everything except kick and bass', 'Watch the limiter: hard tracks clip easily'], []], MASTER] },
-  remix: { n: 'Remix', short: 'Remix', range: 'any tempo', bpm: 124, key: 'A minor', sw: 10, d: 'Take an acapella or stems, keep the vocal as the anchor and change at least two big things: drums, bass, chords or genre.',
-    struct: [['Intro', 16], ['Vocal verse', 16], ['Build', 8], ['Drop', 16], ['Breakdown', 16], ['Drop', 16], ['Outro', 16]],
-    steps: [['Get parts', 'remix', 'remix', ['Import the acapella or stems', 'Ask for permission before releasing', 'Listen 3 times: note what to keep'], []],
-      ['Tempo & key', 'remix', 'remix', ['Check the detected tempo and key by ear', 'Watch out for half or double tempo', 'Fit the vocal to your tempo'], []],
-      ['New chords', 'melody', 'chord', ['New chords in the vocal’s key', 'Each chord should fit the vocal’s main notes', 'Try a darker or brighter version'], []],
-      ['Drums & bass', 'beat', 'groove', ['Change at least two big things (drums + bass)', 'New groove, new genre', 'Keep the vocal as the anchor'], [['Load remix drums', 'preset']]],
-      ['Arrange', 'song', 'bars', ['Arrange around the vocal phrases', 'Tension in the build, release in the drop', 'DJ-friendly intro and outro'], []],
-      ['Mix & master', 'mix', 'loud', ['Vocal clear, kick and bass balanced', 'Light limiter', 'Compare with the original'], []],
-      ['Release', 'export', 'loud', ['Credit the original artist', 'Release only with permission', 'Export WAV and MP3'], []]] }
+  remix: { n: 'Remix', short: 'Remix', range: 'any tempo', bpm: 124, key: 'A minor', sw: 0, d: 'Take an acapella or stems, keep the vocal as the anchor and change at least two big things: drums, bass, chords or genre.',
+    struct: [['Intro', 8], ['Verse', 8], ['Build', 4], ['Drop', 8], ['Break', 8], ['Build', 4], ['Drop', 8], ['Outro', 8]],
+    steps: [['Get parts', 'remix', 'stems', ['Load the demo acapella and stems', 'Listen to the original all the way through', 'Choose what to keep: usually only the vocal', 'Plan to clear the rights before release (step 7)'], [['Load demo parts', 'rx:load'], ['Play original', 'rx:orig']]],
+      ['Tempo & key', 'remix', 'remix', ['Confirm the detected tempo by ear: 92, not 46 or 184', 'Pick a grid: normal, or half-time for trap and drill', 'Keep the stretch ratio in the clean zone if you can', 'Move the key by 2 semitones or less, with formant correction on'], [['Use A minor', 'rx:key:-1'], ['Half-time grid', 'rx:span:2']]],
+      ['New chords', 'remix', 'chordfit', ['Try the presets and listen with the vocal', 'Aim for a fit of 75 % or more in every bar', 'Pick a chord sound that suits your genre'], [['Try Emotional', 'rx:prog:1'], ['Try Uplifting', 'rx:prog:3']]],
+      ['Drums & bass', 'remix', 'groove', ['Choose a genre: it sets tempo, drums and bass', 'Edit the drum pattern to make it yours', 'Change at least two big things (the meter turns green)'], [['House', 'rx:genre:house'], ['Trap', 'rx:genre:trap']]],
+      ['Arrange', 'remix', 'bars', ['Start with a DJ-friendly intro without the vocal', 'Build tension, then bring everything in at the drop', 'Give the vocal space: a break with only music'], [['Play arrangement', 'rx:arr']]],
+      ['Mix & master', 'remix', 'sidechain', ['Vocal on top: everything else serves it', 'Turn on sidechain so the kick punches through', 'Compare with the original at the same volume', 'Keep peaks below 0 dBFS: the meter must not turn red'], [['Sidechain on', 'rx:sc'], ['Hear the original', 'rx:ab']]],
+      ['Release', 'remix', 'rights', ['Get permission for the recording and for the song', 'Credit it as Title (Your Name Remix)', 'Render the WAV and keep the project'], [['Render WAV', 'rx:render']]]] }
 };
 const GOAL_ORDER = ['trap', 'drill', 'house', 'edm', 'pop', 'hard', 'remix'];
-const RECIPES = [['Chop & flip', 'Slices the music into 16 pieces and reorders them.'], ['Half-time', 'Drums at half-speed feel, vocal unchanged.'], ['Drum swap', 'New drums in a house groove.'], ['New chords', 'Same vocal over vi–IV–I–V.'], ['Key change', 'Last chorus up a whole step.'], ['Vocal stutter', 'Syllables repeat in rhythm.'], ['Filter build', '8-bar sweep and snare roll into the drop.'], ['Bass + drums only', '4 bars stripped back, then everything.'], ['Lo-fi', 'Warm tape, crunch and vinyl noise.'], ['Instrument swap', 'Melody replayed on strings.']];
+const MINOR = [0, 2, 3, 5, 7, 8, 10], DEGN = ['i', 'ii°', 'III', 'iv', 'v', 'VI', 'VII'], DEGQ = ['m', '°', '', 'm', 'm', '', ''];
+const VOX = [[0, 1.5, 5, 'a'], [1.5, 0.5, 1, 'o'], [2, 1, 5, 'e'], [3, 1, 10, 'a'], [4, 1.5, 10, 'o'], [5.5, 0.5, 8, 'e'], [6, 2, 6, 'a'], [8, 1, 5, 'i'], [9, 1, 8, 'a'], [10, 0.5, 5, 'o'], [10.5, 0.5, 3, 'e'], [11, 1, 1, 'a'], [12, 1.5, 3, 'o'], [13.5, 0.5, 0, 'e'], [14, 1, 3, 'u']];
+const VOWEL = { a: [800, 1150, 2900], e: [400, 1700, 2600], i: [300, 2200, 3000], o: [450, 800, 2830], u: [350, 600, 2700] };
+const ORIG_CH = [0, 5, 2, 6];
+const PROGS = [['Original', [0, 5, 2, 6]], ['Emotional', [5, 6, 0, 0]], ['Dark', [0, 3, 5, 4]], ['Uplifting', [5, 2, 6, 0]], ['Deep', [0, 3, 0, 4]]];
+const INSTS = [['piano', 'Piano'], ['stabs', 'Stabs'], ['pluck', 'Pluck'], ['supersaw', 'Supersaw'], ['pad', 'Pad'], ['bell', 'Bell'], ['organ', 'Organ']];
+const BASSES = [['orig', 'Original'], ['sub', 'Sub'], ['offbeat', 'Off-beat'], ['808', '808 slides'], ['rolling', 'Rolling'], ['none', 'None']];
+const GEN = {
+  orig: { n: 'Original groove', bpm: 92, span: 1, sw: 8, d: 'The demo’s own laid-back boom-bap drums.', k: [0, 7, 10], c: [4, 12], h: [0, 2, 4, 6, 8, 10, 12, 14], p: [], roll: [], snd: 'snare', kick: 'boom', perc: 'shaker', bass: 'orig', inst: 'piano' },
+  house: { n: 'House', bpm: 124, span: 1, sw: 15, d: 'Four-on-the-floor kick, off-beat bass, organ stabs.', k: [0, 4, 8, 12], c: [4, 12], h: [2, 6, 10, 14], p: [1, 3, 5, 7, 9, 11, 13, 15], roll: [], snd: 'clap', kick: 'house', perc: 'shaker', bass: 'offbeat', inst: 'organ' },
+  afro: { n: 'Afro house', bpm: 120, span: 1, sw: 20, d: 'Rolling congas and rimshots, warm and spacious.', k: [0, 4, 8, 12], c: [3, 10], h: [2, 6, 10, 14], p: [6, 9, 14], roll: [], snd: 'rim', kick: 'house', perc: 'conga', bass: 'sub', inst: 'pluck' },
+  edm: { n: 'Melodic EDM', bpm: 126, span: 1, sw: 0, d: 'Big supersaw chords pumping with the kick.', k: [0, 4, 8, 12], c: [4, 12], h: [2, 6, 10, 14], p: [], roll: [], snd: 'clap', kick: 'house', perc: 'shaker', bass: 'sub', inst: 'supersaw' },
+  trap: { n: 'Trap', bpm: 140, span: 2, sw: 0, d: 'Half-time drums, 808 slides, hi-hat rolls.', k: [0, 7, 10], c: [8], h: [0, 2, 4, 6, 8, 10, 12], p: [], roll: [14], snd: 'clap', kick: 'trap', perc: 'shaker', bass: '808', inst: 'bell' },
+  drill: { n: 'Drill', bpm: 142, span: 2, sw: 0, d: 'Off-beat kicks, skipping hats, sliding 808.', k: [0, 7, 11], c: [8], h: [0, 3, 6, 8, 11], p: [], roll: [14], snd: 'snare', kick: 'trap', perc: 'shaker', bass: '808', inst: 'pad' },
+  lofi: { n: 'Lo-fi', bpm: 88, span: 1, sw: 30, d: 'Lazy swung drums and soft keys.', k: [0, 7, 10], c: [4, 12], h: [0, 2, 4, 6, 8, 10, 12, 14], p: [], roll: [], snd: 'snare', kick: 'boom', perc: 'shaker', bass: 'sub', inst: 'piano' },
+  hard: { n: 'Hardstyle', bpm: 150, span: 2, sw: 0, d: 'Distorted kick on every beat, supersaw chords.', k: [0, 4, 8, 12], c: [4, 12], h: [2, 6, 10, 14], p: [], roll: [], snd: 'clap', kick: 'hard', perc: 'shaker', bass: 'none', inst: 'supersaw' }
+};
+const GEN_ORDER = ['orig', 'house', 'afro', 'edm', 'trap', 'drill', 'lofi', 'hard'];
+const RXSCR = ['parts', 'fit', 'chords', 'groove', 'arrange', 'mix', 'release'];
+const RXCARD = { parts: 'stems', fit: 'remix', chords: 'chordfit', groove: 'groove', arrange: 'bars', mix: 'sidechain', release: 'rights' };
+const RXT = { parts: ['Get parts', 'Load the stems and choose what to keep.'], fit: ['Tempo & key', 'Fit the vocal to your new tempo and key.'], chords: ['New chords', 'New harmony under the same vocal.'], groove: ['Drums & bass', 'Pick a genre, then make the groove yours.'], arrange: ['Arrange', 'Build the full track around the vocal.'], mix: ['Mix & master', 'Balance, glue and loudness.'], release: ['Release', 'Rights, credit and the final file.'] };
+const VOLS0 = { vox: 72, drums: 66, bass: 66, music: 60, master: 74 };
+const drOf = (g) => ({ k: GEN[g].k.slice(), c: GEN[g].c.slice(), h: GEN[g].h.slice(), p: GEN[g].p.slice() });
+const ARR0 = () => [['Intro', 'intro', 8, [0, 1, 0, 1]], ['Verse', 'verse', 8, [1, 1, 1, 0]], ['Build', 'build', 4, [1, 1, 0, 1]], ['Drop', 'drop', 8, [1, 1, 1, 1]], ['Break', 'break', 8, [1, 0, 0, 1]], ['Build', 'build', 4, [1, 1, 0, 1]], ['Drop', 'drop', 8, [1, 1, 1, 1]], ['Outro', 'outro', 8, [0, 1, 1, 0]]].map(([n, t, b, p]) => ({ n, t, b, p: { vox: !!p[0], drums: !!p[1], bass: !!p[2], music: !!p[3] } }));
+const RXS0 = () => ({ loaded: false, df: 1, span: 1, shift: 0, formant: true, tape: false, chords: ORIG_CH.slice(), inst: 'piano', genre: 'orig', dr: drOf('orig'), bass: 'orig', keep: { vox: true, drums: false, bass: false, music: false }, mute: {}, solo: null, arr: ARR0(), vols: Object.assign({}, VOLS0), sc: false, scAmt: 70, rev: 25, lim: true, ab: 'remix', rights: {}, artist: '', wav: null, wavInfo: '', rendering: false });
+const fsOf = (d, sm) => [0, 2, 4].map((i) => 261.63 * Math.pow(2, (-2 + sm + MINOR[(d + i) % 7] + 12 * Math.floor((d + i) / 7)) / 12));
+const fitBars = (chs) => [0, 1, 2, 3].map((b) => { const cp = [0, 2, 4].map((i) => (10 + MINOR[(chs[b] + i) % 7]) % 12), sc = MINOR.map((x) => (10 + x) % 12); let on = 0, tot = 0;
+  VOX.forEach((n) => { if (Math.floor(n[0] / 4) !== b) return; const pc = ((n[2] % 12) + 12) % 12; tot += n[1]; on += cp.indexOf(pc) >= 0 ? n[1] : sc.indexOf(pc) >= 0 ? n[1] * 0.5 : 0; });
+  return tot ? Math.round(on / tot * 100) : 100; });
+const WAVES = (() => { const W = { vox: [], drums: [], bass: [], music: [] }, G0 = GEN.orig;
+  for (let i = 0; i < 64; i++) { const b = i / 4, s = i % 16, n = VOX.find((x) => b >= x[0] && b < x[0] + x[1]);
+    W.vox.push(n ? 0.45 + 0.4 * Math.abs(Math.sin(i * 1.3 + n[2])) : 0.05);
+    W.drums.push(G0.k.indexOf(s) >= 0 ? 0.95 : G0.c.indexOf(s) >= 0 ? 0.75 : G0.h.indexOf(s) >= 0 ? 0.32 : 0.08);
+    W.bass.push(0.8 - (s % 8) * 0.07); W.music.push(0.7 - s * 0.025); }
+  return W; })();
+const nbuf = (c) => { if (!c._nb) { const n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; c._nb = b; } return c._nb; };
+const shaper = (c, amt) => { const k = '_ws' + amt; if (!c[k]) { const ws = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; ws[i] = Math.tanh(x * amt) / Math.tanh(amt); } c[k] = ws; } const s = c.createWaveShaper(); s.curve = c[k]; return s; };
+function tone(c, out, t, f, dur, type, att, vol, cut, f0) { const o = c.createOscillator(), fl = c.createBiquadFilter(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f0 || f, t); if (f0) o.frequency.exponentialRampToValueAtTime(f, t + 0.04);
+  fl.type = 'lowpass'; fl.frequency.value = cut || 6000; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + att); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(dur, att + 0.02));
+  o.connect(fl); fl.connect(g); g.connect(out); o.start(t); o.stop(t + Math.max(dur, att + 0.02) + 0.05); }
+function nz(c, out, t, dur, type, f, vol, q) { const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = nbuf(c); fl.type = type; fl.frequency.value = f; if (q) fl.Q.value = q;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(fl); fl.connect(g); g.connect(out); s.start(t, Math.random() * 0.3); s.stop(t + dur + 0.05); }
+function kickN(c, out, t, vol, st) { const P = { boom: [130, 42, 0.13, 0.45], house: [115, 48, 0.08, 0.32], trap: [140, 40, 0.06, 0.7], hard: [210, 52, 0.05, 0.42] }[st] || [130, 42, 0.13, 0.45];
+  const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(P[0], t); o.frequency.exponentialRampToValueAtTime(P[1], t + P[2]);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + P[3]); o.connect(g);
+  if (st === 'hard') { const w = shaper(c, 6), g2 = c.createGain(); g2.gain.value = 0.55; g.connect(w); w.connect(g2); g2.connect(out); } else { g.connect(out); }
+  o.start(t); o.stop(t + P[3] + 0.05); nz(c, out, t, 0.012, 'highpass', 3000, vol * 0.3); }
+function snareN(c, out, t, vol, snd) {
+  if (snd === 'clap') { [0, 0.011, 0.022].forEach((d) => nz(c, out, t + d, 0.02, 'bandpass', 1500, vol * 0.8, 1.2)); nz(c, out, t + 0.033, 0.18, 'bandpass', 1500, vol, 1.2); }
+  else if (snd === 'rim') { nz(c, out, t, 0.03, 'bandpass', 3200, vol * 0.7, 2); tone(c, out, t, 900, 0.04, 'triangle', 0.001, vol * 0.4); }
+  else { nz(c, out, t, 0.17, 'bandpass', 1800, vol, 0.9); tone(c, out, t, 190, 0.09, 'triangle', 0.001, vol * 0.5); } }
+function bassN(c, out, t, f, dur, st, vol, glide) {
+  if (st === '808') { const o = c.createOscillator(), g = c.createGain(), w = shaper(c, 2.5); o.type = 'sine'; o.frequency.setValueAtTime(f * 1.4, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.03);
+    if (glide) { o.frequency.setValueAtTime(f, t + dur * 0.55); o.frequency.exponentialRampToValueAtTime(glide, t + dur * 0.85); }
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.005); g.gain.setValueAtTime(vol, t + dur * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(w); w.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.05); return; }
+  if (st === 'offbeat' || st === 'rolling') { tone(c, out, t, f, dur, 'sawtooth', 0.004, vol * 0.45, st === 'offbeat' ? 520 : 700); tone(c, out, t, f, dur, 'sine', 0.004, vol * 0.6); return; }
+  tone(c, out, t, f, dur, 'sine', 0.006, vol * 0.85); tone(c, out, t, f * 2, dur * 0.8, 'triangle', 0.006, vol * 0.16, 900); }
+function chordN(c, out, t, fs, dur, inst, vol) { fs.forEach((f) => {
+  if (inst === 'piano' || inst === 'stabs') { const d = inst === 'stabs' ? 0.28 : Math.min(dur, 2.4); tone(c, out, t, f, d, 'triangle', 0.004, vol * 0.5, 3200); tone(c, out, t, f * 2, d * 0.6, 'sine', 0.004, vol * 0.12); }
+  else if (inst === 'pluck') { const o = c.createOscillator(), fl = c.createBiquadFilter(), g = c.createGain(); o.type = 'sawtooth'; o.frequency.value = f; fl.type = 'lowpass'; fl.frequency.setValueAtTime(3200, t); fl.frequency.exponentialRampToValueAtTime(350, t + 0.18);
+    g.gain.setValueAtTime(vol * 0.3, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34); o.connect(fl); fl.connect(g); g.connect(out); o.start(t); o.stop(t + 0.4); }
+  else if (inst === 'supersaw') [1.008, 1, 0.992].forEach((m) => tone(c, out, t, f * m, dur, 'sawtooth', 0.02, vol * 0.13, 2600));
+  else if (inst === 'pad') [1.005, 0.995].forEach((m) => tone(c, out, t, f * m, dur, 'sawtooth', Math.min(0.5, dur / 3), vol * 0.15, 1100));
+  else if (inst === 'bell') { tone(c, out, t, f * 2, 1.4, 'sine', 0.002, vol * 0.35); tone(c, out, t, f * 5.52, 0.5, 'sine', 0.002, vol * 0.06); }
+  else if (inst === 'organ') { tone(c, out, t, f, 0.22, 'square', 0.004, vol * 0.1, 1800); tone(c, out, t, f * 2, 0.22, 'sine', 0.004, vol * 0.2); } }); }
+function voxN(c, out, t, f, dur, vw, vol, fr, grain, from) {
+  const o = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), amp = c.createGain(), sum = c.createGain(), end = t + dur + 0.05, ny = c.sampleRate * 0.45;
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(from || f, t); if (from) o.frequency.exponentialRampToValueAtTime(f, t + 0.07);
+  lfo.frequency.value = 5.4; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * 0.014, t + Math.min(0.35, dur * 0.6)); lfo.connect(lg); lg.connect(o.frequency);
+  VOWEL[vw].forEach((F, i) => { const b = c.createBiquadFilter(), bg = c.createGain(); b.type = 'bandpass'; b.frequency.value = Math.min(ny, F * fr); b.Q.value = [7, 11, 13][i]; bg.gain.value = [1, 0.55, 0.3][i]; o.connect(b); b.connect(bg); bg.connect(sum); });
+  amp.gain.setValueAtTime(0.0001, t); amp.gain.linearRampToValueAtTime(vol, t + 0.035); amp.gain.setValueAtTime(vol, t + Math.max(0.05, dur - 0.08)); amp.gain.linearRampToValueAtTime(0.0001, t + dur); sum.connect(amp);
+  if (grain > 0.01) { const gm = c.createGain(), gl = c.createOscillator(), gd = c.createGain(); gm.gain.value = 1 - grain; gl.type = 'square'; gl.frequency.value = 31; gd.gain.value = grain; gl.connect(gd); gd.connect(gm.gain); amp.connect(gm); gm.connect(out); gl.start(t); gl.stop(end); }
+  else { amp.connect(out); }
+  o.start(t); o.stop(end); lfo.start(t); lfo.stop(end); }
+function mkGraph(c) { const g = {}, mk = () => c.createGain();
+  ['vox', 'drums', 'bass', 'music', 'duck', 'master', 'send', 'kill'].forEach((k) => { g[k] = mk(); });
+  g.hp = c.createBiquadFilter(); g.hp.type = 'highpass'; g.hp.frequency.value = 20; g.lim = c.createDynamicsCompressor(); g.an = c.createAnalyser(); g.an.fftSize = 2048;
+  const cv = c.createConvolver(), n = Math.floor(c.sampleRate * 2.2), ir = c.createBuffer(2, n, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.5); }
+  cv.buffer = ir; g.bass.connect(g.duck); g.music.connect(g.duck); g.duck.connect(g.hp); g.hp.connect(g.master);
+  g.vox.connect(g.master); g.drums.connect(g.master); g.vox.connect(g.send); g.send.connect(cv); cv.connect(g.master);
+  g.master.connect(g.lim); g.lim.connect(g.kill); g.kill.connect(g.an); g.an.connect(c.destination); return g; }
+const wavOf = (b) => { const n = b.length, ch = b.numberOfChannels, ab = new ArrayBuffer(44 + n * ch * 2), v = new DataView(ab), w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * ch * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true); v.setUint32(24, b.sampleRate, true); v.setUint32(28, b.sampleRate * ch * 2, true); v.setUint16(32, ch * 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * ch * 2, true);
+  const cd = []; for (let k = 0; k < ch; k++) cd.push(b.getChannelData(k)); let o = 44;
+  for (let i = 0; i < n; i++) for (let k = 0; k < ch; k++) { const x = Math.max(-1, Math.min(1, cd[k][i])); v.setInt16(o, x < 0 ? x * 0x8000 : x * 0x7fff, true); o += 2; }
+  return new Blob([ab], { type: 'audio/wav' }); };
 const mk = (on) => { const a = Array(16).fill(false); on.forEach((i) => { a[i] = true; }); return a; };
 const beatOf = (g) => { const p = PRE[g], b = {}; ROWS.forEach(([id]) => { b[id] = mk(p[id]); }); return b; };
 const f2 = (x) => (Math.round(x * 100) / 100).toFixed(2);
@@ -512,17 +811,17 @@ const lanesFor = (n) => { const s = n.toLowerCase();
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    const g = GOALS[props.startGoal] ? props.startGoal : 'trap', G = GOALS[g], tasks = {};
-    G.steps[0][3].forEach((_, j) => { tasks[g + '.0.' + j] = true; });
-    this.state = { goal: g, step: 1, done: { 0: true }, tasks, ws: G.steps[1][1], th: null, tl: 'feel', guided: true,
+    const g = GOALS[props.startGoal] ? props.startGoal : 'remix', G = GOALS[g], tasks = {}, rem = g === 'remix';
+    if (!rem) G.steps[0][3].forEach((_, j) => { tasks[g + '.0.' + j] = true; });
+    this.state = { goal: g, step: rem ? 0 : 1, done: rem ? {} : { 0: true }, tasks, ws: G.steps[rem ? 0 : 1][1], th: null, tl: 'feel', guided: true,
       bpm: G.bpm, key: G.key, wobble: G.sw, playing: false, pos: -1, beat: beatOf(g), mel: { '0-0': true, '2-3': true, '4-6': true, '2-8': true, '1-11': true, '0-14': true },
       past: [], future: [], mute: {}, solo: null, chord: 0, mixSel: 'master',
       vols: { kick: 72, snare: 66, hat: 60, shaker: 56, bass: 72, keys: 66, master: 74 },
-      rx: { taps: 0, loaded: false, stems: { vox: true, drums: true, bass: false, music: true }, vars: [], pick: -1, added: false },
+      rxs: RXS0(), rmode: null, rpos: -1, rpeak: -60,
       exp: { wav: true, stems: true, mp3: true, midi: false, video: false, tag: false }, exported: false };
     this._taps = [];
   }
-  componentWillUnmount() { clearTimeout(this._t); }
+  componentWillUnmount() { clearTimeout(this._t); if (this._iv) clearInterval(this._iv); this.killG(); }
   ac() { if (!this._ac) { const A = window.AudioContext || window.webkitAudioContext; this._ac = new A(); } if (this._ac.state === 'suspended') this._ac.resume(); return this._ac; }
   voice(f, dur, type, att, vol, cut, when) { const c = this.ac(), t = c.currentTime + (when || 0), o = c.createOscillator(), g = c.createGain(), fl = c.createBiquadFilter();
     o.type = type || 'triangle'; o.frequency.value = f; fl.type = 'lowpass'; fl.frequency.value = cut || 4000;
@@ -563,20 +862,99 @@ class Component extends DCLogic {
     this.setState({ pos: next });
     const s16 = 60000 / st.bpm / 4, s = 0.5 + 0.25 * st.wobble / 100;
     this._t = setTimeout(() => this.tick(), next % 2 === 0 ? 2 * s16 * s : 2 * s16 * (1 - s)); }
-  togglePlay() { if (this.state.playing) { clearTimeout(this._t); this.setState({ playing: false, pos: -1 }); } else { try { this.ac(); } catch (e) { } this.setState({ playing: true, pos: -1 }, () => this.tick()); } }
+  togglePlay() { const st0 = this.state; if (st0.playing) { this.stopAll(); return; } if (st0.goal === 'remix' && st0.ws === 'remix') { this.rxStart(this.defMode()); return; } { try { this.ac(); } catch (e) { } this.setState({ playing: true, pos: -1 }, () => this.tick()); } }
   goStep(i) { const G = GOALS[this.state.goal]; this.setState({ step: i, ws: G.steps[i][1], th: null }); }
-  pickGoal(g) { const G = GOALS[g]; clearTimeout(this._t); this.setState({ goal: g, step: 0, done: {}, tasks: { [g + '.0.0']: true }, ws: G.steps[0][1], th: null, bpm: G.bpm, key: G.key, wobble: G.sw, beat: beatOf(g), playing: false, pos: -1 }); }
+  pickGoal(g) { const G = GOALS[g]; this.stopAll(); this.setState({ goal: g, step: 0, done: {}, tasks: { [g + '.0.0']: true }, ws: G.steps[0][1], th: null, bpm: G.bpm, key: G.key, wobble: G.sw, beat: beatOf(g), playing: false, pos: -1 }); }
   run(a) { const st = this.state;
     if (a.indexOf('bpm:') === 0) this.setState({ bpm: Number(a.slice(4)) });
     else if (a.indexOf('key:') === 0) this.setState({ key: a.slice(4) });
     else if (a === 'preset') { this.commit({ beat: beatOf(st.goal) }); this.hit('kick'); }
+    else if (a === 'rx:load') this.setRx({ loaded: true });
+    else if (a === 'rx:orig') this.rxStart('orig');
+    else if (a.indexOf('rx:key:') === 0) this.setRx({ shift: Number(a.slice(7)) });
+    else if (a.indexOf('rx:span:') === 0) this.setRx({ span: Number(a.slice(8)) });
+    else if (a.indexOf('rx:prog:') === 0) this.setRx({ chords: PROGS[Number(a.slice(8))][1].slice(), keep: Object.assign({}, st.rxs.keep, { music: false }) });
+    else if (a.indexOf('rx:genre:') === 0) this.pickGenre(a.slice(9));
+    else if (a === 'rx:arr') this.rxStart('arr');
+    else if (a === 'rx:sc') this.setRx({ sc: true });
+    else if (a === 'rx:ab') { this.setRx({ ab: 'orig' }); this.rxStart('orig'); }
+    else if (a === 'rx:render') this.render();
     else if (a === 'headroom') this.setState({ vols: Object.assign({}, st.vols, { master: 74 }), mixSel: 'master', th: 'loud' }); }
   tapTempo() { const now = Date.now(); this._taps = this._taps.filter((x) => now - x < 2500).concat([now]); this.hit('kick');
     if (this._taps.length >= 2) { const g = []; for (let i = 1; i < this._taps.length; i++) g.push(this._taps[i] - this._taps[i - 1]); this.setState({ bpm: Math.max(60, Math.min(220, Math.round(60000 / (g.reduce((a, b) => a + b, 0) / g.length)))) }); } }
 
+  setRx(ch, cb) { this.setState({ rxs: Object.assign({}, this.state.rxs, ch) }, cb); }
+  rmask() { const r = this.state.rxs, m = {}; ['vox', 'drums', 'bass', 'music'].forEach((p) => { m[p] = r.solo ? r.solo === p : !r.mute[p]; }); return m; }
+  rcfg(orig) { const st = this.state, r = st.rxs, gen = GEN[r.genre];
+    if (orig) return { bpm: 92, vspan: 1, ratio: 1, voxSemi: 0, newSemi: 0, fr: 1, grain: 0, chords: ORIG_CH, inst: 'piano', dr: GEN.orig, gen: GEN.orig, bass: 'orig', sw: GEN.orig.sw, keep: { vox: true, drums: true, bass: true, music: true }, mask: this.rmask(), vols: VOLS0, sc: false, scAmt: 0, rev: 25, lim: true };
+    const vspan = r.span * r.df, ratio = (st.bpm / vspan) / 92, tape = r.tape ? 12 * Math.log2(ratio) : 0;
+    return { bpm: st.bpm, vspan, ratio, voxSemi: r.shift + tape, newSemi: r.shift, fr: Math.pow(2, (tape + (r.formant ? 0 : r.shift)) / 12), grain: r.tape ? 0 : Math.max(0, Math.min(0.55, (Math.abs(Math.log2(ratio)) - 0.32) * 1.4)),
+      chords: r.chords, inst: r.inst, dr: r.dr, gen, bass: r.bass, sw: r.keep.drums ? GEN.orig.sw : gen.sw, keep: r.keep, mask: this.rmask(), vols: r.vols, sc: r.sc, scAmt: r.scAmt, rev: r.rev, lim: r.lim }; }
+  applyMix(g, cfg) { const v = cfg.vols, G = (x, a) => Math.pow(10, (dbOf(x) + a) / 20);
+    g.vox.gain.value = G(v.vox, 8); g.drums.gain.value = G(v.drums, 8); g.bass.gain.value = G(v.bass, 8); g.music.gain.value = G(v.music, 8); g.master.gain.value = G(v.master, 6); g.send.gain.value = cfg.rev / 100 * 0.9;
+    const L = g.lim; if (cfg.lim) { L.threshold.value = -4; L.knee.value = 0; L.ratio.value = 20; L.attack.value = 0.002; L.release.value = 0.1; } else { L.threshold.value = 0; L.knee.value = 0; L.ratio.value = 1; } }
+  rStep(c, g, cfg, j, t, sec) {
+    const beat = 60 / cfg.bpm, s16 = beat / 4, s = j % 16, vs = cfg.vspan, barLen = 16 * vs, vb = Math.floor(j / barLen) % 4, K = cfg.keep;
+    const on = (p) => cfg.mask[p] && (!sec || sec.p[p]), build = sec && sec.t === 'build';
+    if (sec && sec.first) { const hp = g.hp.frequency; hp.setValueAtTime(20, t); if (build) hp.exponentialRampToValueAtTime(2500, t + sec.bars * 4 * beat); }
+    if (on('vox') && K.vox) VOX.forEach((n, i) => { if (Math.round(n[0] * vs * 4) !== j) return; const p = VOX[i - 1], f = fq(n[2] + cfg.voxSemi), from = p && Math.abs(p[0] + p[1] - n[0]) < 0.01 ? fq(p[2] + cfg.voxSemi) : 0; voxN(c, g.vox, t, f, n[1] * vs * beat * 0.98, n[3], 2.4, cfg.fr, cfg.grain, from); });
+    const mChs = K.music ? ORIG_CH : cfg.chords, inst = K.music ? 'piano' : cfg.inst, mSemi = K.music ? cfg.voxSemi : cfg.newSemi;
+    if (on('music')) { const deg = mChs[vb];
+      if ((inst === 'piano' || inst === 'supersaw' || inst === 'pad') && j % barLen === 0) chordN(c, g.music, t, fsOf(deg, mSemi), 4 * vs * beat, inst, 0.5);
+      const patt = inst === 'stabs' || inst === 'organ' ? [2, 6, 10, 14] : inst === 'pluck' ? [0, 3, 6, 10, 12] : inst === 'bell' ? [0, 3, 6, 8, 11, 14] : null;
+      if (patt && patt.indexOf(s) >= 0) { const fs = fsOf(deg, mSemi); chordN(c, g.music, t, inst === 'bell' ? [fs[patt.indexOf(s) % 3]] : fs, 0.35, inst, 0.5); } }
+    const bSt = K.bass ? 'orig' : cfg.bass, bSemi = K.bass ? cfg.voxSemi : cfg.newSemi, bChs = K.bass ? ORIG_CH : cfg.chords, D = K.drums ? GEN.orig : cfg.dr, gen = K.drums ? GEN.orig : cfg.gen;
+    if (on('bass') && bSt !== 'none' && !build) { const hits = { orig: [0, 8], sub: [0, 8], offbeat: [2, 6, 10, 14], '808': D.k.length ? D.k : [0], rolling: [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15] }[bSt].slice().sort((a, b) => a - b), ix = hits.indexOf(s);
+      if (ix >= 0) { const nx = ix + 1 < hits.length ? hits[ix + 1] : 16, root = fq(-2 + bSemi + MINOR[bChs[vb]] - 24);
+        const dur = bSt === 'offbeat' ? 0.2 : bSt === 'rolling' ? 0.11 : (nx - s) * s16 * 0.97, nvb = Math.floor((j + nx - s) / barLen) % 4;
+        bassN(c, g.bass, t, root, dur, bSt, 0.9, bSt === '808' && nx === 16 && nvb !== vb && bChs[nvb] !== bChs[vb] ? fq(-2 + bSemi + MINOR[bChs[nvb]] - 24) : 0); } }
+    if (on('drums')) {
+      if (build) { const prog = (sec.bis * 16 + s) / (sec.bars * 16); if (sec.bis >= sec.bars / 2 || s % 2 === 0) snareN(c, g.drums, t, 0.2 + 0.6 * prog, 'snare'); }
+      else {
+        if (D.k.indexOf(s) >= 0) { kickN(c, g.drums, t, 0.95, gen.kick); if (cfg.sc) { const dg = g.duck.gain; dg.setValueAtTime(1 - cfg.scAmt / 100 * 0.85, t); dg.linearRampToValueAtTime(1, t + beat * 0.55); } }
+        if (D.c.indexOf(s) >= 0) snareN(c, g.drums, t, 0.6, gen.snd);
+        if (D.h.indexOf(s) >= 0) nz(c, g.drums, t, 0.045, 'highpass', 8000, 0.22);
+        if (gen.roll.indexOf(s) >= 0) for (let i = 0; i < 3; i++) nz(c, g.drums, t + i * s16 * 2 / 3, 0.035, 'highpass', 8000, 0.17);
+        if (D.p.indexOf(s) >= 0) { if (gen.perc === 'conga') tone(c, g.drums, t, 280, 0.18, 'sine', 0.002, 0.4, 4000, 340); else nz(c, g.drums, t, 0.06, 'bandpass', 6500, 0.22, 1.5); } }
+      if (sec && sec.first && sec.t === 'drop') nz(c, g.drums, t, 1.6, 'highpass', 5000, 0.22); } }
+  arrBars() { return this.state.rxs.arr.reduce((a, x) => a + x.b, 0); }
+  secAt(bar) { let acc = 0; const A = this.state.rxs.arr; for (let i = 0; i < A.length; i++) { if (bar < acc + A[i].b) return { i, s: A[i], bis: bar - acc }; acc += A[i].b; } return null; }
+  rLen(mode) { return mode === 'arr' ? this.arrBars() * 16 : 64 * this.rcfg(mode === 'orig').vspan; }
+  secFor(k, cfg) { const x = this.secAt(Math.floor(k / 16)); if (!x) return [k, null]; return [(x.bis * 16 + (k % 16)) % (64 * cfg.vspan), { t: x.s.t, p: x.s.p, bis: x.bis, bars: x.s.b, first: x.bis === 0 && k % 16 === 0 }]; }
+  peakOf(g) { const a = g.an; if (!this._pb || this._pb.length !== a.fftSize) this._pb = new Float32Array(a.fftSize); a.getFloatTimeDomainData(this._pb); let m = 0; for (let i = 0; i < this._pb.length; i++) m = Math.max(m, Math.abs(this._pb[i])); return m > 0.00001 ? 20 * Math.log10(m) : -60; }
+  pump() { const c = this._ac, g = this._g; if (!g) return; const mode = this._mode, cfg = this.rcfg(mode === 'orig'), L = this.rLen(mode); this.applyMix(g, cfg);
+    while (this._nt < c.currentTime + 0.12) { const k = this._k % L; let j = k, sec = null; if (mode === 'arr') { const r = this.secFor(k, cfg); j = r[0]; sec = r[1]; }
+      try { this.rStep(c, g, cfg, j, this._nt, sec); } catch (e) { }
+      const s16 = 60 / cfg.bpm / 4, sw = 0.5 + 0.25 * cfg.sw / 100, delay = Math.max(0, (this._nt - c.currentTime) * 1000);
+      setTimeout(() => { if (this._g === g) { const p = this.peakOf(g); this.setState({ rpos: k, rpeak: Math.max(p, (this.state.rpeak || -60) - 1.5) }); } }, delay);
+      this._nt += k % 2 === 0 ? 2 * s16 * sw : 2 * s16 * (1 - sw); this._k = (k + 1) % L; } }
+  killG() { if (!this._g) return; const g = this._g; this._g = null; try { g.kill.gain.setTargetAtTime(0, this._ac.currentTime, 0.015); } catch (e) { } setTimeout(() => { try { g.an.disconnect(); } catch (e) { } }, 300); }
+  stopAll() { clearTimeout(this._t); if (this._iv) { clearInterval(this._iv); this._iv = null; } this.killG(); this.setState({ playing: false, pos: -1, rmode: null, rpos: -1 }); }
+  rxStart(mode) { clearTimeout(this._t); if (this._iv) { clearInterval(this._iv); this._iv = null; } this.killG(); let c; try { c = this.ac(); } catch (e) { return; }
+    const g = mkGraph(c), r = this.state.rxs; this._g = g; this._mode = mode; this._k = 0; this._nt = c.currentTime + 0.08;
+    this.setState({ playing: true, pos: -1, rmode: mode, rpos: -1, rpeak: -60, rxs: r.loaded ? r : Object.assign({}, r, { loaded: true }) }, () => { if (this._g !== g) return; this.pump(); this._iv = setInterval(() => this.pump(), 25); }); }
+  defMode() { const st = this.state, scr = RXSCR[st.step]; return scr === 'parts' ? 'orig' : scr === 'mix' ? (st.rxs.ab === 'orig' ? 'orig' : 'loop') : (scr === 'arrange' || scr === 'release') ? 'arr' : 'loop'; }
+  pv() { const c = this.ac(); if (this._g) return this._g; if (!this._pv) this._pv = mkGraph(c); this.applyMix(this._pv, this.rcfg(false)); return this._pv; }
+  hearChord(d) { try { const c = this.ac(), g = this.pv(), r = this.state.rxs, inst = ['stabs', 'organ', 'pluck', 'bell'].indexOf(r.inst) >= 0 ? 'piano' : r.inst; chordN(c, g.music, c.currentTime + 0.02, fsOf(d, r.shift), 1.3, inst, 0.5); } catch (e) { } }
+  soloPlay(p) { const st = this.state; if (st.playing && st.rxs.solo === p) { this.setRx({ solo: null }); this.stopAll(); return; } this.setRx({ solo: p }, () => this.rxStart('loop')); }
+  pickGenre(id) { const x = GEN[id], r = this.state.rxs; this.setState({ bpm: x.bpm, rxs: Object.assign({}, r, { genre: id, dr: drOf(id), bass: x.bass, inst: x.inst, span: x.span, keep: Object.assign({}, r.keep, { drums: false, bass: false }) }) });
+    try { const c = this.ac(); kickN(c, this.pv().drums, c.currentTime + 0.02, 0.9, x.kick); } catch (e) { } }
+  suggest() { const pick = (a) => a[Math.floor(Math.random() * a.length)], gid = pick(GEN_ORDER.slice(1)), x = GEN[gid], r = this.state.rxs;
+    this.setState({ bpm: x.bpm, rxs: Object.assign({}, r, { loaded: true, genre: gid, dr: drOf(gid), bass: x.bass, span: x.span, inst: pick(INSTS)[0], chords: pick(PROGS.slice(1))[1].slice(), shift: pick([-2, -1, 0, 1]), keep: { vox: true, drums: false, bass: false, music: false } }) }); }
+  render() { const st = this.state; if (st.rxs.rendering) return; if (typeof OfflineAudioContext === 'undefined') { this.setRx({ wavInfo: 'This browser cannot render audio offline.' }); return; }
+    this.setRx({ rendering: true, wav: null, wavInfo: 'Rendering the full arrangement…', loaded: true }, () => {
+      try { const cfg = this.rcfg(false), bars = this.arrBars(), sr = 44100, s16 = 60 / cfg.bpm / 4, sw = 0.5 + 0.25 * cfg.sw / 100, dur = bars * 16 * s16 + 2.5;
+        const oc = new OfflineAudioContext(2, Math.ceil(sr * dur), sr), g = mkGraph(oc); this.applyMix(g, cfg); let t = 0.05;
+        for (let k = 0; k < bars * 16; k++) { const r = this.secFor(k, cfg); this.rStep(oc, g, cfg, r[0], t, r[1]); t += k % 2 === 0 ? 2 * s16 * sw : 2 * s16 * (1 - sw); }
+        oc.startRendering().then((buf) => { let m = 0; for (let k = 0; k < buf.numberOfChannels; k++) { const d = buf.getChannelData(k); for (let i = 0; i < d.length; i++) m = Math.max(m, Math.abs(d[i])); }
+          const url = URL.createObjectURL(wavOf(buf)), pk = m > 0 ? 20 * Math.log10(m) : -60;
+          this.setRx({ rendering: false, wav: url, wavInfo: mmss(dur) + ' · 44.1 kHz · 16-bit stereo · peak ' + pk.toFixed(1) + ' dBFS' }); })
+          .catch((e) => this.setRx({ rendering: false, wavInfo: 'Rendering failed: ' + e.message }));
+      } catch (e) { this.setRx({ rendering: false, wavInfo: 'Rendering failed: ' + e.message }); } }); }
+
   theory(id) {
     const st = this.state, bpm = st.bpm, ms = 60000 / bpm, K = KEYS[st.key], G = GOALS[st.goal], minor = st.key === 'A minor';
-    const half = st.goal === 'trap' || st.goal === 'drill';
+    const remG = st.goal === 'remix', half = remG ? (st.rxs.genre === 'trap' || st.rxs.genre === 'drill') : (st.goal === 'trap' || st.goal === 'drill');
     let o;
     if (id === 'tempo') { const beats2 = bpm / 30, segs = [];
       for (let i = 0; i < Math.floor(beats2); i++) segs.push({ w: (ms / 2000 * 100) + '%', c: i % 2 ? '#2A5753' : '#2EC4B6', fg: i % 2 ? '#ECEFF4' : '#0E1014', t: String(i + 1) });
@@ -637,25 +1015,31 @@ class Component extends DCLogic {
         vis: 'cols', cols: [1, 2, 3, 4, 5].map((n) => ({ h: (150 / n) + 'px', c: n === 1 ? '#8B6CF6' : '#4C3D8F', label: n === 1 ? 'f' : n + 'f', sub: Math.round(f * n) + '' })),
         useLabel: 'Hear the ' + (half ? '808' : 'bass'), use: () => this.hit('bass') };
     } else if (id === 'groove') { const step = ms / 4;
-      o = half ? { cat: 'Rhythm', title: 'Half-time groove',
+      o = remG && (st.rxs.genre === 'orig' || st.rxs.genre === 'lofi') ? { cat: 'Rhythm', title: 'Boom-bap groove',
+        feel: 'The kick plays a loose pattern and the snare hits beats 2 and 4, with a lazy swing. That is the head-nod groove of classic hip-hop and lo-fi.',
+        see: 'On the 16-step grid the kick sits on steps 1, 8 and 11, the snare on 5 and 13. Swing pushes every second 16th note a little late.',
+        math: 'Snare every two beats; swing bends the 16th notes.',
+        lines: ['snare every 2 × 60 000 ÷ ' + bpm + ' = ' + r1(ms * 2) + ' ms', 'straight 1/16 = ' + r1(step) + ' ms', 'swing ' + GEN[st.rxs.genre].sw + '%: pair split ' + Math.round((0.5 + 0.25 * GEN[st.rxs.genre].sw / 100) * 100) + ' / ' + (100 - Math.round((0.5 + 0.25 * GEN[st.rxs.genre].sw / 100) * 100))],
+        vis: 'rows', rows: [{ label: 'One bar: snare on 2 and 4', segs: [{ w: '25%', c: '#F2545B', fg: '#0E1014', t: 'kick' }, { w: '25%', c: '#F28C38', fg: '#0E1014', t: 'snare' }, { w: '25%', c: '#232833', fg: '#ECEFF4', t: 'kick' }, { w: '25%', c: '#F28C38', fg: '#0E1014', t: 'snare' }] }],
+        useLabel: 'Play the remix loop', use: () => this.rxStart('loop') } : half ? { cat: 'Rhythm', title: 'Half-time groove',
         feel: 'At ' + bpm + ' BPM the hi-hats run fast, but the clap lands only on beat 3 of each bar. Your head nods at half the speed: that is the half-time feel of trap and drill.',
         see: 'The grid shows 16 steps per bar. Kick on step 1, clap on step 9 (beat 3). Hi-hats fill the steps in between, with quick rolls before a new phrase.',
         math: 'Half-time: the groove feels like half the tempo.',
         lines: [bpm + ' ÷ 2 = ' + r1(bpm / 2) + ' BPM felt', '1/16 hi-hat = 60 000 ÷ ' + bpm + ' ÷ 4 = ' + r1(step) + ' ms', '1/16 triplet roll = 60 000 ÷ ' + bpm + ' ÷ 6 = ' + r1(ms / 6) + ' ms', 'clap every 2 beats = ' + r1(ms * 2) + ' ms'],
-        vis: 'rows', rows: [{ label: 'One bar: where the clap lands', segs: [{ w: '50%', c: '#232833', fg: '#ECEFF4', t: 'beats 1–2' }, { w: '50%', c: '#F28C38', fg: '#0E1014', t: 'clap on 3' }] }], useLabel: 'Load the ' + G.short + ' drums', use: () => this.run('preset') }
+        vis: 'rows', rows: [{ label: 'One bar: where the clap lands', segs: [{ w: '50%', c: '#232833', fg: '#ECEFF4', t: 'beats 1–2' }, { w: '50%', c: '#F28C38', fg: '#0E1014', t: 'clap on 3' }] }], useLabel: remG ? 'Play the remix loop' : 'Load the ' + G.short + ' drums', use: remG ? () => this.rxStart('loop') : () => this.run('preset') }
       : { cat: 'Rhythm', title: 'Four-on-the-floor',
         feel: 'The kick hits on every beat, like footsteps: one, two, three, four. The clap lands on 2 and 4, and an open hi-hat sits exactly between the kicks. That is the engine of house and EDM.',
         see: 'On the 16-step grid the kick is on steps 1, 5, 9 and 13. The off-beat hi-hat sits on 3, 7, 11 and 15, exactly halfway.',
         math: 'Everything is a fraction of the beat.',
         lines: ['kick every 60 000 ÷ ' + bpm + ' = ' + r1(ms) + ' ms', 'off-beat hi-hat: + ' + r1(ms / 2) + ' ms after each kick', '4 kicks per bar × 16 bars = 64 kicks per section', '16 bars at ' + bpm + ' BPM = ' + r1(16 * 4 * 60 / bpm) + ' s'],
-        vis: 'rows', rows: [{ label: 'One beat', segs: [{ w: '50%', c: '#F2545B', fg: '#0E1014', t: 'kick' }, { w: '50%', c: '#F5C542', fg: '#0E1014', t: 'hi-hat' }] }], useLabel: 'Load the ' + G.short + ' drums', use: () => this.run('preset') };
-    } else if (id === 'bars') { const tot = G.struct.reduce((a, x) => a + x[1], 0), sec = tot * 4 * 60 / bpm;
+        vis: 'rows', rows: [{ label: 'One beat', segs: [{ w: '50%', c: '#F2545B', fg: '#0E1014', t: 'kick' }, { w: '50%', c: '#F5C542', fg: '#0E1014', t: 'hi-hat' }] }], useLabel: remG ? 'Play the remix loop' : 'Load the ' + G.short + ' drums', use: remG ? () => this.rxStart('loop') : () => this.run('preset') };
+    } else if (id === 'bars') { const SS = remG ? st.rxs.arr.map((x) => [x.n, x.b]) : G.struct, tot = SS.reduce((a, x) => a + x[1], 0), sec = tot * 4 * 60 / bpm;
       o = { cat: 'Structure', title: 'Song length: ' + tot + ' bars',
         feel: 'Songs are built from blocks of 4, 8 and 16 bars. One bar is 4 beats. Listeners and DJs feel these blocks without counting, so a change every 8 bars keeps people hooked.',
         see: 'Each block below is a section of your ' + G.short + ' track, drawn to scale. Longer blocks mean more time.',
         math: 'Bars → seconds at your tempo.',
         lines: ['1 bar = 4 × 60 ÷ ' + bpm + ' = ' + f2(240 / bpm) + ' s', '8 bars = ' + r1(8 * 240 / bpm) + ' s · 16 bars = ' + r1(16 * 240 / bpm) + ' s', tot + ' bars = ' + mmss(sec) + ' min'],
-        vis: 'rows', rows: [{ label: G.short + ' structure', segs: G.struct.map((x, i) => ({ w: (x[1] / tot * 100) + '%', c: i % 2 ? '#2A5753' : '#2EC4B6', fg: i % 2 ? '#ECEFF4' : '#0E1014', t: String(x[1]) })) }], useLabel: '', use: null };
+        vis: 'rows', rows: [{ label: G.short + ' structure', segs: SS.map((x, i) => ({ w: (x[1] / tot * 100) + '%', c: i % 2 ? '#2A5753' : '#2EC4B6', fg: i % 2 ? '#ECEFF4' : '#0E1014', t: String(x[1]) })) }], useLabel: '', use: null };
     } else if (id === 'space') { const b = [['Sub', 20, 60], ['Bass', 60, 250], ['Low-mid', 250, 500], ['Mid', 500, 2000], ['Voice', 2000, 5000], ['Air', 5000, 20000]];
       o = { cat: 'Mixing', title: 'Where sounds live',
         feel: 'Every sound lives somewhere from low (808, bass) to high (hi-hats). A voice lives in the middle. If the beat fills the middle, the voice gets buried, so producers leave it room.',
@@ -671,22 +1055,54 @@ class Component extends DCLogic {
         lines: ['harmonics: f, 2f, 3f, 4f…', 'saw wave: harmonic n has strength 1/n', 'kick tuned to ' + K.bassLbl + ' (' + f2(f) + ' Hz) → ' + Math.round(f * 2) + ', ' + Math.round(f * 3) + ', ' + Math.round(f * 4) + ' Hz…', 'hard clipping adds odd harmonics (3f, 5f…)'],
         vis: 'cols', cols: [1, 2, 3, 4, 5, 6].map((n) => ({ h: (150 / n) + 'px', c: n === 1 ? '#2EC4B6' : '#2A5753', label: n === 1 ? 'f' : n + 'f', sub: '1/' + n })),
         useLabel: 'Hear a saw lead', use: () => this.fam('synth') };
-    } else if (id === 'loud') { const sid = st.mixSel, db = dbOf(st.vols[sid]), amp = Math.pow(10, db / 20), nm = sid === 'master' ? 'Master' : sid === 'keys' ? 'Keys' : ROWS.find((r) => r[0] === sid)[1];
+    } else if (id === 'loud') { const rxm = st.mixSel.indexOf('rx:') === 0, sid = rxm ? st.mixSel.slice(3) : st.mixSel, VV = rxm ? st.rxs.vols : st.vols, db = dbOf(VV[sid]), amp = Math.pow(10, db / 20), nm = rxm ? { vox: 'Vocal', drums: 'Drums', bass: 'Bass', music: 'Music', master: 'Master' }[sid] : sid === 'master' ? 'Master' : sid === 'keys' ? 'Keys' : ROWS.find((r) => r[0] === sid)[1];
       o = { cat: 'Mixing', title: 'Level: ' + nm + ' at ' + db + ' dB',
         feel: 'Faders make each sound louder or quieter. If a level turns red, it is too loud and will distort. The safety limiter on the master catches it.',
         see: 'Loudness is measured in decibels (dB). 0 dB is the ceiling. About +6 dB doubles the height of the wave; about +10 dB sounds roughly twice as loud.',
         math: 'Our ears hear ratios, so loudness uses logarithms.',
         lines: ['ΔL = 20 × log₁₀(A₂ / A₁) dB', '20 × log₁₀(2) ≈ 6.02 dB', nm + ': ' + db + ' dB → ' + f2(amp) + ' × the ceiling', 'streaming services often play songs around −14 LUFS'],
         vis: 'cols', cols: [{ h: '140px', c: '#2A2F3B', label: 'Ceiling', sub: '0 dB' }, { h: Math.min(160, Math.max(4, 140 * amp)) + 'px', c: db > 0 ? '#F2545B' : '#2EC4B6', label: nm, sub: db + ' dB' }],
-        useLabel: 'Set to −6 dB', use: () => this.setState({ vols: Object.assign({}, st.vols, { [sid]: 74 }) }) };
-    } else { const r = bpm / 92, semis = 12 * Math.log2(r);
-      o = { cat: 'Remix', title: 'Fitting the parts',
-        feel: 'The demo acapella was recorded at 92 BPM. It now plays at ' + bpm + ' BPM so it locks to your project, without sounding squeaky or slowed down.',
-        see: 'Same phrase, shorter bars: time-stretching changes the speed but keeps the pitch. Then a small pitch shift moves it into your key. Detectors sometimes read half or double the real tempo, so always check by ear.',
-        math: 'Speed and pitch are linked unless you stretch.',
-        lines: ['speed ratio = ' + bpm + ' ÷ 92 ≈ ' + f2(r), 'speeding up alone would shift pitch by 12 × log₂(' + f2(r) + ') ≈ ' + r1(semis) + ' semitones', 'B♭ minor → A minor: −1 semitone (× 2^(−1/12) ≈ 0.944)', 'A minor uses the same 7 notes as C major'],
-        vis: 'rows', rows: [{ label: '4 beats at 92 BPM = ' + r1(240 / 92) + ' s', segs: [{ w: '100%', c: '#2A5753', fg: '#ECEFF4', t: 'original' }] }, { label: '4 beats at ' + bpm + ' BPM = ' + r1(240 / bpm) + ' s', segs: [{ w: Math.min(100, 92 / bpm * 100) + '%', c: '#2EC4B6', fg: '#0E1014', t: 'fitted' }] }],
+        useLabel: 'Set to −6 dB', use: () => (rxm ? this.setRx({ vols: Object.assign({}, st.rxs.vols, { [sid]: 74 }) }) : this.setState({ vols: Object.assign({}, st.vols, { [sid]: 74 }) })) };
+    } else if (id === 'stems') {
+      o = { cat: 'Remix', title: 'Stems: the layers of a song',
+        feel: 'A finished song is a stack of layers called stems: vocal, drums, bass and music. A remix keeps some layers, usually the vocal, and replaces the rest. It is like keeping the singer and hiring a new band.',
+        see: 'Add the four stems together and you get the full song back. That is why official remix packs ship stems: each layer can be kept, muted or replaced on its own.',
+        math: 'Sound waves add up, sample by sample.',
+        lines: ['song(t) = vocal(t) + drums(t) + bass(t) + music(t)', 'acapella ≈ song − instrumental (flip the phase and add)', 'only works if both are the exact same mix, sample-aligned', 'otherwise AI separation estimates each stem (e.g. Demucs)'],
+        vis: 'rows', rows: [{ label: 'The song', segs: [{ w: '100%', c: '#2A5753', fg: '#ECEFF4', t: 'full mix' }] }, { label: '= the 4 stems added together', segs: [{ w: '25%', c: FC.vox, fg: '#0E1014', t: 'Vocal' }, { w: '25%', c: FC.kick, fg: '#0E1014', t: 'Drums' }, { w: '25%', c: FC.bass, fg: '#0E1014', t: 'Bass' }, { w: '25%', c: FC.keys, fg: '#0E1014', t: 'Music' }] }],
+        useLabel: 'Hear the vocal alone', use: () => this.soloPlay('vox') };
+    } else if (id === 'chordfit') { const rs = st.rxs, f = fitBars(rs.chords), nm = (d) => NN[((10 + rs.shift + MINOR[d]) % 12 + 12) % 12] + DEGQ[d];
+      o = { cat: 'Harmony', title: 'Does the chord fit the vocal?',
+        feel: 'A chord fits when the singer’s notes are inside it. Notes inside the chord sound solid. Notes that are only in the key add colour and a little tension. Every chord here comes from the key, so nothing truly clashes, but some fit better than others.',
+        see: 'Each column is one bar of the vocal. The score shows how much of the sung time lands on notes of that bar’s chord. Teal is solid, amber adds tension, red pulls against the voice.',
+        math: 'Fit is a weighted share of the sung time.',
+        lines: ['fit = (time on chord notes + ½ × time on other key notes) ÷ time sung'].concat(f.map((x, b) => 'bar ' + (b + 1) + ': ' + nm(rs.chords[b]) + ' → ' + x + ' %')),
+        vis: 'cols', cols: f.map((x, b) => ({ h: Math.max(6, x * 1.4) + 'px', c: x >= 85 ? '#2EC4B6' : x >= 65 ? '#F5B83D' : '#F2545B', label: 'Bar ' + (b + 1), sub: x + '%' })),
+        useLabel: 'Play the remix loop', use: () => this.rxStart('loop') };
+    } else if (id === 'sidechain') { const kb = 60000 / bpm, dpt = 1 - st.rxs.scAmt / 100 * 0.85;
+      o = { cat: 'Mixing', title: 'Sidechain: the pump',
+        feel: 'Sidechain makes the bass and chords duck out of the way every time the kick hits, then swell back. The kick stays punchy and you hear the famous pumping of house and EDM.',
+        see: 'Inside one beat: the kick hits, the music drops in level, then it rises back before the next kick. The deeper the duck, the stronger the pump.',
+        math: 'Ducking is a gain change, measured in decibels.',
+        lines: ['kick every 60 000 ÷ ' + bpm + ' = ' + r1(kb) + ' ms', 'duck to ' + Math.round(dpt * 100) + ' % = 20 × log₁₀(' + f2(dpt) + ') ≈ ' + r1(20 * Math.log10(dpt)) + ' dB', 'back to full over 0.55 beat = ' + r1(kb * 0.55) + ' ms', '4 pumps per bar × 8 bars = 32 per drop'],
+        vis: 'rows', rows: [{ label: 'One beat: level of bass and chords', segs: [{ w: '12%', c: '#F2545B', fg: '#0E1014', t: 'kick' }, { w: '43%', c: '#2A5753', fg: '#ECEFF4', t: 'swell back' }, { w: '45%', c: '#2EC4B6', fg: '#0E1014', t: 'full' }] }],
+        useLabel: st.rxs.sc ? 'Turn sidechain off' : 'Turn sidechain on', use: () => this.setRx({ sc: !st.rxs.sc }) };
+    } else if (id === 'rights') {
+      o = { cat: 'Release', title: 'Who owns the song?',
+        feel: 'Every song belongs to the people who made it. A remix uses their recording, so you need their permission before you put it on streaming services, even if you changed a lot. Practising and keeping it private is how most producers learn.',
+        see: 'Each song carries two separate rights. The composition (melody and lyrics) belongs to the songwriters and their publisher. The master (the recording you hear) belongs to the artist or label. Remixing the vocal uses both. Official remix contests and licensed stem packs give permission in their rules.',
+        math: 'Not legal advice: rules and deals differ by country.',
+        lines: ['release OK = composition permission AND master permission', 'one missing → private use only', 'credit format: Title (Your Name Remix)', 'payment is set in the agreement (often a flat fee for remixers)'],
+        vis: 'rows', rows: [{ label: 'Two rights in one song', segs: [{ w: '50%', c: '#2EC4B6', fg: '#0E1014', t: 'composition' }, { w: '50%', c: '#5B7CFA', fg: '#0E1014', t: 'master recording' }] }],
         useLabel: '', use: null };
+    } else { const cf = this.rcfg(false), rs = st.rxs, R = cf.ratio, vt = bpm / cf.vspan;
+      o = { cat: 'Remix', title: 'Fitting the vocal',
+        feel: 'The vocal was sung at 92 BPM. Your project runs at ' + bpm + ' BPM' + (cf.vspan === 2 ? ' on a half-time grid, so each sung beat lasts two of your beats' : '') + '. ' + (rs.tape ? 'In speed-change mode the voice goes higher when it gets faster, like a record played too fast.' : 'Time-stretching changes the speed but keeps the pitch, so the singer still sounds like the singer.'),
+        see: 'The bars show one sung beat before and after. A small change sounds clean. Big stretches make the voice wobble and smear, which is why remixers pick a tempo near the original or use half-time. Tempo detectors sometimes report half or double, so always check by ear.',
+        math: 'Speed and pitch are linked unless you stretch.',
+        lines: ['vocal tempo = ' + bpm + ' ÷ ' + cf.vspan + ' = ' + r1(vt) + ' BPM', 'stretch ratio = ' + r1(vt) + ' ÷ 92 ≈ ' + f2(R), 'speed change alone: 12 × log₂(' + f2(R) + ') ≈ ' + r1(12 * Math.log2(R)) + ' semitones', 'key move ' + rs.shift + ' st: × 2^(' + rs.shift + '/12) ≈ ' + f2(Math.pow(2, rs.shift / 12)), 'formants ' + (rs.formant && !rs.tape ? 'kept: the voice keeps its character' : 'moved: the voice changes character')],
+        vis: 'rows', rows: [{ label: '1 sung beat at 92 BPM = ' + r1(60000 / 92) + ' ms', segs: [{ w: '60%', c: '#2A5753', fg: '#ECEFF4', t: 'original' }] }, { label: '1 sung beat now = ' + r1(60000 / vt) + ' ms', segs: [{ w: Math.min(100, 60 / R) + '%', c: '#2EC4B6', fg: '#0E1014', t: 'fitted' }] }],
+        useLabel: 'Hear the vocal alone', use: () => this.soloPlay('vox') };
     }
     const lv = st.tl;
     return Object.assign(o, { text: o[lv], lines: lv === 'math' ? o.lines.map((s) => ({ s })) : [] });
@@ -697,7 +1113,14 @@ class Component extends DCLogic {
     const thId = st.th || S[2], t = this.theory(thId);
     const doneCount = G.steps.filter((_, i) => st.done[i]).length;
     const circleOrder = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯', 'A♭', 'E♭', 'B♭', 'F'];
-    const rx = st.rx, wave = (seed) => Array.from({ length: 60 }, (_, i) => ({ h: (18 + Math.abs(Math.sin(i * seed) * 72)) + '%' }));
+    const rem = st.goal === 'remix', r = st.rxs, scr = rem ? RXSCR[st.step] : null, cfg = this.rcfg(false), gen = GEN[r.genre], rplaying = st.playing && !!st.rmode;
+    const kname = (sh) => NN[((10 + sh) % 12 + 12) % 12] + ' minor', chn = (d) => NN[((10 + r.shift + MINOR[d]) % 12 + 12) % 12] + DEGQ[d];
+    const seg = (opts, cur, fn) => opts.map(([id, n]) => ({ n, bg: cur === id ? '#ECEFF4' : 'transparent', fg: cur === id ? '#0E1014' : '#A3ABBD', pick: () => fn(id) }));
+    const lp = st.rmode === 'loop' && st.rpos >= 0 ? st.rpos : -1, curVB = lp >= 0 ? Math.floor(lp / (16 * cfg.vspan)) % 4 : -1, curS = lp >= 0 ? lp % 16 : -1, fits = fitBars(r.chords);
+    const dims = [['Tempo', Math.abs(st.bpm / cfg.vspan - 92) > 3], ['Key', r.shift !== 0], ['Chords', !r.keep.music && r.chords.join() !== ORIG_CH.join()], ['Chord sound', !r.keep.music && r.inst !== 'piano'], ['Drums', !r.keep.drums && JSON.stringify(r.dr) !== JSON.stringify(drOf('orig'))], ['Bass', !r.keep.bass && r.bass !== 'orig']], nChg = dims.filter((d) => d[1]).length;
+    const AB = this.arrBars(), arrP = st.rmode === 'arr' && st.rpos >= 0 ? st.rpos / (AB * 16) : -1, curSec = arrP >= 0 ? (this.secAt(Math.floor(st.rpos / 16)) || { i: -1 }).i : -1, pk = st.rpeak, relOk = !!(r.rights.master && r.rights.comp && r.rights.credit);
+    const lq = Math.abs(Math.log2(cfg.ratio)), tq = r.tape ? { t: 'Pitch moves', bg: '#5A1E22', fg: '#F8B4B8' } : lq <= 0.23 ? { t: 'Clean', bg: '#1D4F4A', fg: '#D6F7F3' } : lq <= 0.5 ? { t: 'Noticeable', bg: '#5A4A1E', fg: '#F5D58A' } : { t: 'Extreme: artifacts', bg: '#5A1E22', fg: '#F8B4B8' };
+    const dispKey = rem ? kname(r.shift) : st.key;
     const last = st.step === G.steps.length - 1;
     const tot = G.struct.reduce((a, x) => a + x[1], 0);
     const laneDefs = [['drums', 'Drums', FC.kick], ['perc', 'Perc', FC.shaker], ['bass', '808 / Bass', FC.bass], ['keys', 'Keys / Lead', FC.keys], ['vox', 'Vocal / FX', FC.vox]];
@@ -706,17 +1129,17 @@ class Component extends DCLogic {
     const expDefs = [['wav', 'Full mix · WAV 24-bit', 'Studio-quality master of the whole track.'], ['stems', 'Stems', 'One file per track, for a mix engineer or a singer.'], ['mp3', 'MP3 preview', 'Small file to send to artists or post.'], ['tag', 'Producer tag', 'Adds your voice tag to the MP3 preview.'], ['midi', 'MIDI', 'Notes only, to open in another app.'], ['video', 'Video', 'Visualizer clip for social media.']];
     const expCount = expDefs.filter((e) => st.exp[e[0]]).length;
     return {
-      goalSaved: G.n + ' · saved', goalShort: G.short, key: st.key, wobble: st.wobble,
+      goalSaved: G.n + ' · saved', goalShort: G.short, key: dispKey, wobble: st.wobble,
       bpmLabel: st.bpm + ' BPM', swingLabel: 'Swing ' + st.wobble + '%', presetLabel: 'Load ' + G.short + ' drums',
       melSub: 'Piano roll · scale lock on: only the 7 notes of ' + st.key + ' are shown',
-      previewLabel: 'Previews play at ' + st.bpm + ' BPM in ' + st.key + '. Click a family to hear it.',
-      footLabel: st.bpm + ' BPM · ' + st.key + ' · 4/4 · 48 kHz',
+      previewLabel: 'Previews play at ' + st.bpm + ' BPM in ' + dispKey + '. Click a family to hear it.',
+      footLabel: st.bpm + ' BPM · ' + dispKey + ' · 4/4 · 48 kHz',
       playing: st.playing, notPlaying: !st.playing, playLabel: st.playing ? 'Pause' : 'Play',
-      posLabel: st.pos < 0 ? '1.1.1' : '1.' + (Math.floor(st.pos / 4) + 1) + '.' + (st.pos % 4 + 1),
-      togglePlay: () => this.togglePlay(), stop: () => { clearTimeout(this._t); this.setState({ playing: false, pos: -1 }); },
+      posLabel: st.rmode && st.rpos >= 0 ? (Math.floor(st.rpos / 16) + 1) + '.' + (Math.floor((st.rpos % 16) / 4) + 1) + '.' + (st.rpos % 4 + 1) : st.pos < 0 ? '1.1.1' : '1.' + (Math.floor(st.pos / 4) + 1) + '.' + (st.pos % 4 + 1),
+      togglePlay: () => this.togglePlay(), stop: () => this.stopAll(),
       slower: () => this.setState({ bpm: Math.max(60, st.bpm - 1) }), faster: () => this.setState({ bpm: Math.min(220, st.bpm + 1) }),
-      cycleKey: () => this.setState({ key: st.key === 'C major' ? 'A minor' : 'C major' }),
-      openTempo: () => this.setState({ th: 'tempo', guided: true }), openKey: () => this.setState({ th: 'key', guided: true }), openTime: () => this.setState({ th: 'time', guided: true }),
+      cycleKey: () => (rem ? this.setRx({ shift: r.shift >= 3 ? -3 : r.shift + 1 }) : this.setState({ key: st.key === 'C major' ? 'A minor' : 'C major' })),
+      openTempo: () => this.setState({ th: 'tempo', guided: true }), openKey: () => this.setState({ th: rem ? 'remix' : 'key', guided: true }), openTime: () => this.setState({ th: 'time', guided: true }),
       openSwing: () => this.setState({ th: 'swing', guided: true }), openScale: () => this.setState({ th: 'scale', guided: true }), openBars: () => this.setState({ th: 'bars', guided: true }), openSpace: () => this.setState({ th: 'space', guided: true }), openRemix: () => this.setState({ th: 'remix', guided: true }),
       undo: () => this.undo(), redo: () => this.redo(), undoOp: st.past.length ? 1 : 0.55, redoOp: st.future.length ? 1 : 0.55,
       modes: [['Guided', true], ['Free', false]].map(([n, v]) => ({ n, bg: st.guided === v ? '#ECEFF4' : 'transparent', fg: st.guided === v ? '#0E1014' : '#A3ABBD', pick: () => this.setState({ guided: v }) })),
@@ -726,7 +1149,10 @@ class Component extends DCLogic {
           clip: i === 0 ? 'polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%)' : i === n - 1 ? 'polygon(0 0, 100% 0, 100% 100%, 0 100%, 16px 50%)' : 'polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%)',
           bg: cur ? '#2EC4B6' : done ? '#1D4F4A' : '#232833', fg: cur ? '#0B1F1D' : done ? '#D6F7F3' : '#A3ABBD', go: () => this.goStep(i) }; }),
       tabs: tabDefs.map(([id, n]) => ({ n, on: ws === id, fg: ws === id ? '#ECEFF4' : '#A3ABBD', fw: ws === id ? 600 : 500, line: ws === id ? '#2EC4B6' : 'transparent', go: () => this.setState({ ws: id }) })),
-      tracks: [['kick', 'Kick', FC.kick], ['snare', 'Clap', FC.snare], ['hat', 'Hi-hat', FC.hat], ['shaker', 'Perc', FC.shaker], ['bass', '808 / Bass', FC.bass], ['keys', 'Keys', FC.keys]].map(([id, n, c]) => { const m = !!st.mute[id], s = st.solo === id;
+      tracks: rem ? [['vox', 'Vocal', FC.vox], ['drums', 'Drums', FC.kick], ['bass', 'Bass', FC.bass], ['music', 'Music', FC.keys]].map(([id, n, c]) => { const m = !!r.mute[id], so = r.solo === id;
+        return { n, c, mLabel: 'Mute ' + n, sLabel: 'Solo ' + n, mBg: m ? '#F5B83D' : '#262B36', mFg: m ? '#0E1014' : '#A3ABBD', sBg: so ? '#2EC4B6' : '#262B36', sFg: so ? '#0E1014' : '#A3ABBD',
+          tap: () => { try { const c = this.ac(), g = this.pv(), t0 = c.currentTime + 0.02; if (id === 'vox') voxN(c, g.vox, t0, fq(VOX[0][2] + r.shift), 0.6, 'a', 2.4, 1, 0, 0); else if (id === 'drums') kickN(c, g.drums, t0, 0.9, gen.kick); else if (id === 'bass') bassN(c, g.bass, t0, fq(-2 + r.shift + MINOR[r.chords[0]] - 24), 0.6, r.bass === 'none' ? 'sub' : r.bass, 0.9, 0); else this.hearChord(r.chords[0]); } catch (e) { } },
+          mute: () => this.setRx({ mute: Object.assign({}, r.mute, { [id]: !m }) }), solo: () => this.setRx({ solo: so ? null : id }) }; }) : [['kick', 'Kick', FC.kick], ['snare', 'Clap', FC.snare], ['hat', 'Hi-hat', FC.hat], ['shaker', 'Perc', FC.shaker], ['bass', '808 / Bass', FC.bass], ['keys', 'Keys', FC.keys]].map(([id, n, c]) => { const m = !!st.mute[id], s = st.solo === id;
         return { n, c, tap: () => (id === 'keys' ? this.fam('keys') : this.hit(id)), mLabel: 'Mute ' + n, sLabel: 'Solo ' + n,
           mBg: m ? '#F5B83D' : '#262B36', mFg: m ? '#0E1014' : '#A3ABBD', sBg: s ? '#2EC4B6' : '#262B36', sFg: s ? '#0E1014' : '#A3ABBD',
           mute: () => this.setState({ mute: Object.assign({}, st.mute, { [id]: !m }) }), solo: () => this.setState({ solo: s ? null : id }) }; }),
@@ -751,16 +1177,69 @@ class Component extends DCLogic {
         return { n, c, v, dbLabel: (db > 0 ? '+' : '') + db + ' dB', card: id === 'master' ? '#1A1E26' : '#161920', tag: hot ? 'CLIP' : near ? 'HOT' : 'OK', tagBg: hot ? '#F2545B' : near ? '#F5B83D' : '#1D4F4A', tagFg: hot || near ? '#0E1014' : '#D6F7F3',
           open: () => this.setState({ mixSel: id, th: 'loud', guided: true }), set: (e) => this.setState({ vols: Object.assign({}, st.vols, { [id]: Number(e.target.value) }), mixSel: id, th: 'loud' }) }; }),
       fams: FAMS.map(([n, c, ex, f]) => ({ n, c, ex, tap: () => this.fam(f) })),
-      rxTapsLabel: 'Remix in ' + rx.taps + ' of 5 clicks', rxEmpty: !rx.loaded, rxLoaded: rx.loaded, rxDone: rx.added, rxDoneLabel: 'Done in ' + rx.taps + ' clicks. The remix was added to the Song from the first drop, and every part stays editable.',
-      rxTempoLabel: 'Tempo 92 → ' + st.bpm + ' BPM ✓',
-      rxReset: () => this.setState({ rx: { taps: 0, loaded: false, stems: { vox: true, drums: true, bass: false, music: true }, vars: [], pick: -1, added: false } }),
-      rxLoad: () => { this.fam('vox'); this.setState({ rx: Object.assign({}, rx, { taps: rx.taps + 2, loaded: true }), th: 'remix' }); },
-      stems: [['vox', 'Vocal', FC.vox, 1.7], ['drums', 'Drums', FC.kick, 2.9], ['bass', 'Bass', FC.bass, 0.6], ['music', 'Music', FC.keys, 1.1]].map(([id, n, c, seed]) => { const on = rx.stems[id];
-        return { n, c, op: on ? 1 : 0.35, wave: wave(seed), b: on ? 'On' : 'Off', bBg: on ? '#1D4F4A' : '#262B36', bFg: on ? '#D6F7F3' : '#A3ABBD', toggle: () => this.setState({ rx: Object.assign({}, rx, { stems: Object.assign({}, rx.stems, { [id]: !on }) }) }) }; }),
-      rxShake: () => { this.fam('synth'); this.setState({ rx: Object.assign({}, rx, { taps: rx.taps + 1, vars: RECIPES.slice().sort(() => Math.random() - 0.5).slice(0, 3), pick: -1, added: false }) }); },
-      vars: rx.vars.map((v, i) => ({ n: v[0], d: v[1], bg: rx.pick === i ? '#14302D' : '#1A1E26', border: rx.pick === i ? '#2EC4B6' : '#2A2F3B', pick: () => { this.fam(i === 0 ? 'kick' : i === 1 ? 'strings' : 'guitar'); this.setState({ rx: Object.assign({}, rx, { taps: rx.taps + 1, pick: i }) }); } })),
-      addBg: rx.added ? '#1D4F4A' : rx.pick >= 0 ? '#ECEFF4' : '#232833', addFg: rx.added ? '#D6F7F3' : rx.pick >= 0 ? '#0E1014' : '#A3ABBD', addLabel: rx.added ? 'Added ✓' : 'Add to Song',
-      rxAdd: () => { if (rx.pick < 0 || rx.added) return; this.setState({ rx: Object.assign({}, rx, { taps: rx.taps + 1, added: true }) }); },
+      startRemix: () => this.pickGoal('remix'), rxOff: rem === false, rxOn: rem,
+      rxTitle: rem ? RXT[scr][0] : '', rxSub: rem ? RXT[scr][1] : '', rxLearn: () => this.setState({ th: RXCARD[scr], guided: true }),
+      rxPlayLabel: rplaying ? 'Stop' : ({ parts: 'Play original', mix: r.ab === 'orig' ? 'Play original' : 'Play remix', arrange: 'Play arrangement', release: 'Play arrangement' }[scr] || 'Play remix loop'),
+      rxPlayBg: rplaying ? '#262B36' : '#2EC4B6', rxPlayFg: rplaying ? '#ECEFF4' : '#0E1014', rxPlayBtn: () => (rplaying ? this.stopAll() : this.rxStart(this.defMode())),
+      rxNeedLoad: rem && !r.loaded && scr !== 'parts', rxLoad: () => this.setRx({ loaded: true }),
+      rxScrParts: scr === 'parts', rxScrFit: scr === 'fit', rxScrChords: scr === 'chords', rxScrGroove: scr === 'groove', rxScrArrange: scr === 'arrange', rxScrMix: scr === 'mix', rxScrRelease: scr === 'release',
+      rxEmpty: !r.loaded, rxLoadedB: r.loaded,
+      rxStems: [['vox', 'Vocal', FC.vox], ['drums', 'Drums', FC.kick], ['bass', 'Bass', FC.bass], ['music', 'Music', FC.keys]].map(([id, n, c]) => { const m = !!r.mute[id], so = r.solo === id, kp = !!r.keep[id], col = st.rmode === 'orig' ? st.rpos : -1;
+        return { n, c, op: (r.solo ? so : !m) ? 1 : 0.35, wave: WAVES[id].map((v, i) => ({ h: Math.round(v * 100) + '%', c: i === col ? '#ECEFF4' : c })),
+          kr: [[true, 'Keep'], [false, 'Replace']].map(([v, l]) => ({ n: l, bg: kp === v ? '#ECEFF4' : 'transparent', fg: kp === v ? '#0E1014' : '#A3ABBD', pick: () => this.setRx({ keep: Object.assign({}, r.keep, { [id]: v }) }) })),
+          mLabel: 'Mute ' + n, sLabel: 'Solo ' + n, mBg: m ? '#F5B83D' : '#262B36', mFg: m ? '#0E1014' : '#A3ABBD', sBg: so ? '#2EC4B6' : '#262B36', sFg: so ? '#0E1014' : '#A3ABBD',
+          mute: () => this.setRx({ mute: Object.assign({}, r.mute, { [id]: !m }) }), solo: () => this.setRx({ solo: so ? null : id }) }; }),
+      rxCands: [[0.5, '46 BPM'], [1, '92 BPM'], [2, '184 BPM']].map(([v, n]) => ({ n, bg: r.df === v ? '#ECEFF4' : 'transparent', fg: r.df === v ? '#0E1014' : '#A3ABBD', pick: () => this.setRx({ df: v }) })),
+      rxCandHint: r.df === 1 ? 'Correct: in the original, the snare lands on beats 2 and 4 at 92 BPM.' : 'Listen to the vocal now: it no longer lines up with the bars. Detectors often report half or double the real tempo, so trust your ears.',
+      rxGrids: [[1, 'Normal'], [2, 'Half-time ×2']].map(([v, n]) => ({ n, bg: r.span === v ? '#ECEFF4' : 'transparent', fg: r.span === v ? '#0E1014' : '#A3ABBD', pick: () => this.setRx({ span: v }) })),
+      rxMethods: [[false, 'Time-stretch'], [true, 'Speed change']].map(([v, n]) => ({ n, bg: r.tape === v ? '#ECEFF4' : 'transparent', fg: r.tape === v ? '#0E1014' : '#A3ABBD', pick: () => this.setRx({ tape: v }) })),
+      rxRatioLabel: '×' + f2(cfg.ratio), rxTq: tq,
+      rxTempoText: 'The vocal now plays at ' + r1(st.bpm / cfg.vspan) + ' BPM instead of 92. ' + (r.tape ? 'Speed change moves the pitch by ' + r1(12 * Math.log2(cfg.ratio)) + ' semitones, so the vocal goes out of tune with your new chords.' : 'Time-stretch keeps the pitch.') + (cfg.vspan === 2 ? ' Half-time spreads each sung beat over two of your beats.' : ''),
+      rxKeys: [-3, -2, -1, 0, 1, 2, 3].map((sh) => ({ n: kname(sh).replace(' minor', 'm'), sub: sh > 0 ? '+' + sh : String(sh), bg: r.shift === sh ? '#14302D' : '#14171D', border: r.shift === sh ? '#2EC4B6' : '#2A2F3B', fg: '#ECEFF4', pick: () => this.setRx({ shift: sh }) })),
+      rxFormant: () => this.setRx({ formant: !r.formant }), rxFormLabel: r.formant ? 'Formant correction: on (the voice stays natural)' : 'Formant correction: off (the voice changes character)', rxFormBg: r.formant ? '#14302D' : '#14171D', rxFormB: r.formant ? '#1D4F4A' : '#2A2F3B',
+      rxKeyBig: kname(r.shift), rxKq: Math.abs(r.shift) <= 2 ? { t: Math.abs(r.shift) ? 'Clean' : 'Original key', bg: '#1D4F4A', fg: '#D6F7F3' } : { t: 'Noticeable', bg: '#5A4A1E', fg: '#F5D58A' },
+      rxKeyText: r.shift === 0 ? 'The vocal stays in its original key. New chords and bass follow it.' : 'The vocal moves ' + (r.shift > 0 ? 'up ' : 'down ') + Math.abs(r.shift) + ' semitone' + (Math.abs(r.shift) > 1 ? 's' : '') + ': every frequency × ' + f2(Math.pow(2, r.shift / 12)) + '. ' + (r.formant ? 'Formant correction keeps the voice sounding like the same person.' : 'Without formant correction, the voice sounds ' + (r.shift > 0 ? 'smaller and thinner.' : 'bigger and darker.')),
+      rxSoloVox: () => this.soloPlay('vox'), rxSoloLabel: st.playing && r.solo === 'vox' ? 'Stop vocal solo' : 'Hear the vocal alone',
+      rxKeepMusic: r.keep.music, rxReplaceMusic: () => this.setRx({ keep: Object.assign({}, r.keep, { music: false }) }),
+      rxProgs: PROGS.map(([n, ch]) => { const f = fitBars(ch), avg = Math.round(f.reduce((a, b) => a + b, 0) / 4), on = r.chords.join() === ch.join();
+        return { n, num: ch.map((d) => DEGN[d]).join('–'), fit: avg + ' % fit', fc: avg >= 85 ? '#7FE3D9' : avg >= 65 ? '#F5B83D' : '#F8B4B8', bg: on ? '#14302D' : '#1A1E26', border: on ? '#2EC4B6' : '#2A2F3B',
+          pick: () => { this.setRx({ chords: ch.slice(), keep: Object.assign({}, r.keep, { music: false }) }); this.hearChord(ch[0]); } }; }),
+      rxBars: fits.map((x, b) => ({ n: 'Bar ' + (b + 1), notes: VOX.filter((v) => Math.floor(v[0] / 4) === b).map((v) => nn(v[2] + r.shift)).join(' '), fit: x + '%', fbg: x >= 85 ? '#1D4F4A' : x >= 65 ? '#5A4A1E' : '#5A1E22', ffg: x >= 85 ? '#D6F7F3' : x >= 65 ? '#F5D58A' : '#F8B4B8', border: b === curVB ? '#2EC4B6' : '#232833' })),
+      rxMatrix: [0, 1, 2, 3, 4, 5, 6].map((d) => ({ n: chn(d), num: DEGN[d], hear: () => this.hearChord(d),
+        cells: [0, 1, 2, 3].map((b) => { const on = r.chords[b] === d; return { on, t: on ? chn(d) : '', label: chn(d) + ' in bar ' + (b + 1), bg: on ? '#2EC4B6' : b === curVB ? '#20242D' : '#161920', fg: '#0E1014',
+          pick: () => { const ch = r.chords.slice(); ch[b] = d; this.setRx({ chords: ch, keep: Object.assign({}, r.keep, { music: false }) }); this.hearChord(d); } }; }) })),
+      rxInsts: seg(INSTS, r.inst, (id) => { this.setRx({ inst: id, keep: Object.assign({}, r.keep, { music: false }) }); try { const c = this.ac(); chordN(c, this.pv().music, c.currentTime + 0.02, fsOf(r.chords[0], r.shift), 1.2, id, 0.5); } catch (e) { } }),
+      rxGenres: GEN_ORDER.map((id) => { const x = GEN[id], on = r.genre === id; return { n: x.n, meta: x.bpm + ' BPM' + (x.span === 2 ? ' · ½' : ''), d: x.d, bg: on ? '#14302D' : '#1A1E26', border: on ? '#2EC4B6' : '#2A2F3B', pick: () => this.pickGenre(id) }; }),
+      rxDrumRows: [['k', 'Kick', FC.kick], ['c', gen.snd === 'clap' ? 'Clap' : gen.snd === 'rim' ? 'Rim' : 'Snare', FC.snare], ['h', 'Hi-hat', FC.hat], ['p', gen.perc === 'conga' ? 'Conga' : 'Shaker', FC.shaker]].map(([id, n, c]) => ({ n, c,
+        pads: Array.from({ length: 16 }, (_, s) => { const on = r.dr[id].indexOf(s) >= 0; return { on, label: n + ' step ' + (s + 1) + (on ? ', on' : ', off'), bg: on ? c : (Math.floor(s / 4) % 2 ? '#1A1E26' : '#232833'), shadow: s === curS ? 'inset 0 0 0 2px #ECEFF4' : 'inset 0 0 0 1px #2A2F3B',
+          toggle: () => { const a = on ? r.dr[id].filter((x) => x !== s) : r.dr[id].concat([s]); this.setRx({ dr: Object.assign({}, r.dr, { [id]: a }), keep: Object.assign({}, r.keep, { drums: false }) }); } }; }) })),
+      rxBasses: seg(BASSES, r.bass, (id) => this.setRx({ bass: id, keep: Object.assign({}, r.keep, { bass: false }) })),
+      rxSuggest: () => this.suggest(),
+      rxDims: dims.map(([n, on]) => ({ n: (on ? '✓ ' : '') + n, bg: on ? '#1D4F4A' : '#232833', fg: on ? '#D6F7F3' : '#A3ABBD' })),
+      rxMeterLabel: nChg + ' of 6 changed' + (nChg >= 2 ? ' · this is a real remix' : ' · change at least 2'), rxMeterFg: nChg >= 2 ? '#7FE3D9' : '#F5B83D', rxMeterBorder: nChg >= 2 ? '#1D4F4A' : '#5A4A1E',
+      rxArrSummary: r.arr.length + ' sections · ' + AB + ' bars · ' + mmss(AB * 240 / st.bpm) + ' at ' + st.bpm + ' BPM',
+      rxArrReset: () => this.setRx({ arr: ARR0() }),
+      rxSecs: r.arr.map((s, i) => ({ n: s.n, bars: s.b + ' bars', label: s.n + ', ' + s.b + ' bars. Click to change length', w: 'calc(' + (s.b / AB * 100) + '% - 2px)', bg: curSec === i ? '#2A5753' : '#232833',
+        tap: () => { const a = r.arr.map((x) => Object.assign({}, x)); a[i].b = a[i].b === 4 ? 8 : a[i].b === 8 ? 16 : 4; this.setRx({ arr: a }); } })),
+      rxLanes: [['vox', 'Vocal', FC.vox], ['drums', 'Drums', FC.kick], ['bass', 'Bass', FC.bass], ['music', 'Music', FC.keys]].map(([id, n, c]) => ({ n, c,
+        cells: r.arr.map((s, i) => { const on = !!s.p[id]; return { on, label: n + ' in ' + s.n + (on ? ', on' : ', off'), w: 'calc(' + (s.b / AB * 100) + '% - 2px)', bg: on ? c + '40' : 'transparent', border: on ? c : '#2A2F3B',
+          toggle: () => { const a = r.arr.map((x) => Object.assign({}, x, { p: Object.assign({}, x.p) })); a[i].p[id] = !on; this.setRx({ arr: a }); } }; }) })),
+      rxShowHead: arrP >= 0, rxHead: 'calc(108px + (100% - 108px) * ' + Math.max(0, arrP).toFixed(4) + ')',
+      rxABs: [['remix', 'Your remix'], ['orig', 'Original']].map(([v, n]) => ({ n, bg: r.ab === v ? '#ECEFF4' : 'transparent', fg: r.ab === v ? '#0E1014' : '#A3ABBD', pick: () => { this.setRx({ ab: v }); if (st.playing && st.rmode) this.rxStart(v === 'orig' ? 'orig' : 'loop'); } })),
+      rxStrips: [['vox', 'Vocal', FC.vox], ['drums', 'Drums', FC.kick], ['bass', 'Bass', FC.bass], ['music', 'Music', FC.keys], ['master', 'Master', '#ECEFF4']].map(([id, n, c]) => { const v = r.vols[id], db = dbOf(v);
+        return { n, c, v, dbLabel: (db > 0 ? '+' : '') + db + ' dB', card: id === 'master' ? '#1A1E26' : '#161920', open: () => this.setState({ mixSel: 'rx:' + id, th: 'loud', guided: true }),
+          set: (e) => this.setState({ rxs: Object.assign({}, this.state.rxs, { vols: Object.assign({}, this.state.rxs.vols, { [id]: Number(e.target.value) }) }), mixSel: 'rx:' + id }) }; }),
+      rxScToggle: () => this.setRx({ sc: !r.sc }), rxScLabel: r.sc ? 'On' : 'Off', rxScBg: r.sc ? '#2EC4B6' : '#262B36', rxScFg: r.sc ? '#0E1014' : '#A3ABBD',
+      rxScAmt: r.scAmt, rxSetScAmt: (e) => this.setRx({ scAmt: Number(e.target.value) }), rxRev: r.rev, rxSetRev: (e) => this.setRx({ rev: Number(e.target.value) }),
+      rxLimToggle: () => this.setRx({ lim: !r.lim }), rxLimLabel: r.lim ? 'On' : 'Off', rxLimBg: r.lim ? '#2EC4B6' : '#262B36', rxLimFg: r.lim ? '#0E1014' : '#A3ABBD',
+      rxMeterW: (rplaying ? Math.max(0, Math.min(100, (pk + 48) / 48 * 100)) : 0) + '%', rxMeterC: pk > -0.3 ? '#F2545B' : pk > -6 ? '#F5B83D' : '#2EC4B6',
+      rxPeakLabel: rplaying ? 'Peak ' + pk.toFixed(1) + ' dBFS' + (pk > -0.3 ? ' · clipping risk' : '') : 'Peak: press Play to measure',
+      rxRights: [['master', 'Recording (master)', 'Permission from the artist or label that owns the original recording.'], ['comp', 'Song (composition)', 'Permission from the songwriters or their publisher.'], ['credit', 'Credit', 'The original artist and title appear in your release.']].map(([id, n, d]) => { const on = !!r.rights[id];
+        return { n, d, on, box: on ? '#2EC4B6' : '#6A7385', fill: on ? '#2EC4B6' : 'transparent', toggle: () => this.setRx({ rights: Object.assign({}, r.rights, { [id]: !on }) }) }; }),
+      rxRelLabel: relOk ? 'Ready to release' : 'Private use only until all three are checked', rxRelBg: relOk ? '#1D4F4A' : '#2A2414', rxRelFg: relOk ? '#D6F7F3' : '#F5D58A',
+      rxArtist: r.artist, rxSetArtist: (e) => this.setRx({ artist: e.target.value }), rxReleaseTitle: 'Night Drive (' + (r.artist.trim() || 'Your Name') + ' Remix)',
+      rxRender: () => this.render(), rxRenderLabel: r.rendering ? 'Rendering…' : 'Render the full remix (WAV)', rxWavInfo: r.wavInfo || 'Renders every section of your arrangement to a stereo WAV file.',
+      rxHasWav: !!r.wav, rxWav: r.wav || '#', rxFile: 'Night Drive (' + (r.artist.trim() || 'Your Name') + ' Remix).wav',
       exports: expDefs.map(([id, n, d]) => { const on = !!st.exp[id]; return { n, d, on, bg: on ? '#14302D' : '#1A1E26', border: on ? '#2EC4B6' : '#2A2F3B', box: on ? '#2EC4B6' : '#6A7385', fill: on ? '#2EC4B6' : 'transparent', toggle: () => this.setState({ exp: Object.assign({}, st.exp, { [id]: !on }), exported: false }) }; }),
       exportLabel: 'Export ' + expCount + ' files', doExport: () => this.setState({ exported: true }),
       exportNote: st.exported ? 'Rendering ' + expCount + ' files… (mockup: no files are written)' : 'Beats sent to artists: keep about 6 dB of headroom and skip the limiter.',
