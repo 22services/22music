@@ -1,0 +1,10 @@
+# Start:  docker compose up -d --build     Stop:  docker compose down
+# The app listens on port 8080 of the server. Put HTTPS in front of it (see DEPLOY.md).
+services:
+  web:
+    build: .
+    image: 22studio:latest
+    container_name: 22studio
+    restart: unless-stopped
+    ports:
+      - "8080:80"

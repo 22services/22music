@@ -1,0 +1,6 @@
+# HTTPS with automatic Let's Encrypt certificates. Replace the domain, point its DNS at the server, then:
+#   sudo cp deploy/Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy
+studio.example.com {
+    encode gzip
+    reverse_proxy 127.0.0.1:8080
+}

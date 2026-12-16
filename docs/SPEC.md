@@ -24,6 +24,7 @@
 6. [Design principles](#6-design-principles)
 7. [Appendices](#7-appendices): coverage checklist, data models, risks, references
 8. [Guided production pipelines](#8-guided-production-pipelines): research-based steps for each goal
+9. [Languages, first-run guidance and hosting](#9-languages-first-run-guidance-and-hosting)
 
 ---
 
@@ -1282,7 +1283,7 @@ Every step has its own screen with working audio. The demo vocal is synthesized 
 | 4. Drums & bass | 8 genres, a drum grid you can edit, 6 bass styles | Original groove, house, Afro house, melodic EDM, trap and drill (half-time), lo-fi, hardstyle; "Suggest a remix" | **Remix meter**: tempo, key, chords, chord sound, drums, bass. Green from 2 changes, following the "change at least two big things" advice |
 | 5. Arrange | Timeline: 8 sections × 4 parts | Click a section to set 4, 8 or 16 bars; click blocks to switch parts on or off; play the whole track | Builds play a snare roll plus a high-pass sweep; each drop starts with a crash; bars → seconds at the current tempo |
 | 6. Mix & master | 4 bus faders and master, sidechain, vocal reverb, limiter, live peak meter, A/B | Balance the mix, switch on sidechain pumping, compare with the original | Ducking depth in dB = 20·log₁₀(gain); kick period = 60 000 ÷ BPM ms |
-| 7. Release | Rights checklist, credit, render | Tick both permissions (master and composition) and the credit; type an artist name; **render the full arrangement to a WAV file** (44.1 kHz, 16-bit stereo, offline rendering) | Two rights in every song; release only with both. Not legal advice |
+| 7. Release | Rights checklist, credit, render | Tick both permissions (master and composition) and the credit; type an artist name; **render the full arrangement to a WAV file** (44.1 kHz, 16-bit stereo, offline rendering; notes are created just in time in 1-second chunks, so a 2-minute track renders in seconds, and the file is scaled down if its peak passes −1 dBFS) | Two rights in every song; release only with both. Not legal advice |
 
 Mockup limits, stated plainly: there is no file import, no real AI stem separation and no real time-stretch algorithm (the synthesized vocal is simply re-rendered at the new tempo; the "artifacts" of an extreme stretch are simulated with a tremolo). The production app would use a phase-vocoder or élastique-class stretcher and a Demucs-class separator (§7.5, ref. 10).
 
@@ -1333,3 +1334,37 @@ Beats for vocalists
 - MasteringBox, "Producing beats for rappers": masteringbox.com/learn
 - *Sound on Sound*, "Making space" (mixing)
 - Sage Audio, "How to make space for vocals": sageaudio.com/articles
+
+---
+
+## 9. Languages, first-run guidance and hosting
+
+### 9.1 English and French
+
+- **Every visible string is translated:** labels, steps and tasks of all seven goals, genres, the theory cards (feel / see / math) and aria labels. The source holds English; a French dictionary covers every string. A test runs every goal, step, workspace, theory card and depth in French and fails on any string without a translation (currently 0 missing; the dictionary holds 751 strings).
+- **Choosing the language:** French is picked automatically when the browser language starts with `fr`. Otherwise the app opens in English. The EN / FR switch in the top bar (also on the welcome screen) changes it at once and remembers it.
+- **French conventions:**
+  - The app says *tu*, like most French creator tools.
+  - Decimals use a comma (0,96; 44,1 kHz).
+  - A thin no-break space goes before : ; ? % (French typography).
+- **Note names: a deliberate split.**
+  - Key names use solfège ("Si♭ mineur", "Do majeur"), because that is what French beginners learn at school.
+  - Chord symbols (Am, B♭m, F♯) and the compact grid letters stay in letter notation. French urban and electronic producers use letters, and so do their tools.
+  - The scale cards give the mapping (A = La, B = Si, C = Do…).
+  - Acoustics lines keep scientific pitch notation (A4 = 440 Hz), because the French octave numbering differs (La3 = 440 Hz).
+
+### 9.2 Knowing what to do at once
+
+| Element | What it does |
+|---|---|
+| **Welcome screen** (first visit, and again from the **?** button) | Language choice. Four plain rules: follow the steps; do what the guide says; listen as you go; learn while you make. Choice of a 4-tip tour or skipping it |
+| **Tour** (4 tips) | A spotlight on the step bar, then the workspace, the guide panel and the top bar, each with one sentence on what it is for |
+| **"Do this now" card** (top of the guide panel) | The first unfinished task of the step, a hint on where to click and, when possible, a button that does it ("Load demo parts", "Play original", "Sidechain on", "Render WAV"…). "Mark as done" ticks tasks that need no click. When everything is done, it points to the next-step button |
+| **Self-ticking tasks** (Remix path) | Tasks tick themselves from what the user really did, not from clicks on the list. Examples: playing the original; picking 92 BPM; a clean stretch ratio; a key move of 2 semitones or less with formants on; a chord fit of 75 % or more in every bar after trying chords; at least 2 changes on the remix meter; an intro without vocal; a build before a drop; a break without drums or bass; the vocal fader at the top; sidechain on; A/B done; both permissions ticked; an artist name; a rendered WAV |
+
+This follows worked-example and guidance-fading research (§3): first a concrete next action with a "do it" button, then a hint only, then free mode.
+
+### 9.3 Hosting
+
+The app is static: there is no server code. `tools/build_app.py` turns `mockup/Main.dc.html` into `app/index.html`. It runs on a 120-line runtime (`app/runtime.js`) with Preact 10 (MIT), and the repository includes a Docker + nginx + Caddy setup. Steps, security headers and a prompt for an assistant that operates the server are in [DEPLOY.md](../DEPLOY.md).
+
