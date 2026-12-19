@@ -1277,15 +1277,48 @@ Every step has its own screen with working audio. The demo vocal is synthesized 
 
 | Step | Screen | What the user does | What it teaches (theory card) |
 |---|---|---|---|
-| 1. Get parts | Stem list with waveforms | Load the demo, play the original, choose **Keep** or **Replace** for each stem (vocal, drums, bass, music), mute and solo | Stems add up to the song; song − instrumental ≈ acapella; AI separation when stems are missing |
-| 2. Tempo & key | Tempo card and key card | Confirm the detected tempo (46 / **92** / 184); pick a normal or half-time vocal grid; compare **time-stretch** with **speed change**; move the key −3 to +3 semitones, with formant correction on or off | Stretch ratio = (project BPM ÷ grid) ÷ 92, with a quality badge: clean (0.85–1.17), noticeable (0.7–1.41), extreme above that. Speed change moves pitch by 12·log₂(ratio) semitones. A key shift multiplies frequency by 2^(s/12). Without formant correction the voice changes character |
+| 1. Get parts | Song library, upload box, stem list with waveforms | Pick one of 8 demo songs or upload a file (§8.4.2), play the original, choose **Keep** or **Replace** for each stem (vocal, drums, bass, music), mute and solo | Stems add up to the song; song − instrumental ≈ acapella; AI separation when stems are missing |
+| 2. Tempo & key | Tempo card and key card | Confirm the detected tempo against half and double (Night Drive: 46 / **92** / 184); pick a normal or half-time vocal grid; compare **time-stretch** with **speed change**; move the key −3 to +3 semitones, with formant correction on or off | Stretch ratio = (project BPM ÷ grid) ÷ song BPM, with a quality badge: clean (0.85–1.17), noticeable (0.7–1.41), extreme above that. Speed change moves pitch by 12·log₂(ratio) semitones. A key shift multiplies frequency by 2^(s/12). Without formant correction the voice changes character |
 | 3. New chords | 5 presets and a 7 × 4 chord grid | Try a preset or set each bar's chord; pick a chord sound (piano, stabs, pluck, supersaw, pad, bell, organ) | **Fit score** for each bar = (time on chord notes + ½ × time on other key notes) ÷ time sung. Original i–VI–III–VII scores 97 %, i–iv–i–v 83 %, i–iv–VI–v 79 %, VI–VII–i–i 64 %, VI–III–VII–i 61 % |
 | 4. Drums & bass | 8 genres, a drum grid you can edit, 6 bass styles | Original groove, house, Afro house, melodic EDM, trap and drill (half-time), lo-fi, hardstyle; "Suggest a remix" | **Remix meter**: tempo, key, chords, chord sound, drums, bass. Green from 2 changes, following the "change at least two big things" advice |
 | 5. Arrange | Timeline: 8 sections × 4 parts | Click a section to set 4, 8 or 16 bars; click blocks to switch parts on or off; play the whole track | Builds play a snare roll plus a high-pass sweep; each drop starts with a crash; bars → seconds at the current tempo |
 | 6. Mix & master | 4 bus faders and master, sidechain, vocal reverb, limiter, live peak meter, A/B | Balance the mix, switch on sidechain pumping, compare with the original | Ducking depth in dB = 20·log₁₀(gain); kick period = 60 000 ÷ BPM ms |
 | 7. Release | Rights checklist, credit, render | Tick both permissions (master and composition) and the credit; type an artist name; **render the full arrangement to a WAV file** (44.1 kHz, 16-bit stereo, offline rendering; notes are created just in time in 1-second chunks, so a 2-minute track renders in seconds, and the file is scaled down if its peak passes −1 dBFS) | Two rights in every song; release only with both. Not legal advice |
 
-Mockup limits, stated plainly: there is no file import, no real AI stem separation and no real time-stretch algorithm (the synthesized vocal is simply re-rendered at the new tempo; the "artifacts" of an extreme stretch are simulated with a tremolo). The production app would use a phase-vocoder or élastique-class stretcher and a Demucs-class separator (§7.5, ref. 10).
+#### 8.4.1 Song library
+
+Eight original demo songs ship with the app, each written for this project and free to remix. Each one has a synthesized vocal, its own key, tempo, chords, groove and chord sound, so every step of the Remix path behaves differently from song to song. Commercial songs are not bundled: their master and composition rights belong to labels and publishers (see step 7).
+
+| Song | Style | BPM | Key | Original chords |
+|---|---|---|---|---|
+| Night Drive | Boom-bap · moody | 92 | B♭ minor | i–VI–III–VII |
+| Paper Lanterns | House · bright | 120 | F major | I–V–vi–IV |
+| Northbound | Melodic EDM · epic | 128 | A minor | VI–VII–i–i |
+| Cold Harbour | Trap · dark | 140 | C minor | i–iv–VI–v |
+| Kite Season | Lo-fi pop · warm | 100 | G major | I–vi–IV–V |
+| Amber Signal | Afro house · hypnotic | 124 | D minor | i–VII–VI–VII |
+| Velvet Static | R&B · late night | 86 | E♭ major | IV–V–iii–vi |
+| Midnight Orchard | Hardstyle · euphoric | 150 | E minor | VI–VII–i–v |
+
+All tasks, tempo choices (half / detected / double), key names and chord fit scores are computed from the loaded song, not hard-coded.
+
+#### 8.4.2 Upload your own song
+
+The upload box (step 1) takes WAV, MP3, M4A, OGG or FLAC, by drag-and-drop or by clicking. Up to six files can be dropped together: a full song, an acapella, an instrumental or separate stems. **The files never leave the browser**: everything below runs locally in JavaScript, with no server and no AI model.
+
+| Stage | Method | Notes |
+|---|---|---|
+| Decode | Web Audio `decodeAudioData` | Any format the browser can decode |
+| Role of each file | File name keywords (acapella, vocal, instrumental, drums, bass…) | One click cycles the role if the guess is wrong |
+| Tempo | Spectral-flux onset envelope → autocorrelation weighted towards 120 BPM → comb-filter refinement (±3 %, 0.05 BPM steps) | ×½ / ×1 / ×2 buttons fix the classic half/double-tempo error |
+| Beat phase and downbeat | Low-band onsets (<150 Hz), half-beat check against hi-hat lock, then chroma and bass-spectrum novelty to find beat 1 | Slider and ±1 beat to adjust; Preview plays the region with a click |
+| Key | Chromagram + Krumhansl–Kessler profiles, Pearson correlation | Minor/Major toggle jumps to the **relative** key, the most common confusion |
+| Region | The busiest 4 bars by default | Overview bars show where it is |
+| Stem split (one full song) | Median-filter harmonic/percussive separation (HPSS, Fitzgerald 2010) with soft Wiener masks; vocal = centre-panned harmonic energy 180 Hz–7 kHz; bass = harmonic energy below ~150 Hz; music = the rest | Uploaded acapella / instrumental / stems are used as they are, which sounds much cleaner |
+| Chords | Per-bar pitch-class weights from the vocal, best-fitting triad of the key | Feeds the fit score in step 3 |
+| Tempo and key changes | WSOLA time-stretch (40 ms frames, ±12 ms search), then a playback-rate change for pitch, or both together in tape mode | Tested: pitch held to the hertz, exact length, level unchanged |
+
+Stated limits: the split is spectral, not AI, so expect bleed (reverb and synth leads can land in the vocal; a mono file sends all mid-range harmonic sound to the vocal). Key detection can still choose the relative key or a neighbour key; tempo can come out halved or doubled (one click to fix). Formant correction applies to the demo vocals only, not to uploaded audio. Only the uploaded 4-bar region is used as a loop. A Demucs-class separator (§7.5, ref. 10) and an élastique-class stretcher remain the production upgrade path.
 
 ### 8.5 Sources
 
@@ -1341,7 +1374,7 @@ Beats for vocalists
 
 ### 9.1 English and French
 
-- **Every visible string is translated:** labels, steps and tasks of all seven goals, genres, the theory cards (feel / see / math) and aria labels. The source holds English; a French dictionary covers every string. A test runs every goal, step, workspace, theory card and depth in French and fails on any string without a translation (currently 0 missing; the dictionary holds 751 strings).
+- **Every visible string is translated:** labels, steps and tasks of all seven goals, genres, the theory cards (feel / see / math) and aria labels. The source holds English; a French dictionary covers every string. A test runs every goal, step, workspace, theory card and depth in French and fails on any string without a translation (currently 0 missing; the dictionary holds 815 strings).
 - **Choosing the language:** French is picked automatically when the browser language starts with `fr`. Otherwise the app opens in English. The EN / FR switch in the top bar (also on the welcome screen) changes it at once and remembers it.
 - **French conventions:**
   - The app says *tu*, like most French creator tools.
@@ -1353,6 +1386,8 @@ Beats for vocalists
   - The scale cards give the mapping (A = La, B = Si, C = Do…).
   - Acoustics lines keep scientific pitch notation (A4 = 440 Hz), because the French octave numbering differs (La3 = 440 Hz).
 
+- **Production terms stay in English.** French producers, tutorials and DAWs use the English jargon, so a literal translation reads as wrong. Kept in English: *Drums, Kick, Snare, Hi-hat, Clap, Shaker, 808 slides, Rolling, Off-beat, Build-up, Drop, Pad, Bell, Organ, Pluck, Supersaw, Step sequencer, steps, Preview, Producer tag, Limiter, Reverb, Sidechain, headroom, peak, meter, Stems, Drums & bass, Mix & master, Release, acapella*. Explanations, navigation and everyday musical words stay in French (Voix, Basse, Musique, Couplet, Refrain, Tonalité, Mesure, Pistes, Accords).
+
 ### 9.2 Knowing what to do at once
 
 | Element | What it does |
@@ -1361,6 +1396,8 @@ Beats for vocalists
 | **Tour** (4 tips) | A spotlight on the step bar, then the workspace, the guide panel and the top bar, each with one sentence on what it is for |
 | **"Do this now" card** (top of the guide panel) | The first unfinished task of the step, a hint on where to click and, when possible, a button that does it ("Load demo parts", "Play original", "Sidechain on", "Render WAV"…). "Mark as done" ticks tasks that need no click. When everything is done, it points to the next-step button |
 | **Self-ticking tasks** (Remix path) | Tasks tick themselves from what the user really did, not from clicks on the list. Examples: playing the original; picking 92 BPM; a clean stretch ratio; a key move of 2 semitones or less with formants on; a chord fit of 75 % or more in every bar after trying chords; at least 2 changes on the remix meter; an intro without vocal; a build before a drop; a break without drums or bass; the vocal fader at the top; sidechain on; A/B done; both permissions ticked; an artist name; a rendered WAV |
+| **Leaving the guide** | "Exit guide" in the guide panel header switches to Free mode at any time; Guided/Free in the top bar switches back. Esc closes the welcome screen and the tour |
+| **Track complete card** | When the last step is done the "Do this now" card is replaced by a summary with two buttons: **Leave the guide** (Free mode, all workspaces open) and **Remix another song** (back to step 1 with nothing loaded). It only says the WAV was rendered if it really was |
 
 This follows worked-example and guidance-fading research (§3): first a concrete next action with a "do it" button, then a hint only, then free mode.
 

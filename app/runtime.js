@@ -41,6 +41,7 @@
     var m = str.match(ONE); if (m) return look(m[1], sc);
     return str.replace(HOLE, function (_, p) { var v = look(p, sc); return v == null ? '' : String(v); });
   }
+  var BOOL = { multiple: 1, disabled: 1, checked: 1, readonly: 1, required: 1, hidden: 1, autofocus: 1, open: 1 };
   var EVENTS = { onclick: 'onClick', oninput: 'onInput', onkeydown: 'onKeyDown', onkeyup: 'onKeyUp', onpointerdown: 'onPointerDown', onpointerup: 'onPointerUp', onmouseenter: 'onMouseEnter', onmouseleave: 'onMouseLeave', onfocus: 'onFocus', onblur: 'onBlur', onsubmit: 'onSubmit' };
   var LIVE = { input: 1, textarea: 1, select: 1 };
 
@@ -77,7 +78,7 @@
     for (var i = 0; i < node.attributes.length; i++) {
       var a = node.attributes[i], name = a.name;
       if (name.indexOf('hint-') === 0) continue;
-      if (name === 'onchange') name = LIVE[tag] ? 'onInput' : 'onChange';
+      if (name === 'onchange') name = LIVE[tag] && node.getAttribute('type') !== 'file' ? 'onInput' : 'onChange';
       else if (EVENTS[name]) name = EVENTS[name];
       attrs.push([name, a.value, a.value.indexOf('{{') >= 0]);
     }
@@ -87,6 +88,7 @@
         var at = attrs[j], v = at[2] ? interp(at[1], sc) : at[1];
         if (at[0].indexOf('on') === 0 && at[0].length > 2 && at[0][2] === at[0][2].toUpperCase()) { if (typeof v === 'function') props[at[0]] = v; continue; }
         if (at[0].indexOf('aria-') === 0 && typeof v === 'boolean') v = String(v);
+        if (v === '' && BOOL[at[0]]) v = true;
         props[at[0]] = v;
       }
       return h.apply(null, [tag, props].concat(kids(sc)));

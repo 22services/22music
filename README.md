@@ -12,6 +12,8 @@ A professional music studio, in English and French, with a guided, step-by-step 
   8. Guided production pipelines: research-based steps for each goal, with sources and the points where they disagree
   9. Languages (English and French), first-run guidance, hosting
 
+- **Remix any song:** 8 original demo songs (boom-bap, house, melodic EDM, trap, lo-fi, Afro house, R&B, hardstyle), or upload your own (WAV, MP3, M4A, OGG, FLAC). Tempo, key and downbeat are detected and the song is split into vocal, drums, bass and music, all inside the browser: files never leave the computer. Details and limits: SPEC §8.4.1–8.4.2
+- **Guide you can leave:** "Exit guide" at any step, a completion card at the end, Esc closes the tour
 - **Mockup source:** [mockup/Main.dc.html](mockup/Main.dc.html) (layout, logic, English and French text)
 - **Standalone web app:** [app/](app/), built from the mockup with `python3 tools/build_app.py`
 - **Put it on a server:** [DEPLOY.md](DEPLOY.md): Docker + nginx + HTTPS in three commands, plus a ready-made prompt for an assistant that manages your VPS
