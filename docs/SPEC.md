@@ -1442,3 +1442,41 @@ Sections 1 to 9 describe the full vision and the first mockup. This section desc
 - **Time signature is 4/4.** Not yet: other signatures, audio warping by markers, comping of takes, collaboration.
 - **Export is WAV and MIDI**, not MP3.
 - Recording and MIDI keyboards need https.
+
+### 10.4 The remix path (12 chapters)
+
+Built from a three-part video course on remixing. Every idea shown there exists as a working tool, not only as a text. In the guide each task has one button that does it, "Show me where", a box to tick by hand, "Read aloud" when the browser has a voice for the language, a small picture, and a theory card (Feel, See, Math).
+
+| Idea from the course | Tool in 22 Studio | Where |
+|---|---|---|
+| Check that the song will not be blocked before working | Voice + drums test file, steps, honest rights text | Remix tools → Will it be blocked? |
+| Keep only the voice | 4-stem split, other layers put to sleep | Guide 1 |
+| Metronome, start of the chorus on a bar line, unknown tempo | Audio editor → Tempo: two flags, "N bars between them", clicks, line up. Stems move together | Clip menu → Audio editor |
+| "This clip lasts 8 bars", stretch with the pitch kept | This clip lasts… | Clip menu |
+| Tone, semitone, sharp, flat, major, minor | Theory card, dictionary, notes spelled correctly inside each key | Guide 3 |
+| Work on the white keys, come back at the end | White keys trick, Back to the real key. Drums and noises are not moved | Key menu |
+| Work on the best moment of the voice | Best moment finder, or set by hand | Remix tools |
+| Chords: take one, skip one; top notes one octave up; other lowest note | Chord maker | Piano roll → Tools, Remix tools |
+| Try other chords without losing the first ones | Keep this one, try another; Make unique | Chord maker, clip menu |
+| Improvise several tunes, copy the best to another instrument | New try (empty), Give these notes to another instrument | Channel menu |
+| Bass = lowest note of each chord | Bass from the chords | Remix tools |
+| Take a lonely kick out of the song | Kick finder, drag the cut out of the editor | Audio editor → Find the kick |
+| Low cut at 200 Hz on a drum loop | Remove its lows; Clean tab | Clip menu, audio editor |
+| One mixer track per sound, named | Ctrl+L | Everywhere |
+| Volumes from most to least important | Levels, step by step ("Up to here") and measured starting levels | Remix tools |
+| Drop first, then break, build-up, intro | One button per part, in its place, replaceable | Guide 8 |
+| Glue clips, radio sound for the drums of the break | Ctrl+G, ready-made effect sounds, Muffled | Playlist, effect windows |
+| Risers, falls, impact, reversed sounds | Wind up / down, Big boom; Play it backwards | Ruler menu, audio editor |
+| 4 beats of silence and a small fill | 4 beats of silence before the drop | Ruler menu, Remix tools |
+| Automation of volume, filter, reverb, delay, pan | Make it move: 8 movements; any knob by right-click | Remix tools |
+| Reverse reverb before the voice, tail after it | Breath in before, Breath out after | Clip menu |
+| Second half, with changes, then outro, about 3 minutes | Repeat, One-click remix (96 bars), Outro | Remix tools, guide 11 |
+
+How the less obvious ones work:
+
+- **Reverse reverb.** The clip is rendered dry, its first audible moment is found, up to 0.5 s is sent to a 100 % wet reverb, the result is reversed, levelled and placed so that it ends on that moment.
+- **Kick finder.** Low-band onsets that are followed by nothing for at least 90 ms and carry little energy above 1.2 kHz, cut at the real attack.
+- **Movements.** An automation clip marked `back` gives the control its normal value again when it ends.
+- **Starting levels.** Each mixer track is rendered alone at the drop and measured in LUFS, then set relative to the kick. It is a starting point, not a mix.
+
+One point differs from the course on purpose. It suggests that an unofficial remix is fine as long as it earns nothing. [SoundCloud](https://help.soundcloud.com/hc/en-us/articles/115003446427) asks for the permission of the rights holders in any case, so the app says so.

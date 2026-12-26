@@ -14,6 +14,8 @@ A music studio (DAW) that runs in the browser, in English and French. It works t
 - **100+ synthesised one-shots, 50 instruments, drum, bass and melody loops** in the key and tempo of the project
 - **Import** WAV, MP3, OGG, FLAC, M4A (depending on the browser), MIDI, folders. Tempo and key are detected. Songs can be split into voice, drums, bass and music
 - **Export** WAV 16/24-bit, stems, MIDI, project file
+- **Remix path** in 12 chapters, from a song to a 3-minute remix: take-down test, line up, white keys trick, chord maker, kick finder, audio editor, starting levels, reverse reverb, risers, movements, one-click arrangement ([what each tool does](docs/SPEC.md#104-the-remix-path-12-chapters))
+- **Dictionary**: about 60 studio words in plain language
 - **Guide** for 10 goals: steps tick themselves from what is really in the project
 
 [Live preview](https://claude.ai/artifact/992Ab1DX4E4YEbjVJUGiKh) (private to the owner until shared; WAV and MIDI arrive in a zip there) · [Put it on a server](DEPLOY.md) · [Specification](docs/SPEC.md) (section 10 describes this version) · Try it locally: `cd app && python3 -m http.server 8000`

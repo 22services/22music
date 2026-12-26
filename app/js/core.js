@@ -115,7 +115,9 @@ S.noteName = (k) => S.NN[S.mod(k, 12)] + (Math.floor(k / 12) - 1);
 S.SOLF = ['Do', 'Do♯', 'Ré', 'Mi♭', 'Mi', 'Fa', 'Fa♯', 'Sol', 'La♭', 'La', 'Si♭', 'Si'];
 S.SCALES = { minor: [0, 2, 3, 5, 7, 8, 10], major: [0, 2, 4, 5, 7, 9, 11], dorian: [0, 2, 3, 5, 7, 9, 10], phrygian: [0, 1, 3, 5, 7, 8, 10], harmonic: [0, 2, 3, 5, 7, 8, 11], pentaMinor: [0, 3, 5, 7, 10], pentaMajor: [0, 2, 4, 7, 9], blues: [0, 3, 5, 6, 7, 10] };
 S.SCN = { minor: ['minor', 'mineur'], major: ['major', 'majeur'], dorian: ['Dorian', 'dorien'], phrygian: ['Phrygian', 'phrygien'], harmonic: ['harmonic minor', 'mineur harmonique'], pentaMinor: ['minor pentatonic', 'pentatonique mineur'], pentaMajor: ['major pentatonic', 'pentatonique majeur'], blues: ['blues', 'blues'] };
-S.keyName = (pc, mode) => (S.lang === 'fr' ? S.SOLF[pc] : S.NN[pc]) + ' ' + S.pick(S.SCN[mode] || [mode, mode]);
+/* Correct names inside a key: one letter per note, so C♯ minor has D♯ and never E♭. Returns {pitch class: name}. */
+S.spell = (pc, mode) => { pc = S.mod(pc, 12); const sc = S.SCALES[mode] && S.SCALES[mode].length === 7 ? S.SCALES[mode] : S.SCALES[/major/i.test(mode) ? 'major' : 'minor'], N = [0, 2, 4, 5, 7, 9, 11], L = S.lang === 'fr' ? ['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si'] : ['C', 'D', 'E', 'F', 'G', 'A', 'B']; let best = null; for (let r = 0; r < 7; r++) { const o = {}; let cost = 0; sc.forEach((x, i) => { const l = (r + i) % 7, d = S.mod(pc + x - N[l] + 6, 12) - 6; cost += Math.abs(d) > 1 ? 50 : Math.abs(d) * (d < 0 ? 1.01 : 1); o[S.mod(pc + x, 12)] = L[l] + ({ 1: '♯', '-1': '♭', 0: '' }[d] || ''); }); if (!best || cost < best[0]) best = [cost, o]; } return best[1]; };
+S.keyName = (pc, mode) => (S.spell(pc, mode)[S.mod(pc, 12)] || S.NN[S.mod(pc, 12)]) + ' ' + S.pick(S.SCN[mode] || [mode, mode]);
 S.scaleOf = (P) => S.SCALES[P.mode] || S.SCALES.minor;
 S.inScale = (P, k) => S.scaleOf(P).includes(S.mod(k - P.key, 12));
 S.degKey = (P, d, base) => { const sc = S.scaleOf(P); return (base || 60) + P.key + 12 * Math.floor(d / sc.length) + sc[S.mod(d, sc.length)]; };
