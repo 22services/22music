@@ -1,19 +1,22 @@
 # Deploy 22 Studio on a VPS
 
-22 Studio is a **static web app**: HTML, JavaScript and one small library (Preact). There is no backend, no database and no API key. Everything, sound included, runs in the visitor's browser. Any server that can serve files can host it.
+22 Studio is a **static web app**: HTML, CSS and JavaScript, with no build step and no dependencies. There is no backend, no database and no API key. All the audio work runs in the visitor's browser. Any server that can serve files can host it.
 
 ```
-app/                      ← the website (this is what gets served)
-  index.html              ← generated from mockup/Main.dc.html (do not edit by hand)
-  runtime.js              ← tiny runtime that renders the template with Preact
-  vendor/preact.min.umd.js, vendor/PREACT-LICENSE.txt   (Preact 10.29.8, MIT)
-  favicon.svg
-mockup/Main.dc.html       ← single source of truth: layout, logic, English and French text
-tools/build_app.py        ← rebuilds app/index.html from the mockup (Python 3, no dependencies)
+app/                      ← the website (this is what gets served, edit it directly)
+  index.html, studio.css, favicon.svg
+  js/core.js              ← interface helpers, languages, drag and drop
+  js/dsp.js               ← tempo and key detection, stem split, time-stretch (also runs as a worker)
+  js/sounds.js            ← drum sounds and sampled-style instruments, synthesised in code
+  js/engine.js            ← audio engine, synths, 16 effects, offline render
+  js/content.js           ← instruments, grooves, chords, loops, 24 songs
+  js/project.js           ← project, undo, storage, import, export, recording
+  js/shell.js browser.js rack.js pianoroll.js playlist.js mixer.js plugins.js guide.js main.js   ← the interface
 Dockerfile, docker-compose.yml, deploy/nginx.conf, deploy/Caddyfile
+mockup/                   ← the first design mockup, kept for history (not used by the app)
 ```
 
-Tested before delivery: Docker image built and running "healthy"; a real Chromium went through the welcome screen, the tour, FR and EN, playback, the mix sliders and a full WAV render and download (1:51, 44.1 kHz stereo) with no console errors under the security headers below.
+**Use HTTPS.** Playback, import and export work over plain http, but browsers only allow the microphone and MIDI keyboards on a secure address (https or localhost).
 
 ---
 
@@ -95,20 +98,21 @@ scp -r app deploy Dockerfile docker-compose.yml .dockerignore user@SERVER_IP:~/2
 
 ## Changing the app
 
-Edit `mockup/Main.dc.html` (or the interactive mockup), then rebuild the website file:
+Edit the files in `app/`, reload the page, commit. To try it on your computer:
 
 ```bash
-python3 tools/build_app.py
+cd app && python3 -m http.server 8000
 ```
 
-Commit both files. All English and French text lives in the mockup: every English string goes through `L()`, and French translations are in the `FR` dictionary in the same file.
+Then open `http://localhost:8000`. English and French sit side by side in the code: `T('English', 'Français')`.
 
 ## Good to know
 
-- **Browsers:** current Chrome, Edge, Firefox and Safari. The layout is a 1440 × 900 desktop studio scaled to the window, so it is not built for phones yet.
-- **Language:** French is chosen automatically when the browser is in French. The EN / FR switch in the top bar remembers the choice. The welcome screen shows once per browser, and the **?** button shows it again.
-- **Privacy:** nothing is sent to a server. Settings are kept in the browser's `localStorage` (language, "welcome seen"). The only outside request is Google Fonts (Inter, JetBrains Mono). To remove it, self-host the two fonts and delete the `fonts.googleapis.com` link in `mockup/Main.dc.html`, then rebuild.
-- **Limits of this version:** it is the mockup turned into a site. There are no user accounts, it cannot import your own audio, stems are not separated by AI, and the demo vocal is synthesized. See `docs/SPEC.md` for the full product.
+- **Browsers:** current Chrome, Edge, Firefox and Safari on a computer. It opens on a phone, one window at a time, but it is made for a mouse and a big screen. Automatic tests ran in Chromium only.
+- **Language:** French is chosen automatically when the browser is in French. Change it on the start screen or in the logo menu → Language.
+- **Privacy and storage:** audio files and projects stay in the visitor's browser (IndexedDB). Nothing is sent to your server. Clearing the browser's site data erases them: use "Save project file" (Ctrl+S) for backups, it includes the audio.
+- **Fonts:** the only outside request is Google Fonts (Inter, JetBrains Mono). To remove it, delete the `fonts.googleapis.com` line in `app/index.html`; the app then uses the system font.
+- **No accounts:** everybody who has the address can use the app, each with their own projects on their own computer. To restrict it, add a password in Caddy (`basic_auth`).
 
 ---
 
@@ -119,13 +123,13 @@ Paste this into the chat that has access to your VPS, then answer its questions.
 ```text
 I want to put a static web app called "22 Studio" online on my VPS.
 
-What it is: plain static files (HTML + JS), no backend, no database, no environment variables.
+What it is: plain static files (HTML + CSS + JS, no build step), no backend, no database, no environment variables.
 It lives in the GitHub repository 22services/22music, branch claude/great-ride-uvel32
 (private repository). The website is the app/ folder. The repository already contains:
 - Dockerfile (nginx:1.27-alpine serving app/, health check on /healthz)
 - docker-compose.yml (publishes container port 80 on host port 8080)
 - deploy/nginx.conf (gzip, cache rules, security headers incl. a Content-Security-Policy
-  that allows Google Fonts only)
+  that allows Google Fonts only, and the microphone for this site)
 - deploy/Caddyfile (HTTPS reverse proxy to 127.0.0.1:8080)
 - DEPLOY.md with the exact steps (Option A Docker + Caddy, Option B plain nginx + certbot).
 

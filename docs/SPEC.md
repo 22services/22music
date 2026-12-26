@@ -13,6 +13,8 @@
 
 ---
 
+> **Start with [section 10](#10-the-working-studio-current-version)** for what the current app does.
+
 ## Table of contents
 
 0. [Product vision in one page](#0-product-vision-in-one-page)
@@ -1405,3 +1407,38 @@ This follows worked-example and guidance-fading research (§3): first a concrete
 
 The app is static: there is no server code. `tools/build_app.py` turns `mockup/Main.dc.html` into `app/index.html`. It runs on a 120-line runtime (`app/runtime.js`) with Preact 10 (MIT), and the repository includes a Docker + nginx + Caddy setup. Steps, security headers and a prompt for an assistant that operates the server are in [DEPLOY.md](../DEPLOY.md).
 
+---
+
+## 10. The working studio (current version)
+
+Sections 1 to 9 describe the full vision and the first mockup. This section describes what the app in `app/` really does. Where they differ, this section wins.
+
+### 10.1 Same workflow as FL Studio
+
+| FL Studio | 22 Studio | Source for the behaviour |
+|---|---|---|
+| Browser: preview on click, drag into the project | Browser with 6 tabs (Songs first), one search box, favourites, + button | [Browser](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/browser.htm) |
+| Channel Rack: steps, mute, pan, volume, mixer track, swing, fill each 2/4/8 | Same, plus velocity graph. A channel with longer or pitched notes shows a small piano roll | [Channel Rack](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm) |
+| Piano roll: draw, paint, delete, mute, slice, select, stamps, ghost notes, tools menu | Same tools and shortcuts, plus scale lock and a melody generator | [Shortcuts](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm) |
+| Playlist: pattern, audio and automation clips, any clip on any track, make unique, slip | Same | [Playlist](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm) |
+| Sample dropped on the Channel Rack = sampler channel; on the Playlist = audio clip | Same. Files from the computer too | [Audio clips](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm) |
+| Mixer: inserts, effect slots, sends, routing, sidechain | Master + 16 tracks, free number of slots, sends, routing with loop protection, scheduled sidechain ducker | [Mixer](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm), [routing](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer_iorouting.htm) |
+| PAT / SONG, F5, F6, F7, F9, typing keyboard | Same keys | [Shortcuts](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm) |
+
+### 10.2 How it is built
+
+- One project object, saved as JSON. Steps are ordinary notes, so the rack and the Piano roll can never disagree. Time is counted in ticks: 96 per beat, 24 per step, 384 per bar.
+- One engine (`js/engine.js`) plays live and renders offline, so the export is what you hear.
+- Undo keeps whole-project snapshots (80 levels).
+- The preset families (virtual analog, FM, formant voice) and the rendered instruments are levelled to the same loudness (ITU-R BS.1770). Each song's mixer balance was set by measuring every track in LUFS; hooks land between −9 LUFS (hardcore) and −13.5 LUFS (lo-fi) with peaks under −1 dBFS.
+
+### 10.3 Limits, stated plainly
+
+- **No VST plugins.** A web page cannot load them.
+- **No commercial songs.** They cannot be bundled legally. Users import their own copies.
+- **All sounds are synthesised in code.** They are usable, not a replacement for recorded libraries; importing your own samples is the way to go further.
+- **The stem split is signal processing** (harmonic/percussive separation, centre extraction, low band), not a trained model. Expect bleed. Up to 8 minutes per song.
+- **Tempo, key and downbeat detection are estimates.** The song window lets you correct them.
+- **Time signature is 4/4.** Not yet: other signatures, audio warping by markers, comping of takes, collaboration.
+- **Export is WAV and MIDI**, not MP3.
+- Recording and MIDI keyboards need https.
