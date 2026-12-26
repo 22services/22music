@@ -1423,7 +1423,7 @@ Sections 1 to 9 describe the full vision and the first mockup. This section desc
 | Playlist: pattern, audio and automation clips, any clip on any track, make unique, slip | Same | [Playlist](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm) |
 | Sample dropped on the Channel Rack = sampler channel; on the Playlist = audio clip | Same. Files from the computer too | [Audio clips](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm) |
 | Mixer: inserts, effect slots, sends, routing, sidechain | Master + 16 tracks, free number of slots, sends, routing with loop protection, scheduled sidechain ducker | [Mixer](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm), [routing](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer_iorouting.htm) |
-| PAT / SONG, F5, F6, F7, F9, typing keyboard | Same keys | [Shortcuts](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm) |
+| PAT / SONG, F5, F6, F7, F9, typing keyboard | Same keys, plus named window tabs. In the Piano roll, Space and the Listen button always play the current pattern | [Shortcuts](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm) |
 
 ### 10.2 How it is built
 
