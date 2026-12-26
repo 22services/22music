@@ -16,6 +16,6 @@ A music studio (DAW) that runs in the browser, in English and French. It works t
 - **Export** WAV 16/24-bit, stems, MIDI, project file
 - **Guide** for 10 goals: steps tick themselves from what is really in the project
 
-[Put it on a server](DEPLOY.md) · [Specification](docs/SPEC.md) (section 10 describes this version) · Try it locally: `cd app && python3 -m http.server 8000`
+[Live preview](https://claude.ai/artifact/992Ab1DX4E4YEbjVJUGiKh) (private to the owner until shared; WAV and MIDI arrive in a zip there) · [Put it on a server](DEPLOY.md) · [Specification](docs/SPEC.md) (section 10 describes this version) · Try it locally: `cd app && python3 -m http.server 8000`
 
 FL Studio is a trademark of Image-Line. This project is independent and contains none of its code, sounds or graphics.

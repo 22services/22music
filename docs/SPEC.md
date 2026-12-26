@@ -1430,7 +1430,7 @@ Sections 1 to 9 describe the full vision and the first mockup. This section desc
 - One project object, saved as JSON. Steps are ordinary notes, so the rack and the Piano roll can never disagree. Time is counted in ticks: 96 per beat, 24 per step, 384 per bar.
 - One engine (`js/engine.js`) plays live and renders offline, so the export is what you hear.
 - Undo keeps whole-project snapshots (80 levels).
-- The preset families (virtual analog, FM, formant voice) and the rendered instruments are levelled to the same loudness (ITU-R BS.1770). Each song's mixer balance was set by measuring every track in LUFS; hooks land between −9 LUFS (hardcore) and −13.5 LUFS (lo-fi) with peaks under −1 dBFS.
+- The preset families (virtual analog, FM, formant voice) and the rendered instruments are levelled to the same loudness (ITU-R BS.1770). Each song's mixer balance was set by measuring every track in LUFS; hooks land between −9 LUFS (hardcore) and −14 LUFS (lo-fi) with peaks under −1 dBFS.
 
 ### 10.3 Limits, stated plainly
 
