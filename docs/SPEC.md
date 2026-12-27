@@ -1454,6 +1454,7 @@ Built from a three-part video course on remixing. Every idea shown there exists 
 | Metronome, start of the chorus on a bar line, unknown tempo | Audio editor → Tempo: two flags, "N bars between them", clicks, line up. Stems move together | Clip menu → Audio editor |
 | "This clip lasts 8 bars", stretch with the pitch kept | This clip lasts… | Clip menu |
 | Tone, semitone, sharp, flat, major, minor | Theory card, dictionary, notes spelled correctly inside each key | Guide 3 |
+| Turn one note into another (F → C) by counting semitones and setting the pitch in cents | Change the pitch: click the key you want, the steps are numbered. For the whole song or one clip, −12 to +12 semitones, fine tuning in cents | Double-click an audio clip, clip menu, key menu, Remix tools, Guide 3 |
 | Work on the white keys, come back at the end | White keys trick, Back to the real key. Drums and noises are not moved | Key menu |
 | Work on the best moment of the voice | Best moment finder, or set by hand | Remix tools |
 | Chords: take one, skip one; top notes one octave up; other lowest note | Chord maker | Piano roll → Tools, Remix tools |

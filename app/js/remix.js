@@ -52,7 +52,12 @@
   R.whiteD = () => S.mod((MIN[S.P.mode] === undefined ? 9 : MIN[S.P.mode]) - S.P.key + 6, 12) - 6;
   R.isWhite = () => R.whiteD() === 0;
   R.white = async () => { const d = R.whiteD(); if (!d) return no('This song is already on the white keys.', 'Ce morceau est déjà sur les touches blanches.'); S.P.wk = (S.P.wk || 0) + d; if (!S.P.wk) delete S.P.wk; await S.setKey(S.P.key + d, S.P.mode, d); S.toast(T('White keys only: ', 'Touches blanches seulement : ') + S.keyName(S.P.key, S.P.mode) + ' (' + S.F.st(d) + ')', { t: T('Undo', 'Annuler'), f: S.undo }); return d; };
-  R.real = async () => { const d = -(S.P.wk || 0); if (!d) return no('The song is already in its real key.', 'Le morceau est déjà dans sa vraie tonalité.'); delete S.P.wk; await S.setKey(S.P.key + d, S.P.mode, d); R.did('real'); S.toast(T('Back to the real key: ', 'Retour à la vraie tonalité : ') + S.keyName(S.P.key, S.P.mode) + '. ' + T('The voice is untouched again.', 'La voix est de nouveau intacte.')); return d; };
+  R.real = async () => { const d = -(S.P.wk || 0); if (!d) return no('The song is already in its real key.', 'Le morceau est déjà dans sa vraie tonalité.'); delete S.P.wk; S.P.did = Object.assign(S.P.did || {}, { real: 1 }); await S.setKey(S.P.key + d, S.P.mode, d); S.toast(T('Back to the real key: ', 'Retour à la vraie tonalité : ') + S.keyName(S.P.key, S.P.mode) + '. ' + T('The voice is untouched again.', 'La voix est de nouveau intacte.')); return d; };
+
+  /* a voice or a melodic layer moves with the key even when its tempo is unknown */
+  R.isSung = (m) => ['vox', 'bass', 'music'].includes(role(m)) || m === R.vox();
+  /* Pitch by note names. o: {from, mode: the home note now, d: semitones, cents: fine tuning, id: one audio clip, or nothing for the whole song} */
+  R.pitch = async (o) => { const P = S.P, d = Math.round(o.d), c = (o.cents || 0) / 100, fine = (m) => { m.pitch = Math.round(m.pitch || 0) + c; }; if (o.id) { const m = S.media(o.id); if (!m) return; const was = Math.round(m.pitch || 0), now = clamp(was + d, -24, 24); m.pitch = now + c; /* how far this sound's home note is from the song's */ m.own = (m.own || 0) + now - was; if (!m.own) delete m.own; await S.prepClip(m, P.bpm); save('pitch', 'clips'); } else { P.media.forEach((m) => { if (R.isSung(m) && !m.nt) fine(m); }); if (d) { P.wk = (P.wk || 0) + d; if (!P.wk) delete P.wk; } P.did = Object.assign(P.did || {}, { pitch: 1 }); await S.setKey(o.from + d, o.mode, d); } };
 
   /* ---------- line up: which second of the audio is bar 1 of the chorus, and how long a loop lasts ---------- */
   const tps = (m) => S.clipPlan(m, S.P.bpm).len * S.P.bpm / 60 * PPQ; /* ticks per second of the original file */
