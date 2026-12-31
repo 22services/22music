@@ -105,20 +105,31 @@ function splitStems(buf, s0, len, withVox) { const sr = buf.sampleRate, N = 2048
   res.music = [c0, c1].map((d, ch) => { const r = new Float32Array(len); for (let i = 0; i < len; i++) { const j = s0 + i; r[i] = (j >= 0 && j < d.length ? d[j] : 0) - res.drums[ch][i] - res.bass[ch][i] - (res.vox ? res.vox[ch][i] : 0); } return r; });
   return res; }
 // Time-stretch without changing the pitch: WSOLA (Verhelst & Roelands 1993), 40 ms frames, 12 ms search, decimated correlation.
-function wsola(chs, F, sr) { const len = chs[0].length, outLen = Math.round(len * F), N = Math.round(sr * 0.02) * 2, Hs = N / 2, tol = Math.round(sr * 0.012);
+// Hits (drums, consonants) are locked: every frame that covers a hit copies it 1:1 at its exact time, and no other frame repeats it. Only what lies between the hits is stretched.
+function hitsOf(mono, sr) { const H = Math.round(sr * 0.003), n = Math.floor(mono.length / H), A = new Float32Array(n), out = []; let pk = 0; for (let i = 0; i < n; i++) { let q = 0; for (let j = i * H; j < (i + 1) * H; j++) { const d = mono[j] - (j ? mono[j - 1] * 0.9 : 0); q += d * d; } A[i] = Math.sqrt(q / H); pk = Math.max(pk, A[i]); }
+  let last = -99; for (let i = 0; i < n; i++) { let m = 0; for (let j = Math.max(0, i - 10); j < i; j++) m += A[j]; m /= 10; if (A[i] < pk * 0.03 || A[i] < m * 2.6 || i - last < 16) continue; const nx = i + 1 < n && A[i + 1] > A[i] * 2 ? i + 1 : i; last = nx; const a = nx * H; let top = 0; for (let j = a; j < a + H; j++) top = Math.max(top, Math.abs(mono[j])); let b = a; while (b < a + H && Math.abs(mono[b]) < top * 0.2) b++; out.push(b); } return out; }
+function wsola(chs, F, sr, pos, outN) { const len = chs[0].length, outLen = pos ? outN : Math.round(len * F), N = Math.round(sr * 0.02) * 2, Hs = N / 2, tol = Math.round(sr * 0.012), g = Math.round(sr * 0.002);
   const w = Float32Array.from({ length: N }, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N)), mono = new Float32Array(len);
   chs.forEach((d) => { for (let i = 0; i < len; i++) mono[i] += d[i] / chs.length; });
-  const out = chs.map(() => new Float32Array(outLen + N)), norm = new Float32Array(outLen + N); let prev = 0;
-  for (let k = 0; k * Hs < outLen; k++) { const op = k * Hs, nom = Math.round(op / F); let ip = Math.max(0, Math.min(len - N, nom));
-    if (k > 0 && len > N) { const nat = prev + Hs, lo = Math.max(0, nom - tol), hi = Math.min(len - N, nom + tol);
-      if (hi >= lo && nat + N <= len) { let best = -Infinity, bi = ip;
-        for (let c = lo; c <= hi; c += 4) { let s = 0; for (let i = 0; i < N; i += 8) s += mono[c + i] * mono[nat + i]; if (s > best) { best = s; bi = c; } }
-        const b0 = bi; for (let c = Math.max(lo, b0 - 3); c <= Math.min(hi, b0 + 3); c++) { let s = 0; for (let i = 0; i < N; i += 2) s += mono[c + i] * mono[nat + i]; if (c === Math.max(lo, b0 - 3) || s > best) { best = s; bi = c; } }
+  // the middle of a frame, not its start, sits at the right time: otherwise everything comes late
+  const K = Math.ceil(outLen / Hs), cin = new Float64Array(K + 1); for (let k = 0; k <= K; k++) cin[k] = pos ? pos[Math.min(k, pos.length - 1)] + Hs : (k * Hs + Hs) / F;
+  const hits = hitsOf(mono, sr), ho = []; { let k = 0; for (const x of hits) { while (k < K - 1 && cin[k + 1] <= x) k++; const d = (cin[k + 1] - cin[k]) || 1; ho.push(x < cin[0] && !pos ? x * F : (k + (x - cin[k]) / d) * Hs + Hs); } }
+  const out = chs.map(() => new Float32Array(outLen + N)), norm = new Float32Array(outLen + N); let prev = 0, h = 0;
+  for (let k = 0; k < K; k++) { const op = k * Hs, nom = k || pos ? Math.round(cin[k] - Hs) : 0; let ip = Math.max(0, Math.min(len - N, nom)); while (h < ho.length && ho[h] < op) h++;
+    let lk = -1; for (let q = h; q < ho.length && ho[q] < op + N; q++) if (lk < 0 || Math.abs(ho[q] - op - Hs) < Math.abs(ho[lk] - op - Hs)) lk = q;
+    // unless it speeds up a lot, the 35 ms after a hit are copied as they are too, so a clap or a flam keeps its shape
+    if (lk < 0 && h > 0 && cin[k + 1] - cin[k] < Hs * 1.35 && op < ho[h - 1] + sr * 0.035 && (h >= hits.length || hits[h - 1] + op - ho[h - 1] + N < hits[h] - g)) lk = h - 1;
+    if (lk >= 0) ip = Math.round(hits[lk] - (ho[lk] - op));
+    else if (k > 0 && len > N) { const nat = prev + Hs, up = h < ho.length ? hits[h] - N - g : len, dn = h > 0 ? hits[h - 1] + g : 0, c0 = Math.max(dn, Math.min(up, nom)), lo = Math.max(0, dn, c0 - tol), hi = Math.min(len - N, up, c0 + tol); ip = Math.max(0, Math.min(len - N, c0));
+      if (hi >= lo && nat >= 0 && nat + N <= len) { let best = -Infinity, bi = ip; // a match far from the right time must be clearly better to win; in silence the right time wins
+        const near = (c, x) => x - Math.abs(x) * 0.2 * Math.abs(c - c0) / tol - Math.abs(c - c0) * 1e-9;
+        for (let c = lo; c <= hi; c += 4) { let x = 0; for (let i = 0; i < N; i += 8) x += mono[c + i] * mono[nat + i]; x = near(c, x); if (x > best) { best = x; bi = c; } }
+        const b0 = bi, l2 = Math.max(lo, b0 - 3); for (let c = l2; c <= Math.min(hi, b0 + 3); c++) { let x = 0; for (let i = 0; i < N; i += 2) x += mono[c + i] * mono[nat + i]; x = near(c, x); if (c === l2 || x > best) { best = x; bi = c; } }
         ip = bi; } }
-    for (let ch = 0; ch < chs.length; ch++) { const d = chs[ch], o = out[ch]; for (let i = 0; i < N && ip + i < len; i++) o[op + i] += d[ip + i] * w[i]; }
+    const i0 = Math.max(0, -ip); for (let ch = 0; ch < chs.length; ch++) { const d = chs[ch], o = out[ch]; for (let i = i0; i < N && ip + i < len; i++) o[op + i] += d[ip + i] * w[i]; }
     for (let i = 0; i < N; i++) norm[op + i] += w[i];
     prev = ip; }
-  return out.map((o) => { const r = new Float32Array(outLen); for (let i = 0; i < outLen; i++) r[i] = norm[i] > 0.05 ? o[i] / norm[i] : o[i]; return r; }); }
+  return out.map((o) => { const r = new Float32Array(outLen); for (let i = 0; i < outLen; i++) r[i] = norm[i] > 1e-6 ? o[i] / norm[i] : o[i]; return r; }); }
 const fakeBuf = (chs, sr) => ({ numberOfChannels: chs.length, length: chs[0].length, sampleRate: sr, duration: chs[0].length / sr, getChannelData: (k) => chs[k] });
 // Tempo, first downbeat and key of a whole file.
 function analyse(chs, sr) { const b = fakeBuf(chs, sr), n = chs[0].length, r = { dur: n / sr, bpm: 0, beat0: 0, key: 0, mode: 'minor', conf: 0 };
@@ -141,7 +152,7 @@ function encodeWav(chs, sr, bits) { const n = chs[0].length, c = chs.length, by 
 if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) self.onmessage = (ev) => { const m = ev.data; let res, tr = [];
   try {
     if (m.op === 'analyse') res = analyse(m.chs, m.sr);
-    else if (m.op === 'wsola') { res = wsola(m.chs, m.F, m.sr); tr = res.map((x) => x.buffer); }
+    else if (m.op === 'wsola') { res = wsola(m.chs, m.F, m.sr, m.pos, m.outN); tr = res.map((x) => x.buffer); }
     else if (m.op === 'split') { res = splitLong(m.chs, m.sr, (p) => self.postMessage({ id: m.id, prog: p })); for (const k in res) res[k].forEach((x) => tr.push(x.buffer)); }
     self.postMessage({ id: m.id, res }, tr);
   } catch (e) { self.postMessage({ id: m.id, err: String(e && e.message || e) }); } };

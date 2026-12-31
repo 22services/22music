@@ -1422,6 +1422,7 @@ Sections 1 to 9 describe the full vision and the first mockup. This section desc
 | Piano roll: draw, paint, delete, mute, slice, select, stamps, ghost notes, tools menu | Same tools and shortcuts, plus scale lock and a melody generator | [Shortcuts](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm) |
 | Playlist: pattern, audio and automation clips, any clip on any track, make unique, slip | Same | [Playlist](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm) |
 | Sample dropped on the Channel Rack = sampler channel; on the Playlist = audio clip | Same. Files from the computer too | [Audio clips](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm) |
+| Tempo automation | Tempo zones on the Playlist: slow, climb, fast. Audio, notes, delays, clock, WAV and MIDI export follow one tempo map ([10.5](#105-several-tempos-in-one-song)) | [Forum: tempo and audio clips](https://forum.image-line.com/viewtopic.php?p=1226496) |
 | Mixer: inserts, effect slots, sends, routing, sidechain | Master + 16 tracks, free number of slots, sends, routing with loop protection, scheduled sidechain ducker | [Mixer](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm), [routing](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer_iorouting.htm) |
 | PAT / SONG, F5, F6, F7, F9, typing keyboard | Same keys, plus named window tabs. In the Piano roll, Space and the Listen button always play the current pattern | [Shortcuts](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm) |
 
@@ -1481,3 +1482,20 @@ How the less obvious ones work:
 - **Starting levels.** Each mixer track is rendered alone at the drop and measured in LUFS, then set relative to the kick. It is a starting point, not a mix.
 
 One point differs from the course on purpose. It suggests that an unofficial remix is fine as long as it earns nothing. [SoundCloud](https://help.soundcloud.com/hc/en-us/articles/115003446427) asks for the permission of the rights holders in any case, so the app says so.
+
+### 10.5 Several tempos in one song
+
+Use case: a hardstyle remix of a 94 BPM song. The voice stays at 94 in the breaks, the song climbs from 94 to 150, the drop runs at 150.
+
+| What | How |
+|---|---|
+| Choose the parts | "Slow and fast parts" window: pick a colour (blue slow, orange climb, red fast) and paint blocks of 2, 4 or 8 bars. Each block shows how loud the voice is there |
+| Ready-made shape | Break, climb, drop, twice, scaled to the length of the song |
+| On the Playlist | Tempo lane under the ruler. Drag an edge to move a change, click to open the window |
+| Each sound in the fast parts | Faster (94 → 150 is ×1.6), Half (75 = 150 ÷ 2, only ×0.8) or Silent. Clips are cut at the borders and restored when the choice is undone |
+| Where to open it | Guide, Remix tools, right-click on the BPM or the ruler, click on the tempo lane |
+
+- **Tempo map.** `P.tempo` is a list of zones. `P.bpm` is the main (fast) tempo, also used by pattern mode. A climb is a straight line over the bars, so its duration has an exact formula: `t = 60 · beats ÷ (b − a) · ln(b ÷ a)`.
+- **Audio.** In a zone at the clip's own tempo the original samples play, untouched. Each steady tempo and each climb has its own stretched version; the pieces are joined with a 12 ms crossfade.
+- **Stretcher.** Hits are detected and locked: they are copied 1:1 at their exact time and only the sound between them is stretched. Measured on a kick, clap and strings loop at ×0.63 to ×1.25: hits within 1 ms, before this change up to 31 ms.
+- **Limits.** Half speed gets through half as many words, so after a fast part the voice resumes where the song would have been. Audio without a known tempo is not stretched and keeps its own time. A very long climb on a whole mix can sound slightly rough; stems sound better.

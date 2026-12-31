@@ -15,6 +15,7 @@ A music studio (DAW) that runs in the browser, in English and French. It works t
 - **Import** WAV, MP3, OGG, FLAC, M4A (depending on the browser), MIDI, folders. Tempo and key are detected. Songs can be split into voice, drums, bass and music
 - **Export** WAV 16/24-bit, stems, MIDI, project file
 - **Remix path** in 12 chapters, from a song to a 3-minute remix: take-down test, line up, white keys trick, chord maker, kick finder, audio editor, starting levels, reverse reverb, risers, movements, one-click arrangement ([what each tool does](docs/SPEC.md#104-the-remix-path-12-chapters))
+- **Several tempos in one song**: paint slow parts, climbs and fast parts. A voice can keep its real speed in the breaks while the drop runs at 150 BPM ([how](docs/SPEC.md#105-several-tempos-in-one-song))
 - **Dictionary**: about 60 studio words in plain language
 - **Guide** for 10 goals: steps tick themselves from what is really in the project
 
